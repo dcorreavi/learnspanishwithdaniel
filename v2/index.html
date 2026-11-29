@@ -235,12 +235,14 @@
     .mock-main{background:var(--grey);border-radius:14px;padding:18px 18px 16px;font-size:13.5px;line-height:1.5}
     .mock-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px}
     .mock-top b{color:var(--ink);font-size:13px}
-    .mock-ex{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;line-height:1.35;margin-bottom:12px}
-    .mock-ex>span:first-child{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#EAE7FF;color:var(--blue);font-size:13px}
-    .mock-line{margin:0 0 5px;color:#3a3c44}
-    .mock-line em{font-style:normal;color:var(--muted);margin-right:4px}
-    .mock-line b{color:var(--blue);font-weight:600}
-    .mock-line i{font-style:normal;color:var(--coral);font-weight:600;background:#FFE8E6;border-radius:4px;padding:0 3px}
+    .mock-act{display:grid;justify-items:center;gap:14px;text-align:center;padding:4px 0 2px}
+    .mock-hint{font-size:13px;color:var(--muted)}
+    .mock-emoji{display:grid;place-items:center;width:112px;height:112px;border-radius:24px;background:#fff;font-size:62px;line-height:1;box-shadow:0 10px 24px rgba(14,14,18,.08)}
+    .mock-q{font-size:20px;font-weight:700;letter-spacing:-.01em}
+    .mock-opts{display:grid;gap:9px;width:100%;max-width:300px}
+    .mock-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:100px;padding:10px 16px;font-weight:600;font-size:15px}
+    .mock-opt.ok{border-color:var(--mint);background:var(--mint-soft);color:#0f6b47}
+    .mock-opt.ok::after{content:"✓";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mint);color:#fff;font-size:13px}
     .mock-side{display:flex;flex-direction:column;gap:10px}
     .mock-cam{position:relative;aspect-ratio:4/3.4;border-radius:12px;background:var(--daniel) center 22%/cover}
     .mock-cam span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px}
@@ -446,7 +448,9 @@
       .lesson-steps .n{height:36px;font-size:15px}
       .mock{grid-template-columns:1fr 96px;padding:8px;gap:8px;transform:none}
       .mock-main{padding:14px 12px;font-size:12px}
-      .mock-ex{font-size:12.5px}
+      .mock-emoji{width:80px;height:80px;font-size:44px;border-radius:18px}
+      .mock-q{font-size:16px}
+      .mock-opt{font-size:12.5px;padding:8px 12px}
       .mock-nav{padding:9px;font-size:11px;gap:5px}
       .price{padding:30px 22px 26px}
       .level{padding:28px 22px}
@@ -696,14 +700,16 @@
             <div>
               <div class="mock" aria-hidden="true">
                 <div class="mock-main">
-                  <div class="mock-top"><b data-i18n="les.m.title">Урок 12 · В аптеке</b><span>A1 → A2</span></div>
-                  <div class="mock-ex"><span>2</span><span data-i18n="les.m.task">Прочитайте диалог вслух и ответьте: что беспокоит клиентку?</span></div>
-                  <p class="mock-line"><em>—</em>Buenos días, <b>¿en qué le puedo ayudar?</b></p>
-                  <p class="mock-line"><em>—</em>Hola, <i>me duele la cabeza</i>. ¿Tiene algo para el dolor?</p>
-                  <p class="mock-line"><em>—</em>Sí, claro. <b>¿Es alérgica a algún medicamento?</b></p>
-                  <p class="mock-line"><em>—</em>No, que yo sepa.</p>
-                  <p class="mock-line"><em>—</em>Le recomiendo este. <b>Tome una pastilla cada ocho horas.</b></p>
-                  <p class="mock-line"><em>—</em>Perfecto, <i>¿cuánto cuesta?</i></p>
+                  <div class="mock-top"><b data-i18n="les.m.title">Урок 12 · В аптеке</b></div>
+                  <div class="mock-act">
+                    <span class="mock-hint" data-i18n="les.m.hint">Выберите фразу</span>
+                    <div class="mock-emoji">🤕</div>
+                    <div class="mock-q">¿Qué le pasa?</div>
+                    <div class="mock-opts">
+                      <span class="mock-opt ok">Me duele la cabeza</span>
+                      <span class="mock-opt">Tengo hambre</span>
+                    </div>
+                  </div>
                 </div>
                 <div class="mock-side">
                   <div class="mock-cam"><span>Daniel</span></div>
@@ -712,8 +718,8 @@
                     <span data-i18n="les.m.n1">Разминка</span>
                     <span data-i18n="les.m.n2">Новые слова</span>
                     <span data-i18n="les.m.n3">Грамматика</span>
-                    <span class="on" data-i18n="les.m.n4">Диалог</span>
-                    <span data-i18n="les.m.n5">Практика</span>
+                    <span data-i18n="les.m.n4">Диалог</span>
+                    <span class="on" data-i18n="les.m.n5">Практика</span>
                     <span data-i18n="les.m.n6">Заметки</span>
                   </div>
                 </div>
@@ -1040,7 +1046,7 @@
 "les.s4": "<strong>Speaking practice:</strong> you do the talking, Daniel gently corrects mistakes and pronunciation",
 "les.s5": "<strong>Notes after the lesson</strong> — new words and a short task for next time",
 "les.m.title": "Lesson 12 · At the pharmacy",
-"les.m.task": "Read the dialogue aloud and answer: what’s wrong with the customer?",
+"les.m.hint": "Pick the phrase",
 "les.m.nav": "Sections",
 "les.m.n1": "Warm-up",
 "les.m.n2": "New words",
