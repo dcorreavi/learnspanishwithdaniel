@@ -219,12 +219,54 @@
     .level ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
     .level li{position:relative;padding-left:32px;font-size:16px;line-height:1.45;color:#2d2f36}
     .level li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--lc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
-    .inside{margin-top:28px;background:#fff;border-radius:var(--radius);padding:34px 36px;display:grid;grid-template-columns:auto 1fr;gap:20px 40px;align-items:center}
-    .inside h3{font-size:22px;font-weight:600;max-width:170px}
-    .inside ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-    .inside li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
-    .inside li b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#EAE7FF;color:var(--blue);font-weight:700}
-    .inside-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:15px}
+    .levels-foot{margin-top:28px;background:#fff;border-radius:var(--radius);padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--muted);font-size:16px}
+
+    /* How a lesson works */
+    .lesson{position:relative;background:#141417;color:#fff;border-radius:32px;padding:84px 64px 64px;overflow:hidden}
+    .lesson::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(59,43,245,.45),transparent 70%);pointer-events:none}
+    .lesson-tag{position:absolute;top:30px;right:56px;background:var(--yellow);color:var(--ink);font-weight:700;text-transform:uppercase;font-size:clamp(18px,2.3vw,28px);letter-spacing:.01em;padding:8px 34px 8px 22px;transform:rotate(-3deg);clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
+    .lesson h2{font-size:clamp(38px,5.6vw,74px);font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:.95;max-width:780px;margin-bottom:48px}
+    .lesson-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+    .lesson-steps{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+    .lesson-steps li{display:grid;grid-template-columns:66px 1fr;gap:18px;align-items:start;font-size:18px;line-height:1.42;color:#c4c6cf}
+    .lesson-steps .n{display:grid;place-items:center;height:42px;border-radius:100px;background:#2a2b31;color:#fff;font-weight:600;font-size:17px}
+    .lesson-steps strong{color:#fff;font-weight:600}
+    .mock{background:#fff;color:var(--ink);border-radius:20px;padding:12px;display:grid;grid-template-columns:1fr 150px;gap:12px;box-shadow:0 30px 70px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+    .mock-main{background:var(--grey);border-radius:14px;padding:18px 18px 16px;font-size:13.5px;line-height:1.5}
+    .mock-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px}
+    .mock-top b{color:var(--ink);font-size:13px}
+    .mock-ex{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;line-height:1.35;margin-bottom:12px}
+    .mock-ex>span:first-child{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#EAE7FF;color:var(--blue);font-size:13px}
+    .mock-line{margin:0 0 5px;color:#3a3c44}
+    .mock-line em{font-style:normal;color:var(--muted);margin-right:4px}
+    .mock-line b{color:var(--blue);font-weight:600}
+    .mock-line i{font-style:normal;color:var(--coral);font-weight:600;background:#FFE8E6;border-radius:4px;padding:0 3px}
+    .mock-side{display:flex;flex-direction:column;gap:10px}
+    .mock-cam{position:relative;aspect-ratio:4/3.4;border-radius:12px;background:var(--daniel) center 22%/cover}
+    .mock-cam span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px}
+    .mock-cam::after{content:"";position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(75,211,160,.35)}
+    .mock-nav{background:var(--grey);border-radius:12px;padding:12px;font-size:12.5px;display:grid;gap:7px;color:var(--muted)}
+    .mock-nav b{color:var(--ink);font-size:13px;margin-bottom:2px}
+    .mock-nav .on{color:var(--blue);font-weight:600}
+    .mock-caption{margin-top:18px;text-align:center;font-size:13px;color:#8c8f99}
+
+    /* Pricing */
+    .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .price{position:relative;background:var(--grey);border-radius:var(--radius);padding:36px 36px 34px;display:flex;flex-direction:column}
+    .price-1{--pc:var(--blue)}
+    .price-2{--pc:var(--coral)}
+    .price-label{align-self:flex-start;background:var(--pc);color:#fff;font-size:14px;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:10px}
+    .price-from{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}
+    .price-from small{font-size:18px;color:var(--muted)}
+    .price-from b{font-size:clamp(56px,6vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--pc)}
+    .price-from span{font-size:18px;color:var(--muted)}
+    .price-sub{color:var(--muted);font-size:15px}
+    .packs{list-style:none;margin:24px 0 28px;padding:0;border-top:1px solid #dcdfe5}
+    .packs li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #dcdfe5;font-size:16px}
+    .packs li b{font-weight:600;white-space:nowrap}
+    .best{display:inline-block;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:700;padding:3px 9px;border-radius:100px;margin-left:8px;white-space:nowrap}
+    .price .btn{margin-top:auto;white-space:normal;text-align:center}
+    .price-note{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
 
     /* Formats */
     .formats-top{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:60px}
@@ -341,9 +383,10 @@
       .program-head{grid-template-columns:1fr}
       .big60{justify-self:start}
       .levels{grid-template-columns:1fr;gap:34px;max-width:620px}
-      .inside{grid-template-columns:1fr}
-      .inside h3{max-width:none}
-      .inside ol{grid-template-columns:1fr 1fr}
+      .lesson{padding:84px 40px 48px}
+      .lesson-grid{grid-template-columns:1fr;gap:44px}
+      .mock{max-width:560px}
+      .price-grid{grid-template-columns:1fr;max-width:620px}
       .nav-links{display:none}
       .hero-grid{grid-template-columns:1fr;gap:56px}
       .hero-visual{justify-self:center;max-width:460px}
@@ -395,8 +438,17 @@
       .consult-photo .say-hand{width:48%;right:3%}
       .consult-card{padding:34px 22px}
       .band{padding:64px 0}
-      .inside{padding:28px 22px}
-      .inside ol{grid-template-columns:1fr}
+      .levels-foot{padding:22px}
+      .lesson{padding:76px 20px 36px;border-radius:24px}
+      .lesson-tag{top:20px;right:18px}
+      .lesson h2{margin-bottom:32px}
+      .lesson-steps li{grid-template-columns:52px 1fr;gap:14px;font-size:16px}
+      .lesson-steps .n{height:36px;font-size:15px}
+      .mock{grid-template-columns:1fr 96px;padding:8px;gap:8px;transform:none}
+      .mock-main{padding:14px 12px;font-size:12px}
+      .mock-ex{font-size:12.5px}
+      .mock-nav{padding:9px;font-size:11px;gap:5px}
+      .price{padding:30px 22px 26px}
       .level{padding:28px 22px}
       .band-inner{grid-template-columns:1fr;padding:32px 20px 26px}
       .faq summary{font-size:16px;padding:20px 16px 20px 20px}
@@ -447,6 +499,7 @@
         <a href="#who" data-i18n="nav.who">Для кого</a>
         <a href="#program" data-i18n="nav.program">Программа</a>
         <a href="#formats" data-i18n="nav.formats">Форматы</a>
+        <a href="#pricing" data-i18n="nav.pricing">Цены</a>
         <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
         <a href="#test" data-i18n="nav.test">Тест уровня</a>
       </div>
@@ -619,17 +672,54 @@
             </ul>
           </article>
         </div>
-        <div class="inside reveal">
-          <h3 data-i18n="prog.in">Каждый урок — это</h3>
-          <ol>
-            <li><b>1</b><span data-i18n="prog.i1">Разговор на тему из вашей жизни</span></li>
-            <li><b>2</b><span data-i18n="prog.i2">Новые слова и фразы — сразу в деле</span></li>
-            <li><b>3</b><span data-i18n="prog.i3">Спокойный разбор ошибок</span></li>
-            <li><b>4</b><span data-i18n="prog.i4">Повторение прошлых тем в живом общении</span></li>
-          </ol>
-          <div class="inside-foot">
-            <span data-i18n="prog.foot">Уже немного говорите? Начнём с вашего уровня — определим его на бесплатной консультации.</span>
-            <a class="btn btn-blue btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="program"><span data-i18n="prog.btn">Узнать свой уровень</span></a>
+        <div class="levels-foot reveal">
+          <span data-i18n="prog.foot">Уже немного говорите? Начнём с вашего уровня — определим его на бесплатной консультации.</span>
+          <a class="btn btn-blue btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="program"><span data-i18n="prog.btn">Узнать свой уровень</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW A LESSON WORKS -->
+    <section class="section" id="lesson" aria-labelledby="lesson-title">
+      <div class="container">
+        <div class="lesson reveal">
+          <span class="lesson-tag" aria-hidden="true" data-i18n="les.tag">Один урок</span>
+          <h2 id="lesson-title" data-i18n="les.h2">Как проходит урок</h2>
+          <div class="lesson-grid">
+            <ol class="lesson-steps">
+              <li><span class="n">#01</span><span data-i18n="les.s1"><strong>Подключаетесь по видеосвязи</strong> — из дома, с работы или из кафе</span></li>
+              <li><span class="n">#02</span><span data-i18n="les.s2"><strong>Разминка:</strong> болтаем по-испански о вашей неделе</span></li>
+              <li><span class="n">#03</span><span data-i18n="les.s3"><strong>Новая тема на живой ситуации</strong> — Даниэль объясняет понятно, по-русски, если нужно</span></li>
+              <li><span class="n">#04</span><span data-i18n="les.s4"><strong>Разговорная практика:</strong> говорите вы, Даниэль мягко поправляет ошибки и произношение</span></li>
+              <li><span class="n">#05</span><span data-i18n="les.s5"><strong>Заметки после урока</strong> — новые слова и короткое задание к следующему разу</span></li>
+            </ol>
+            <div>
+              <div class="mock" aria-hidden="true">
+                <div class="mock-main">
+                  <div class="mock-top"><b data-i18n="les.m.title">Урок 12 · В аптеке</b><span>A1 → A2</span></div>
+                  <div class="mock-ex"><span>2</span><span data-i18n="les.m.task">Прочитайте диалог вслух и ответьте: что беспокоит клиентку?</span></div>
+                  <p class="mock-line"><em>—</em>Buenos días, <b>¿en qué le puedo ayudar?</b></p>
+                  <p class="mock-line"><em>—</em>Hola, <i>me duele la cabeza</i>. ¿Tiene algo para el dolor?</p>
+                  <p class="mock-line"><em>—</em>Sí, claro. <b>¿Es alérgica a algún medicamento?</b></p>
+                  <p class="mock-line"><em>—</em>No, que yo sepa.</p>
+                  <p class="mock-line"><em>—</em>Le recomiendo este. <b>Tome una pastilla cada ocho horas.</b></p>
+                  <p class="mock-line"><em>—</em>Perfecto, <i>¿cuánto cuesta?</i></p>
+                </div>
+                <div class="mock-side">
+                  <div class="mock-cam"><span>Daniel</span></div>
+                  <div class="mock-nav">
+                    <b data-i18n="les.m.nav">Разделы</b>
+                    <span data-i18n="les.m.n1">Разминка</span>
+                    <span data-i18n="les.m.n2">Новые слова</span>
+                    <span data-i18n="les.m.n3">Грамматика</span>
+                    <span class="on" data-i18n="les.m.n4">Диалог</span>
+                    <span data-i18n="les.m.n5">Практика</span>
+                    <span data-i18n="les.m.n6">Заметки</span>
+                  </div>
+                </div>
+              </div>
+              <p class="mock-caption" data-i18n="les.cap">Пример экрана урока</p>
+            </div>
           </div>
         </div>
       </div>
@@ -655,7 +745,7 @@
             <div class="pills"><span class="pill" data-i18n="fmt.t1">Уровень 1</span><span class="pill" data-i18n="fmt.t1b">Уровень 2</span><span class="pill" data-i18n="fmt.t1c">Уровень 3</span><span class="pill solid" data-i18n="fmt.t2">Разговорная практика</span></div>
             <div class="folder-foot">
               <a class="btn btn-coral btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="format-one-to-one"><span data-i18n="fmt.b1">Обсудить на консультации</span></a>
-              <small data-i18n="fmt.s1">Расписание под вас</small>
+              <small data-i18n="fmt.s1">от $20 за урок</small>
             </div>
           </article>
           <article class="folder folder-coral reveal">
@@ -664,10 +754,45 @@
             <div class="pills"><span class="pill" data-i18n="fmt.t3">Живые диалоги</span><span class="pill" data-i18n="fmt.t4">Ролевые ситуации</span><span class="pill" data-i18n="fmt.t5">Поддержка группы</span></div>
             <div class="folder-foot">
               <a class="btn btn-blue btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="format-group"><span data-i18n="fmt.b2">Узнать о группах</span></a>
-              <small data-i18n="fmt.s2">Учимся вместе</small>
+              <small data-i18n="fmt.s2">от $12 за урок</small>
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="pricing-title" data-i18n="pr.h2">Стоимость</h2>
+          <p class="lead" data-i18n="pr.p">Чем больше пакет, тем дешевле урок. Первая консультация — бесплатно.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price price-1 reveal">
+            <span class="price-label" data-i18n="pr.l1">Индивидуально</span>
+            <div class="price-from"><small data-i18n="pr.from">от</small><b>$20</b><span data-i18n="pr.per">/ урок</span></div>
+            <p class="price-sub" data-i18n="pr.s1">Всё внимание — вам и вашим целям</p>
+            <ul class="packs">
+              <li><span data-i18n="pr.p4">Пакет 4 урока</span><b data-i18n="pr.a4">$25 / урок</b></li>
+              <li><span data-i18n="pr.p8">Пакет 8 уроков</span><b data-i18n="pr.a8">$22 / урок</b></li>
+              <li><span><span data-i18n="pr.p16">Пакет 16 уроков</span><span class="best" data-i18n="pr.best">выгоднее всего</span></span><b data-i18n="pr.a16">$20 / урок</b></li>
+            </ul>
+            <a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="pricing-one-to-one"><span data-i18n="pr.b1">Начать с бесплатной консультации</span></a>
+          </article>
+          <article class="price price-2 reveal">
+            <span class="price-label" data-i18n="pr.l2">В мини-группе</span>
+            <div class="price-from"><small data-i18n="pr.from">от</small><b>$12</b><span data-i18n="pr.per">/ урок</span></div>
+            <p class="price-sub" data-i18n="pr.s2">Живая практика в небольшой группе — дешевле</p>
+            <ul class="packs">
+              <li><span data-i18n="pr.p4">Пакет 4 урока</span><b data-i18n="pr.g4">$15 / урок</b></li>
+              <li><span data-i18n="pr.p8">Пакет 8 уроков</span><b data-i18n="pr.g8">$13 / урок</b></li>
+              <li><span><span data-i18n="pr.p16">Пакет 16 уроков</span><span class="best" data-i18n="pr.best">выгоднее всего</span></span><b data-i18n="pr.g16">$12 / урок</b></li>
+            </ul>
+            <a class="btn btn-blue" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="pricing-group"><span data-i18n="pr.b2">Узнать о группах</span></a>
+          </article>
+        </div>
+        <p class="price-note reveal" data-i18n="pr.note">Цены в долларах США за один урок. Расписание и оплату обсудим на консультации.</p>
       </div>
     </section>
 
@@ -769,6 +894,7 @@
         <div class="faq reveal">
           <details><summary><span data-i18n="faq.q1">Я совсем не говорю по-испански. Можно прийти?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a1">Конечно. Начать с нуля — нормально. На консультации мы можем говорить по-русски, а испанский подключать постепенно.</p></details>
           <details><summary><span data-i18n="faq.q5">Сколько длится обучение?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a5">Программа — это 3 уровня по 60 уроков. При 2–3 занятиях в неделю один уровень занимает около 6 месяцев: за первый вы с нуля доходите до живого разговора на бытовые темы. Можно заниматься чаще или реже — идём в вашем темпе.</p></details>
+          <details><summary><span data-i18n="faq.q6">Сколько стоят уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a6">Индивидуальные — от $20 за урок: пакет из 4 уроков стоит $25 за урок, из 8 — $22, из 16 — $20. В мини-группе — от $12 за урок. Первая консультация бесплатная.</p></details>
           <details><summary><span data-i18n="faq.q2">Консультация действительно бесплатная?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a2">Да. За 20 минут мы определим ваш текущий уровень, обсудим цели и подберём подходящий формат. Платить за консультацию не нужно.</p></details>
           <details><summary><span data-i18n="faq.q3">Если я живу не в Испании, смогу заниматься?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a3">Да. Уроки проходят онлайн, так что можно подключаться из другой страны. Удобное время выберем с учётом часовых поясов.</p></details>
           <details><summary><span data-i18n="faq.q4">Нужно сразу выбирать мини-группу или индивидуальные уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a4">Нет. Сначала обсудим ваши цели и уровень, а затем решим, какой формат будет полезнее и комфортнее.</p></details>
@@ -823,6 +949,7 @@
 "nav.who": "Who it’s for",
 "nav.program": "Program",
 "nav.formats": "Formats",
+"nav.pricing": "Pricing",
 "nav.reviews": "Reviews",
 "nav.test": "Level test",
 "cta.free": "Free consultation",
@@ -885,11 +1012,6 @@
 "prog.l3a": "Argue, joke and stand your ground",
 "prog.l3b": "Work and do job interviews in Spanish",
 "prog.l3c": "Follow fast native speech",
-"prog.in": "Every lesson includes",
-"prog.i1": "A conversation on a topic from your life",
-"prog.i2": "New words and phrases, used straight away",
-"prog.i3": "Calm feedback on your mistakes",
-"prog.i4": "Earlier topics reviewed through conversation",
 "prog.foot": "Already speak a little? We’ll start at your level — we’ll find it in the free consultation.",
 "prog.btn": "Find my level",
 "fmt.h2": "Choose your format",
@@ -902,14 +1024,52 @@
 "fmt.t1c": "Level 3",
 "fmt.t2": "Conversation practice",
 "fmt.b1": "Discuss it on a free call",
-"fmt.s1": "A schedule that suits you",
+"fmt.s1": "from $20 a lesson",
 "fmt.h2b": "In a mini-group",
 "fmt.p2": "Real dialogues and support from other learners — for people who enjoy learning together.",
 "fmt.t3": "Real dialogues",
 "fmt.t4": "Role-play situations",
 "fmt.t5": "Group support",
 "fmt.b2": "Ask about groups",
-"fmt.s2": "Learning together",
+"fmt.s2": "from $12 a lesson",
+"les.tag": "One lesson",
+"les.h2": "How a lesson works",
+"les.s1": "<strong>Join by video call</strong> — from home, work or a café",
+"les.s2": "<strong>Warm-up:</strong> a chat in Spanish about your week",
+"les.s3": "<strong>A new topic built on a real situation</strong> — Daniel explains it clearly, in English if needed",
+"les.s4": "<strong>Speaking practice:</strong> you do the talking, Daniel gently corrects mistakes and pronunciation",
+"les.s5": "<strong>Notes after the lesson</strong> — new words and a short task for next time",
+"les.m.title": "Lesson 12 · At the pharmacy",
+"les.m.task": "Read the dialogue aloud and answer: what’s wrong with the customer?",
+"les.m.nav": "Sections",
+"les.m.n1": "Warm-up",
+"les.m.n2": "New words",
+"les.m.n3": "Grammar",
+"les.m.n4": "Dialogue",
+"les.m.n5": "Practice",
+"les.m.n6": "Notes",
+"les.cap": "Sample lesson screen",
+"pr.h2": "Pricing",
+"pr.p": "The bigger the pack, the cheaper each lesson. Your first consultation is free.",
+"pr.l1": "One-to-one",
+"pr.l2": "In a mini-group",
+"pr.from": "from",
+"pr.per": "/ lesson",
+"pr.s1": "All the attention on you and your goals",
+"pr.s2": "Real practice in a small group — for less",
+"pr.p4": "Pack of 4 lessons",
+"pr.p8": "Pack of 8 lessons",
+"pr.p16": "Pack of 16 lessons",
+"pr.best": "best value",
+"pr.a4": "$25 / lesson",
+"pr.a8": "$22 / lesson",
+"pr.a16": "$20 / lesson",
+"pr.g4": "$15 / lesson",
+"pr.g8": "$13 / lesson",
+"pr.g16": "$12 / lesson",
+"pr.b1": "Start with a free consultation",
+"pr.b2": "Ask about groups",
+"pr.note": "Prices in US dollars per lesson. We’ll sort out the schedule and payment in the consultation.",
 "con.h2": "Meet Daniel and get started",
 "con.hand": "I’ll show you how lessons work, find your level and make a plan",
 "con.badge": "20 minutes · online",
@@ -950,6 +1110,8 @@
 "faq.a1": "Of course. Starting from zero is normal. In the consultation we can talk in English and bring in Spanish gradually.",
 "faq.q5": "How long does it take?",
 "faq.a5": "The program is 3 levels of 60 lessons each. With 2–3 lessons a week, one level takes about 6 months: in the first one you go from zero to real conversation about everyday life. You can study more or less often — we go at your pace.",
+"faq.q6": "How much are the lessons?",
+"faq.a6": "One-to-one lessons start at $20: a pack of 4 lessons is $25 per lesson, 8 lessons is $22 and 16 lessons is $20. Mini-group lessons start at $12 per lesson. The first consultation is free.",
 "faq.q2": "Is the consultation really free?",
 "faq.a2": "Yes. In 20 minutes we’ll find your current level, talk about your goals and choose the right format. You don’t pay for the consultation.",
 "faq.q3": "Can I take lessons if I don’t live in Spain?",
