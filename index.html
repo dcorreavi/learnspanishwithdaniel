@@ -281,51 +281,7 @@
     .mock-nav .on{color:var(--blue);font-weight:600}
     .mock-caption{margin-top:18px;text-align:center;font-size:13px;color:#8c8f99}
 
-    /* Pricing */
-    .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-    .price{position:relative;background:var(--grey);border-radius:var(--radius);padding:36px 36px 34px;display:flex;flex-direction:column}
-    .price-1{--pc:var(--blue)}
-    .price-label{align-self:flex-start;background:var(--pc);color:#fff;font-size:14px;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:10px}
-    .price-from{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}
-    .price-from small{font-size:18px;color:var(--muted)}
-    .price-from b{font-size:clamp(56px,6vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--pc)}
-    .price-from span{font-size:18px;color:var(--muted)}
-    .price-sub{color:var(--muted);font-size:15px}
-    .packs{list-style:none;margin:24px 0 28px;padding:0;border-top:1px solid #dcdfe5}
-    .packs li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #dcdfe5;font-size:16px}
-    .packs li b{font-weight:600;white-space:nowrap}
-    .best{display:inline-block;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:700;padding:3px 9px;border-radius:100px;margin-left:8px;white-space:nowrap}
-    .price .btn{margin-top:auto;white-space:normal;text-align:center}
-    .price-note{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
-    /* One price card on its own: price and button on the left, packs on the right. */
-    .price-grid.solo{grid-template-columns:1fr}
-    .price-solo{display:grid;grid-template-columns:1fr 1.15fr;column-gap:64px;align-items:center;padding:44px 52px}
-    .price-main{display:flex;flex-direction:column;align-items:flex-start}
-    .price-solo .packs{margin:0}
-    .price-solo .btn{margin-top:30px}
 
-    /* Formats */
-    .formats-top{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:60px}
-    .sticky-note{justify-self:center;position:relative;background:#fff;box-shadow:0 14px 30px rgba(14,14,18,.1);padding:16px 26px;font-size:28px;line-height:1.05;transform:rotate(-5deg);max-width:250px}
-    .sticky-note .fire{position:absolute;right:-14px;top:-22px;font-size:34px;transform:rotate(10deg)}
-    .sticky-note svg{position:absolute;left:62%;top:100%;width:80px;height:90px;color:#9aa0ab}
-    .format-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
-    .folder{position:relative;margin-top:28px;border-radius:28px 0 28px 28px;padding:48px 44px 44px;color:#fff;display:flex;flex-direction:column}
-    .folder::before{content:"";position:absolute;top:-27px;right:0;width:56%;height:28px;background:inherit;border-radius:14px 24px 0 0}
-    .folder::after{content:"";position:absolute;top:-14px;right:56%;width:14px;height:14px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--fc) 14px)}
-    .folder-blue{background:var(--blue);--fc:var(--blue)}
-    .folder h3{font-size:30px;font-weight:500;margin-bottom:18px}
-    .folder p{opacity:.92;font-size:16px;max-width:420px;margin-bottom:34px}
-    .folder .pills{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
-    .folder .pill{border-color:rgba(255,255,255,.8);color:#fff}
-    .folder .pill.solid{background:#fff;color:var(--blue);border-color:#fff}
-    .folder-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    .folder-foot small{font-size:14px;opacity:.85}
-    /* One format card on its own: text on the left, tags and button on the right. */
-    .format-grid.solo{grid-template-columns:1fr}
-    .folder-solo{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:center}
-    .folder-solo p{margin-bottom:0}
-    .folder-solo .folder-side .pills{margin-bottom:32px}
 
     /* Consultation */
     .consult-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:stretch}
@@ -426,22 +382,11 @@
       .lesson{padding:84px 40px 48px}
       .lesson-grid{grid-template-columns:1fr;gap:44px}
       .mock{max-width:560px}
-      .price-grid{grid-template-columns:1fr;max-width:620px}
-      .price-solo{display:flex;flex-direction:column;align-items:stretch;padding:36px 36px 34px}
-      .price-main{display:contents}
-      .price-solo .packs{margin:24px 0 28px;order:1}
-      .price-solo .btn{margin-top:0;order:2;align-self:stretch}
-      .folder-solo{display:flex;flex-direction:column}
-      .folder-solo p{margin-bottom:34px}
       .nav-links{display:none}
       .hero-grid{grid-template-columns:1fr;gap:56px}
       .hero-visual{justify-self:center;max-width:460px}
       .who-panel{grid-template-columns:1fr;padding:52px 36px;gap:40px}
       .tile-a,.tile-b,.tile-c,.tile-d{grid-column:span 12}
-      .formats-top{grid-template-columns:1fr}
-      .sticky-note{justify-self:start;margin-left:8px}
-      .sticky-note svg{display:none}
-      .format-grid{grid-template-columns:1fr;gap:56px}
       .consult-grid{grid-template-columns:1fr}
       .reviews{grid-template-columns:1fr;max-width:620px;margin-inline:auto}
     }
@@ -486,8 +431,6 @@
       .phone{right:50%;margin-right:-95px}
       .tile-c .pin{right:auto;left:20px;top:auto;bottom:120px}
       .tile-b .tile-art{transform:scale(.82);transform-origin:top right}
-      .folder{padding:40px 24px 30px}
-      .folder h3{font-size:26px}
       .consult-photo{min-height:380px}
       .consult-photo .c-panel{width:56%;left:3%;height:58%}
       .consult-photo .cutout{height:72%;left:0}
@@ -514,7 +457,6 @@
       .mock-q{font-size:16px}
       .mock-opt{font-size:12.5px;padding:8px 12px}
       .mock-nav{padding:9px;font-size:11px;gap:5px}
-      .price{padding:30px 22px 26px}
       .levels{grid-template-columns:1fr;max-width:620px}
       .level{padding:28px 22px}
       .band-inner{grid-template-columns:1fr;padding:32px 20px 26px}
@@ -565,8 +507,7 @@
       <div class="nav-links">
         <a href="#who" data-i18n="nav.who">Для кого</a>
         <a href="#program" data-i18n="nav.program">Программа</a>
-        <a href="#formats" data-i18n="nav.formats">Форматы</a>
-        <a href="#pricing" data-i18n="nav.pricing">Цены</a>
+        <a href="#lesson" data-i18n="nav.formats">Форматы</a>
         <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
         <a href="#test" data-i18n="nav.test">Тест уровня</a>
       </div>
@@ -786,7 +727,7 @@
               <p class="learn-note" data-only="self" data-i18n="learn.ns"><b>Нужна база:</b> формат доступен с уровня A2. Всё время с Даниэлем уходит на разговор.</p>
               <div class="learn-foot">
                 <a class="btn btn-coral btn-sm" data-only="teacher" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="two-ways-teacher"><span data-i18n="learn.bt">Записаться на бесплатную консультацию</span></a>
-                <a class="btn btn-blue btn-sm" data-only="self" href="https://app.learnspanishwithdaniel.xyz/?lang=ru&amp;signup=1&amp;track=self_study" data-signup-track="self_study"><span data-i18n="learn.bs">Зарегистрироваться</span></a>
+                <a class="btn btn-blue btn-sm" data-only="self" href="https://app.learnspanishwithdaniel.xyz/?lang=ru&amp;signup=1&amp;track=self_study" data-signup-track="self_study"><span data-i18n="learn.bs">Начать бесплатно</span></a>
                 <small data-only="self" data-i18n="learn.test">Не знаете свой уровень? <a href="#test">Пройдите тест</a></small>
               </div>
             </div>
@@ -821,63 +762,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- FORMATS -->
-    <section class="section" id="formats" aria-labelledby="formats-title">
-      <div class="container">
-        <div class="formats-top reveal">
-          <div class="section-head" style="margin:0">
-            <h2 id="formats-title" data-i18n="fmt.h2">Уроки под ваш график</h2>
-            <p class="lead" data-i18n="fmt.p">Плотный график, работа по сменам или маленький ребёнок? Не проблема — подберём формат, который впишется в вашу жизнь.</p>
-          </div>
-          <div class="sticky-note hand" aria-hidden="true">
-            <span data-i18n="fmt.note">Испанский — это легко и весело!</span><span class="fire">🔥</span>
-            <svg viewBox="0 0 80 90" fill="none"><path d="M10 4c40 6 66 30 50 80" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/></svg>
-          </div>
-        </div>
-        <div class="format-grid solo">
-          <article class="folder folder-blue folder-solo reveal">
-            <div class="folder-text">
-              <h3 data-i18n="fmt.h1">Индивидуально</h3>
-              <p data-i18n="fmt.p1">Всё внимание — вам: больше разговорной практики, темы и темп под ваши задачи.</p>
-            </div>
-            <div class="folder-side">
-              <div class="pills"><span class="pill">A1</span><span class="pill">A2</span><span class="pill">B1</span><span class="pill">B2</span><span class="pill solid" data-i18n="fmt.t2">Разговорная практика</span></div>
-              <div class="folder-foot">
-                <a class="btn btn-coral btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="format-one-to-one"><span data-i18n="fmt.b1">Обсудить на консультации</span></a>
-                <small data-i18n="fmt.s1">от $18 за урок</small>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-    <section class="section" id="pricing" aria-labelledby="pricing-title" style="padding-top:0">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 id="pricing-title" data-i18n="pr.h2">Стоимость</h2>
-          <p class="lead" data-i18n="pr.p">Чем больше пакет, тем дешевле урок. Первая консультация — бесплатно.</p>
-        </div>
-        <div class="price-grid solo">
-          <article class="price price-1 price-solo reveal">
-            <div class="price-main">
-              <span class="price-label" data-i18n="pr.l1">Индивидуально</span>
-              <div class="price-from"><small data-i18n="pr.from">от</small><b>$18</b><span data-i18n="pr.per">/ урок</span></div>
-              <p class="price-sub" data-i18n="pr.s1">Всё внимание — вам и вашим целям</p>
-              <a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="pricing-one-to-one"><span data-i18n="pr.b1">Начать с бесплатной консультации</span></a>
-            </div>
-            <ul class="packs">
-              <li><span data-i18n="pr.p4">Пакет 4 урока</span><b data-i18n="pr.a4">$25 / урок</b></li>
-              <li><span data-i18n="pr.p8">Пакет 8 уроков</span><b data-i18n="pr.a8">$20 / урок</b></li>
-              <li><span><span data-i18n="pr.p16">Пакет 16 уроков</span><span class="best" data-i18n="pr.best">выгоднее всего</span></span><b data-i18n="pr.a16">$18 / урок</b></li>
-            </ul>
-          </article>
-        </div>
-        <p class="price-note reveal" data-i18n="pr.note">Цены в долларах США за один урок. Расписание и оплату обсудим на консультации.</p>
       </div>
     </section>
 
@@ -979,7 +863,7 @@
         <div class="faq reveal">
           <details><summary><span data-i18n="faq.q1">Я совсем не говорю по-испански. Можно прийти?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a1">Конечно. Начать с нуля — нормально. На консультации мы можем говорить по-русски, а испанский подключать постепенно.</p></details>
           <details><summary><span data-i18n="faq.q5">Сколько длится обучение?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a5">Программа — это 4 уровня (A1, A2, B1, B2) по 60 уроков. При 2–3 занятиях в неделю один уровень занимает около 6 месяцев: за первый, A1, вы с нуля начинаете говорить на простые бытовые темы. Можно заниматься чаще или реже — идём в вашем темпе.</p></details>
-          <details><summary><span data-i18n="faq.q6">Сколько стоят уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a6">Индивидуальные — от $18 за урок: пакет из 4 уроков стоит $25 за урок, из 8 — $20, из 16 — $18. Первая консультация бесплатная.</p></details>
+          <details><summary><span data-i18n="faq.q6">Сколько стоят уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a6">Зависит от формата. Самостоятельный формат можно начать бесплатно, а стоимость уроков со мной расскажу на бесплатной консультации.</p></details>
           <details><summary><span data-i18n="faq.q2">Консультация действительно бесплатная?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a2">Да. За 20 минут мы определим ваш текущий уровень, обсудим цели и подберём подходящий формат. Платить за консультацию не нужно.</p></details>
           <details><summary><span data-i18n="faq.q3">Если я живу не в Испании, смогу заниматься?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a3">Да. Уроки проходят онлайн, так что можно подключаться из другой страны. Удобное время выберем с учётом часовых поясов.</p></details>
           <details><summary><span data-i18n="faq.q4">Нужно сразу решать, учиться с преподавателем или самостоятельно?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a4">Нет. Сначала обсудим ваши цели и уровень, а затем решим, какой формат будет полезнее и комфортнее. Если начинаете с нуля, первый уровень, A1, проходим вместе на живых уроках.</p></details>
@@ -1034,7 +918,6 @@
 "nav.who": "Who it’s for",
 "nav.program": "Program",
 "nav.formats": "Formats",
-"nav.pricing": "Pricing",
 "nav.reviews": "Reviews",
 "nav.test": "Level test",
 "nav.login": "Log in",
@@ -1105,14 +988,6 @@
 "prog.b2c": "Follow fast native speech",
 "prog.foot": "Already speak a little? We’ll start at your level — we’ll find it in the free consultation.",
 "prog.btn": "Find my level",
-"fmt.h2": "Lessons that fit your schedule",
-"fmt.p": "Busy schedule, shift work or a small child at home? No problem — we’ll find a format that fits your life.",
-"fmt.note": "Spanish can be easy — and fun!",
-"fmt.h1": "One-to-one",
-"fmt.p1": "All the attention on you: more speaking practice, with topics and pace set by your goals.",
-"fmt.t2": "Conversation practice",
-"fmt.b1": "Discuss it on a free call",
-"fmt.s1": "from $18 a lesson",
 "les.tag": "2 ways",
 "les.h2": "How you learn",
 "learn.p": "One program, two ways to study. Pick yours:",
@@ -1134,7 +1009,7 @@
 "learn.nt": "<b>Starting from zero?</b> A1 is always taught live: it’s the easiest way to get the sounds right and start talking.",
 "learn.ns": "<b>You’ll need the basics:</b> this format starts at A2. All your time with Daniel goes into speaking.",
 "learn.bt": "Book a free consultation",
-"learn.bs": "Sign up",
+"learn.bs": "Start for free",
 "learn.test": "Not sure of your level? <a href=\"#test\">Take the test</a>",
 "les.m.you": "You",
 "les.m.title": "Lesson 12 · At the pharmacy",
@@ -1147,21 +1022,6 @@
 "les.m.n5": "Practice",
 "les.m.n6": "Notes",
 "les.cap": "Sample lesson screen",
-"pr.h2": "Pricing",
-"pr.p": "The bigger the pack, the cheaper each lesson. Your first consultation is free.",
-"pr.l1": "One-to-one",
-"pr.from": "from",
-"pr.per": "/ lesson",
-"pr.s1": "All the attention on you and your goals",
-"pr.p4": "Pack of 4 lessons",
-"pr.p8": "Pack of 8 lessons",
-"pr.p16": "Pack of 16 lessons",
-"pr.best": "best value",
-"pr.a4": "$25 / lesson",
-"pr.a8": "$20 / lesson",
-"pr.a16": "$18 / lesson",
-"pr.b1": "Start with a free consultation",
-"pr.note": "Prices in US dollars per lesson. We’ll sort out the schedule and payment in the consultation.",
 "con.h2": "Let’s just chat.",
 "con.hand": "I’ll show you how lessons work, find your level and make a plan",
 "con.badge": "20 minutes · online",
@@ -1203,7 +1063,7 @@
 "faq.q5": "How long does it take?",
 "faq.a5": "The program is 4 levels (A1, A2, B1, B2) of 60 lessons each. With 2–3 lessons a week, one level takes about 6 months: in the first one, A1, you go from zero to talking about simple everyday things. You can study more or less often — we go at your pace.",
 "faq.q6": "How much are the lessons?",
-"faq.a6": "One-to-one lessons start at $18: a pack of 4 lessons is $25 per lesson, 8 lessons is $20 and 16 lessons is $18. The first consultation is free.",
+"faq.a6": "It depends on the format. You can start the self-study format for free, and I’ll go through the prices for lessons with me in the free consultation.",
 "faq.q2": "Is the consultation really free?",
 "faq.a2": "Yes. In 20 minutes we’ll find your current level, talk about your goals and choose the right format. You don’t pay for the consultation.",
 "faq.q3": "Can I take lessons if I don’t live in Spain?",
