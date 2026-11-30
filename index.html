@@ -232,10 +232,34 @@
     .lesson-tag{position:absolute;top:30px;right:56px;background:var(--yellow);color:var(--ink);font-weight:700;text-transform:uppercase;font-size:clamp(18px,2.3vw,28px);letter-spacing:.01em;padding:8px 34px 8px 22px;transform:rotate(-3deg);clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
     .lesson h2{font-size:clamp(38px,5.6vw,74px);font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:.95;max-width:780px;margin-bottom:48px}
     .lesson-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
-    .lesson-steps{list-style:none;margin:0;padding:0;display:grid;gap:26px}
-    .lesson-steps li{display:grid;grid-template-columns:66px 1fr;gap:18px;align-items:start;font-size:18px;line-height:1.42;color:#c4c6cf}
-    .lesson-steps .n{display:grid;place-items:center;height:42px;border-radius:100px;background:#2a2b31;color:#fff;font-weight:600;font-size:17px}
-    .lesson-steps strong{color:#fff;font-weight:600}
+    /* "How you learn": a switch between the two formats; the three steps show what's live and what's on your own. */
+    .learn-lead{position:relative;z-index:1;color:#c4c6cf;font-size:18px;margin:-26px 0 22px;max-width:560px}
+    .learn-switch{position:relative;z-index:1;display:inline-grid;grid-template-columns:1fr 1fr;gap:6px;background:#26272d;border-radius:22px;padding:6px;margin-bottom:34px}
+    .learn-switch button{font:inherit;cursor:pointer;border:0;border-radius:17px;background:transparent;color:#a9acb6;padding:12px 22px;text-align:left;display:grid;gap:2px;transition:background .2s,color .2s}
+    .learn-switch button b{font-size:17px;font-weight:600;color:#fff;transition:color .2s}
+    .learn-switch button small{font-size:13.5px}
+    .learn-switch button[aria-pressed="true"]{background:#fff;color:var(--muted)}
+    .learn-switch button[aria-pressed="true"] b{color:var(--ink)}
+    .learn-switch button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+    .js .learn[data-mode="teacher"] [data-only="self"],.js .learn[data-mode="self"] [data-only="teacher"]{display:none}
+    .flow{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+    .flow-step{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-radius:18px;background:var(--blue);border:1.5px solid var(--blue);transition:background .25s,border-color .25s}
+    .flow-n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);font-weight:600;color:#fff}
+    .flow-text{display:grid;gap:2px;min-width:0}
+    .flow-text b{font-size:18px;font-weight:600;color:#fff}
+    .flow-text span{font-size:15px;line-height:1.4;color:rgba(255,255,255,.82)}
+    .flow-who{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.14);color:#fff;padding:6px 11px;border-radius:100px}
+    .flow-who .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(75,211,160,.3)}
+    .flow-who svg{flex:none}
+    .learn[data-mode="self"] .flow-step[data-alone]{background:transparent;border:1.5px dashed #4a4c57}
+    .learn[data-mode="self"] .flow-step[data-alone] .flow-n{background:#2a2b31}
+    .learn[data-mode="self"] .flow-step[data-alone] .flow-text span{color:#a9acb6}
+    .learn[data-mode="self"] .flow-step[data-alone] .flow-who{background:transparent;border:1px solid #3d3f47;color:#c4c6cf}
+    .learn-note{margin-top:22px;padding-left:14px;border-left:3px solid var(--yellow);color:#c4c6cf;font-size:15.5px;line-height:1.5}
+    .learn-note b{color:#fff;font-weight:600}
+    .learn-foot{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+    .learn-foot small{font-size:14px;color:#a9acb6}
+    .learn-foot small a{color:#fff;font-weight:600;text-underline-offset:3px}
     .mock{background:#fff;color:var(--ink);border-radius:20px;padding:12px;display:grid;grid-template-columns:1fr 150px;gap:12px;box-shadow:0 30px 70px rgba(0,0,0,.45);transform:rotate(1.5deg)}
     .mock-main{background:var(--grey);border-radius:14px;padding:18px 18px 16px;font-size:13.5px;line-height:1.5}
     .mock-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px}
@@ -256,35 +280,6 @@
     .mock-nav b{color:var(--ink);font-size:13px;margin-bottom:2px}
     .mock-nav .on{color:var(--blue);font-weight:600}
     .mock-caption{margin-top:18px;text-align:center;font-size:13px;color:#8c8f99}
-
-    /* Two ways to learn: teacher-led vs self-study + speaking. Each card shows the lesson's three
-       stages (PPP); the stages done live with Daniel are filled, the ones done alone are dashed. */
-    .ways{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
-    .way{background:var(--grey);border-radius:var(--radius);padding:36px 36px 34px;display:flex;flex-direction:column}
-    .way-1{--wc:var(--blue)}
-    .way-2{--wc:var(--coral)}
-    .way-label{align-self:flex-start;background:var(--wc);color:#fff;font-size:14px;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:18px}
-    .way h3{font-size:clamp(24px,2.4vw,30px);font-weight:500;margin-bottom:14px}
-    .way-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-    .way-meta span{background:#fff;border-radius:100px;padding:5px 12px;font-size:14px;font-weight:500}
-    .stages{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
-    .stage{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 12px 11px;border-radius:16px;background:#fff;border:1.5px dashed #b9bdc7;color:var(--muted)}
-    .stage b{font-size:12px;font-weight:600;letter-spacing:.04em;opacity:.8}
-    .stage-name{font-size:16px;font-weight:600;color:var(--ink);line-height:1.2;overflow-wrap:break-word}
-    .stage-who{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.25}
-    .stage-who svg{flex:none}
-    .stage.live{background:var(--wc);border:1.5px solid var(--wc);color:rgba(255,255,255,.88)}
-    .stage.live .stage-name{color:#fff}
-    .stage-who .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(75,211,160,.3)}
-    .way p{color:#3a3c44;font-size:16px}
-    .way ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
-    .way ul li{position:relative;padding-left:32px;font-size:16px;line-height:1.45;color:#2d2f36}
-    .way ul li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--wc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
-    .way-note{margin-top:22px;background:#fff;border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5;color:#3a3c44;border-left:4px solid var(--wc)}
-    .way-note b{color:var(--ink);font-weight:600}
-    .way-foot{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-    .way-foot small{font-size:14px;color:var(--muted)}
-    .way-foot small a{color:var(--blue);font-weight:600;text-underline-offset:3px}
 
     /* Pricing */
     .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -438,7 +433,6 @@
       .price-solo .btn{margin-top:0;order:2;align-self:stretch}
       .folder-solo{display:flex;flex-direction:column}
       .folder-solo p{margin-bottom:34px}
-      .ways{grid-template-columns:1fr;max-width:620px}
       .nav-links{display:none}
       .hero-grid{grid-template-columns:1fr;gap:56px}
       .hero-visual{justify-self:center;max-width:460px}
@@ -504,8 +498,16 @@
       .lesson{padding:76px 20px 36px;border-radius:24px}
       .lesson-tag{top:20px;right:18px}
       .lesson h2{margin-bottom:32px}
-      .lesson-steps li{grid-template-columns:52px 1fr;gap:14px;font-size:16px}
-      .lesson-steps .n{height:36px;font-size:15px}
+      .learn-lead{font-size:16px;margin-top:-14px}
+      .learn-switch{display:grid;width:100%;padding:5px;gap:4px;border-radius:20px}
+      .learn-switch button{padding:10px 12px;border-radius:15px}
+      .learn-switch button b{font-size:15px}
+      .learn-switch button small{font-size:12px}
+      .flow-step{grid-template-columns:34px 1fr;gap:6px 12px;padding:14px}
+      .flow-n{width:34px;height:34px;font-size:15px}
+      .flow-text b{font-size:16.5px}
+      .flow-text span{font-size:14px}
+      .flow-who{grid-column:2;justify-self:start;font-size:12px;padding:5px 10px}
       .mock{grid-template-columns:1fr 96px;padding:8px;gap:8px;transform:none}
       .mock-main{padding:14px 12px;font-size:12px}
       .mock-emoji{width:80px;height:80px;font-size:44px;border-radius:18px}
@@ -513,11 +515,6 @@
       .mock-opt{font-size:12.5px;padding:8px 12px}
       .mock-nav{padding:9px;font-size:11px;gap:5px}
       .price{padding:30px 22px 26px}
-      .way{padding:30px 20px 26px}
-      .stages{grid-template-columns:1fr;gap:6px}
-      .stage{flex-direction:row;align-items:center;gap:10px;padding:10px 14px;border-radius:14px}
-      .stage b{flex:none;width:12px}
-      .stage-who{margin-left:auto;white-space:nowrap}
       .levels{grid-template-columns:1fr;max-width:620px}
       .level{padding:28px 22px}
       .band-inner{grid-template-columns:1fr;padding:32px 20px 26px}
@@ -767,20 +764,32 @@
       </div>
     </section>
 
-    <!-- HOW A LESSON WORKS -->
+    <!-- HOW YOU LEARN: one program, two formats. Teacher-led = all three steps live (50 min); self-study = steps 1–2 alone in the student area, step 3 live (25 min). -->
     <section class="section" id="lesson" aria-labelledby="lesson-title">
       <div class="container">
-        <div class="lesson reveal">
-          <span class="lesson-tag" aria-hidden="true" data-i18n="les.tag">Один урок</span>
-          <h2 id="lesson-title" data-i18n="les.h2">Как проходит урок</h2>
+        <div class="lesson learn reveal" data-mode="teacher">
+          <span class="lesson-tag" aria-hidden="true" data-i18n="les.tag">2 формата</span>
+          <h2 id="lesson-title" data-i18n="les.h2">Как вы учитесь</h2>
+          <p class="learn-lead" data-i18n="learn.p">Программа одна, форматов два. Выберите свой:</p>
+          <div class="learn-switch" role="group" aria-label="Формат" data-i18n-attr="aria-label:learn.aria">
+            <button type="button" data-learn-mode="teacher" aria-pressed="true"><b data-i18n="learn.t">С Даниэлем</b><small data-i18n="learn.tm">Урок 50&nbsp;мин · A1–B2</small></button>
+            <button type="button" data-learn-mode="self" aria-pressed="false"><b data-i18n="learn.s">Сами + разговор</b><small data-i18n="learn.sm">Разговор 25&nbsp;мин · с&nbsp;A2</small></button>
+          </div>
           <div class="lesson-grid">
-            <ol class="lesson-steps">
-              <li><span class="n">#01</span><span data-i18n="les.s1"><strong>Подключаетесь по видеосвязи</strong> — из дома, с работы или из кафе</span></li>
-              <li><span class="n">#02</span><span data-i18n="les.s2"><strong>Разминка:</strong> болтаем по-испански о вашей неделе</span></li>
-              <li><span class="n">#03</span><span data-i18n="les.s3"><strong>Новая тема на живой ситуации</strong> — Даниэль объясняет понятно, по-русски, если нужно</span></li>
-              <li><span class="n">#04</span><span data-i18n="les.s4"><strong>Разговорная практика:</strong> говорите вы, Даниэль мягко поправляет ошибки и произношение</span></li>
-              <li><span class="n">#05</span><span data-i18n="les.s5"><strong>Заметки после урока</strong> — новые слова и короткое задание к следующему разу</span></li>
-            </ol>
+            <div>
+              <ol class="flow">
+                <li class="flow-step" data-alone><span class="flow-n">1</span><span class="flow-text"><b data-i18n="learn.1">Новая тема</b><span data-only="teacher" data-i18n="learn.1t">Даниэль объясняет на живой ситуации</span><span data-only="self" data-i18n="learn.1s">Короткое видео в личном кабинете</span></span><span class="flow-who" data-only="teacher"><i class="dot" aria-hidden="true"></i><span data-i18n="learn.live">с Даниэлем</span></span><span class="flow-who" data-only="self"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span data-i18n="learn.self">сами, когда удобно</span></span></li>
+                <li class="flow-step" data-alone><span class="flow-n">2</span><span class="flow-text"><b data-i18n="learn.2">Тренировка</b><span data-only="teacher" data-i18n="learn.2t">Упражнения вместе, ошибки поправляем сразу</span><span data-only="self" data-i18n="learn.2s">Упражнения онлайн в своём темпе</span></span><span class="flow-who" data-only="teacher"><i class="dot" aria-hidden="true"></i><span data-i18n="learn.live">с Даниэлем</span></span><span class="flow-who" data-only="self"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span data-i18n="learn.self">сами, когда удобно</span></span></li>
+                <li class="flow-step"><span class="flow-n">3</span><span class="flow-text"><b data-i18n="learn.3">Разговор</b><span data-i18n="learn.3t">Говорите вы, Даниэль поправляет</span></span><span class="flow-who"><i class="dot" aria-hidden="true"></i><span data-i18n="learn.live">с Даниэлем</span></span></li>
+              </ol>
+              <p class="learn-note" data-only="teacher" data-i18n="learn.nt"><b>Начинаете с нуля?</b> Уровень A1 проходим только вместе: так проще поставить произношение и заговорить.</p>
+              <p class="learn-note" data-only="self" data-i18n="learn.ns"><b>Нужна база:</b> формат доступен с уровня A2. Всё время с Даниэлем уходит на разговор.</p>
+              <div class="learn-foot">
+                <a class="btn btn-coral btn-sm" data-only="teacher" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="two-ways-teacher"><span data-i18n="learn.bt">Записаться на бесплатную консультацию</span></a>
+                <a class="btn btn-blue btn-sm" data-only="self" href="https://app.learnspanishwithdaniel.xyz/?lang=ru&amp;signup=1&amp;track=self_study" data-signup-track="self_study"><span data-i18n="learn.bs">Зарегистрироваться</span></a>
+                <small data-only="self" data-i18n="learn.test">Не знаете свой уровень? <a href="#test">Пройдите тест</a></small>
+              </div>
+            </div>
             <div>
               <div class="mock" aria-hidden="true">
                 <div class="mock-main">
@@ -811,57 +820,6 @@
               <p class="mock-caption" data-i18n="les.cap">Пример экрана урока</p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TWO WAYS TO LEARN: teacher-led (all of PPP live) vs self-study + 25-minute speaking sessions (only Produce live) -->
-    <section class="section" id="ways" aria-labelledby="ways-title" style="padding-top:0">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 id="ways-title" data-i18n="ways.h2">Два способа учиться</h2>
-          <p class="lead" data-i18n="ways.p">Каждый урок программы — это три шага: объяснение новой темы, тренировка и разговор. Вы выбираете, какие из них проходить вживую с Даниэлем.</p>
-        </div>
-        <div class="ways">
-          <article class="way way-1 reveal">
-            <span class="way-label" data-i18n="ways.l1">С преподавателем</span>
-            <h3 data-i18n="ways.h1">Весь урок — вместе с Даниэлем</h3>
-            <div class="way-meta"><span data-i18n="ways.m1a">Живой урок · 50 минут</span><span data-i18n="ways.m1b">Уровни A1–B2</span></div>
-            <ol class="stages">
-              <li class="stage live"><b>1</b><span class="stage-name" data-i18n="ways.st1">Объяснение</span><span class="stage-who"><i class="dot" aria-hidden="true"></i><span data-i18n="ways.live">с Даниэлем</span></span></li>
-              <li class="stage live"><b>2</b><span class="stage-name" data-i18n="ways.st2">Тренировка</span><span class="stage-who"><i class="dot" aria-hidden="true"></i><span data-i18n="ways.live">с Даниэлем</span></span></li>
-              <li class="stage live"><b>3</b><span class="stage-name" data-i18n="ways.st3">Разговор</span><span class="stage-who"><i class="dot" aria-hidden="true"></i><span data-i18n="ways.live">с Даниэлем</span></span></li>
-            </ol>
-            <p data-i18n="ways.p1">Даниэль объясняет новую тему, вы сразу её тренируете и тут же используете в разговоре. Все три шага — на одном уроке.</p>
-            <ul>
-              <li data-i18n="ways.a1">Можно задать вопрос в любой момент и сразу получить ответ — по-русски, если нужно</li>
-              <li data-i18n="ways.a2">Ошибки поправляем на месте, пока они не закрепились</li>
-            </ul>
-            <p class="way-note" data-i18n="ways.n1"><b>Начинаете с нуля?</b> Тогда этот формат для вас: уровень A1 проходим только вместе. Так проще — с первых уроков ставим правильное произношение, и начать говорить совсем не страшно.</p>
-            <div class="way-foot">
-              <a class="btn btn-coral btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="two-ways-teacher"><span data-i18n="ways.b1">Начать с бесплатной консультации</span></a>
-            </div>
-          </article>
-          <article class="way way-2 reveal">
-            <span class="way-label" data-i18n="ways.l2">Сами + разговорная практика</span>
-            <h3 data-i18n="ways.h2b">Теория&nbsp;— сами, разговор&nbsp;— с&nbsp;Даниэлем</h3>
-            <div class="way-meta"><span data-i18n="ways.m2a">Живая встреча · 25 минут</span><span data-i18n="ways.m2b">С уровня A2</span></div>
-            <ol class="stages">
-              <li class="stage"><b>1</b><span class="stage-name" data-i18n="ways.st1">Объяснение</span><span class="stage-who"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span data-i18n="ways.self">сами</span></span></li>
-              <li class="stage"><b>2</b><span class="stage-name" data-i18n="ways.st2">Тренировка</span><span class="stage-who"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span data-i18n="ways.self">сами</span></span></li>
-              <li class="stage live"><b>3</b><span class="stage-name" data-i18n="ways.st3">Разговор</span><span class="stage-who"><i class="dot" aria-hidden="true"></i><span data-i18n="ways.live">с Даниэлем</span></span></li>
-            </ol>
-            <p data-i18n="ways.p2">Если хотите, с уровня A2 объяснения, видео и упражнения можно проходить самостоятельно в личном кабинете, когда вам удобно. А потом приходите на короткую живую встречу — только разговорная практика.</p>
-            <ul>
-              <li data-i18n="ways.c1">Свой темп: хоть каждый день, хоть только по выходным</li>
-              <li data-i18n="ways.c2">Всё время с Даниэлем уходит на разговор</li>
-            </ul>
-            <p class="way-note" data-i18n="ways.n2">Такой подход называют <b>«перевёрнутым классом»</b>: теорию изучаете дома, а живое время целиком тратите на то, ради чего учите язык, — на разговор.</p>
-            <div class="way-foot">
-              <a class="btn btn-blue btn-sm" href="https://app.learnspanishwithdaniel.xyz/?lang=ru&amp;signup=1&amp;track=self_study" data-signup-track="self_study"><span data-i18n="ways.b2">Зарегистрироваться</span></a>
-              <small data-i18n="ways.s2">Не знаете свой уровень? <a href="#test">Пройдите тест</a></small>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -1155,14 +1113,30 @@
 "fmt.t2": "Conversation practice",
 "fmt.b1": "Discuss it on a free call",
 "fmt.s1": "from $18 a lesson",
-"les.tag": "One lesson",
-"les.h2": "How a lesson works",
+"les.tag": "2 ways",
+"les.h2": "How you learn",
+"learn.p": "One program, two ways to study. Pick yours:",
+"learn.aria": "Format",
+"learn.t": "With Daniel",
+"learn.tm": "50-min lesson · A1–B2",
+"learn.s": "On your own + speaking",
+"learn.sm": "25-min speaking · from&nbsp;A2",
+"learn.live": "with Daniel",
+"learn.self": "on your own, any time",
+"learn.1": "New topic",
+"learn.1t": "Daniel explains it through a real-life situation",
+"learn.1s": "A short video in your student area",
+"learn.2": "Practice",
+"learn.2t": "Exercises together, mistakes fixed on the spot",
+"learn.2s": "Online exercises at your own pace",
+"learn.3": "Speaking",
+"learn.3t": "You talk, Daniel corrects you",
+"learn.nt": "<b>Starting from zero?</b> A1 is always taught live: it’s the easiest way to get the sounds right and start talking.",
+"learn.ns": "<b>You’ll need the basics:</b> this format starts at A2. All your time with Daniel goes into speaking.",
+"learn.bt": "Book a free consultation",
+"learn.bs": "Sign up",
+"learn.test": "Not sure of your level? <a href=\"#test\">Take the test</a>",
 "les.m.you": "You",
-"les.s1": "<strong>Join by video call</strong> — from home, work or a café",
-"les.s2": "<strong>Warm-up:</strong> a chat in Spanish about your week",
-"les.s3": "<strong>A new topic built on a real situation</strong> — Daniel explains it clearly, in English if needed",
-"les.s4": "<strong>Speaking practice:</strong> you do the talking, Daniel gently corrects mistakes and pronunciation",
-"les.s5": "<strong>Notes after the lesson</strong> — new words and a short task for next time",
 "les.m.title": "Lesson 12 · At the pharmacy",
 "les.m.hint": "Pick the phrase",
 "les.m.nav": "Sections",
@@ -1173,32 +1147,6 @@
 "les.m.n5": "Practice",
 "les.m.n6": "Notes",
 "les.cap": "Sample lesson screen",
-"ways.h2": "Two ways to learn",
-"ways.p": "Every lesson in the program has three steps: Present (a new topic), Practice (exercises) and Produce (speaking). You choose which of them you do live with Daniel.",
-"ways.l1": "Teacher-led",
-"ways.h1": "The whole lesson with Daniel",
-"ways.m1a": "Live lesson · 50 minutes",
-"ways.m1b": "Levels A1–B2",
-"ways.st1": "Present",
-"ways.st2": "Practice",
-"ways.st3": "Produce",
-"ways.live": "with Daniel",
-"ways.self": "on your own",
-"ways.p1": "Daniel explains the new topic, you practise it straight away, then put it to use in conversation. All three steps, in one lesson.",
-"ways.a1": "Ask a question at any moment and get an answer right away — in English if needed",
-"ways.a2": "Mistakes get fixed on the spot, before they stick",
-"ways.n1": "<b>Starting from zero?</b> Then this is the format for you: A1 is always taught live. It’s easier that way — you get the pronunciation right from the first lessons, and starting to speak isn’t scary at all.",
-"ways.b1": "Start with a free consultation",
-"ways.l2": "Self-study + speaking",
-"ways.h2b": "Study on your own, speak with Daniel",
-"ways.m2a": "Live session · 25 minutes",
-"ways.m2b": "From A2",
-"ways.p2": "From A2, if you like, you can go through the explanations, videos and exercises on your own in the student area, whenever suits you. Then you join a short live session — nothing but speaking practice.",
-"ways.c1": "Your own pace: every day, or just at weekends",
-"ways.c2": "All your time with Daniel goes into speaking",
-"ways.n2": "This is called <b>flipped learning</b>: you learn the theory at home and spend all your live time on what you’re learning the language for — talking.",
-"ways.b2": "Sign up",
-"ways.s2": "Not sure of your level? <a href=\"#test\">Take the test</a>",
 "pr.h2": "Pricing",
 "pr.p": "The bigger the pack, the cheaper each lesson. Your first consultation is free.",
 "pr.l1": "One-to-one",
@@ -1302,6 +1250,14 @@
         apply(b.dataset.setlang);
       }));
     })();
+  </script>
+  <script>
+    /* "How you learn" switch: shows the steps, note and button for the chosen format. */
+    document.querySelectorAll('[data-learn-mode]').forEach((b) => b.addEventListener('click', () => {
+      const box = b.closest('.learn');
+      box.dataset.mode = b.dataset.learnMode;
+      box.querySelectorAll('[data-learn-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
   </script>
   <script>
     'use strict';
