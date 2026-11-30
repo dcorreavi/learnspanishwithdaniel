@@ -90,6 +90,8 @@
     .nav-links a{text-decoration:none;color:var(--muted)}
     .nav-links a:hover{color:var(--ink)}
     .nav-end{display:flex;align-items:center;gap:12px}
+    .nav-login{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}
+    .nav-login:hover{color:var(--blue)}
     .lang-switch{display:inline-flex;padding:3px;border-radius:100px;background:var(--grey)}
     .lang-switch button{min-width:38px;min-height:32px;padding:0 8px;border:0;border-radius:100px;background:none;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
     .lang-switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -512,6 +514,7 @@
         <a href="#test" data-i18n="nav.test">Тест уровня</a>
       </div>
       <div class="nav-end">
+        <a class="nav-login" href="https://app.learnspanishwithdaniel.xyz/?lang=ru" data-login data-i18n="nav.login">Войти</a>
         <div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div>
         <a class="btn btn-blue btn-sm nav-cta" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="header"><span data-i18n="cta.free">Бесплатная консультация</span></a>
       </div>
@@ -962,6 +965,7 @@
 "nav.pricing": "Pricing",
 "nav.reviews": "Reviews",
 "nav.test": "Level test",
+"nav.login": "Log in",
 "cta.free": "Free consultation",
 "hero.h1": "From zero to conversational Spanish <em>in&nbsp;6&nbsp;months</em>",
 "hero.n1": "For anyone tired of <b>textbook phrases</b> nobody actually says and <b>dull grammar drills</b>",
@@ -1155,6 +1159,8 @@
         document.documentElement.lang = lang;
         document.querySelectorAll('[data-setlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setlang === lang)));
         window.SITE_LANG = lang;
+        /* The student area is on another domain, so it can't read the saved choice: pass it in the link. */
+        document.querySelectorAll('[data-login]').forEach((a) => { a.href = 'https://app.learnspanishwithdaniel.xyz/?lang=' + lang; });
       }
       apply(window.SITE_LANG === 'ru' ? 'ru' : 'en');
       document.documentElement.classList.remove('i18n-wait');
