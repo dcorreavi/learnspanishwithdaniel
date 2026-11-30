@@ -844,7 +844,7 @@
             </ul>
             <p class="way-note" data-i18n="ways.n2">Такой подход называют <b>«перевёрнутым классом»</b>: теорию изучаете дома, а живое время целиком тратите на то, ради чего учите язык, — на разговор.</p>
             <div class="way-foot">
-              <a class="btn btn-blue btn-sm" href="https://app.learnspanishwithdaniel.xyz/?lang=ru&amp;signup=1" data-signup><span data-i18n="ways.b2">Зарегистрироваться</span></a>
+              <a class="btn btn-blue btn-sm" href="https://app.learnspanishwithdaniel.xyz/?lang=ru&amp;signup=1&amp;track=self_study" data-signup-track="self_study"><span data-i18n="ways.b2">Зарегистрироваться</span></a>
               <small data-i18n="ways.s2">Не знаете свой уровень? <a href="#test">Пройдите тест</a></small>
             </div>
           </article>
@@ -1305,6 +1305,8 @@
         /* The student area is on another domain, so it can't read the saved choice: pass it in the link. */
         document.querySelectorAll('[data-login]').forEach((a) => { a.href = 'https://app.learnspanishwithdaniel.xyz/?lang=' + lang; });
         document.querySelectorAll('[data-signup]').forEach((a) => { a.href = 'https://app.learnspanishwithdaniel.xyz/?lang=' + lang + '&signup=1'; });
+        /* A sign-up link inside a study-track card also says which track was picked, so the student area can preselect it. */
+        document.querySelectorAll('[data-signup-track]').forEach((a) => { a.href = 'https://app.learnspanishwithdaniel.xyz/?lang=' + lang + '&signup=1&track=' + encodeURIComponent(a.dataset.signupTrack); });
       }
       apply(window.SITE_LANG === 'ru' ? 'ru' : 'en');
       document.documentElement.classList.remove('i18n-wait');
