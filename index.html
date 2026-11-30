@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta data-i18n-attr="content:meta.desc" name="description" content="Испанский с нуля до разговорного за 6 месяцев: понятная программа из 3 уровней по 60 уроков. Онлайн, с преподавателем-носителем, который говорит по-русски. Бесплатная консультация — 20 минут.">
+  <meta data-i18n-attr="content:meta.desc" name="description" content="Испанский с нуля до разговорного за 6 месяцев: понятная программа из 4 уровней (A1–B2) по 60 уроков. Онлайн, с преподавателем-носителем, который говорит по-русски. Бесплатная консультация — 20 минут.">
   <meta property="og:title" content="Испанский с нуля до разговорного за 6 месяцев — с Даниэлем">
   <meta property="og:description" content="Испанский для жизни, работы и путешествий. Преподаватель говорит по-русски. Бесплатная 20-минутная консультация.">
   <meta property="og:type" content="website">
@@ -207,16 +207,16 @@
     .big60 b{font-size:clamp(84px,10vw,132px);font-weight:700;line-height:.85;letter-spacing:-.05em;color:var(--blue)}
     .big60 span{font-size:18px;line-height:1.3;color:var(--muted)}
     .big60 span strong{display:block;color:var(--ink);font-size:22px;font-weight:600}
-    .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
-    .level{position:relative;background:#fff;border-radius:var(--radius);padding:30px 30px 32px;display:flex;flex-direction:column;border:2px solid transparent}
+    .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
+    .level{position:relative;background:#fff;border-radius:var(--radius);padding:30px 24px 30px;display:flex;flex-direction:column;border:2px solid transparent}
     .level-1{--lc:var(--coral);border-color:var(--coral)}
     .level-2{--lc:var(--blue)}
     .level-3{--lc:#13A06E}
+    .level-4{--lc:var(--ink)}
     .level-goal{position:absolute;top:-15px;left:28px;background:var(--coral);color:#fff;font-size:13px;font-weight:600;padding:5px 13px;border-radius:100px}
     .level-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
     .level-num{background:var(--lc);color:#fff;font-weight:600;font-size:14px;padding:6px 14px;border-radius:100px}
-    .cefr{font-weight:700;color:var(--lc);font-size:15px;letter-spacing:.02em}
-    .level h3{font-size:26px;font-weight:500;margin-bottom:14px}
+    .level h3{font-size:23px;font-weight:500;margin-bottom:14px}
     .level-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
     .level-meta span{background:var(--grey);border-radius:100px;padding:5px 12px;font-size:14px;font-weight:500}
     .level-meta span:first-child{background:var(--lc);color:#fff}
@@ -419,7 +419,7 @@
     @media (max-width:1020px){
       .program-head{grid-template-columns:1fr}
       .big60{justify-self:start}
-      .levels{grid-template-columns:1fr;gap:34px;max-width:620px}
+      .levels{grid-template-columns:1fr 1fr;gap:34px 24px}
       .lesson{padding:84px 40px 48px}
       .lesson-grid{grid-template-columns:1fr;gap:44px}
       .mock{max-width:560px}
@@ -504,6 +504,7 @@
       .stage{flex-direction:row;align-items:center;gap:10px;padding:10px 14px;border-radius:14px}
       .stage b{flex:none;width:12px}
       .stage-who{margin-left:auto;white-space:nowrap}
+      .levels{grid-template-columns:1fr;max-width:620px}
       .level{padding:28px 22px}
       .band-inner{grid-template-columns:1fr;padding:32px 20px 26px}
       .faq summary{font-size:16px;padding:20px 16px 20px 20px}
@@ -693,7 +694,7 @@
       <div class="container">
         <div class="program-head reveal">
           <div class="section-head" style="margin:0">
-            <h2 id="program-title" data-i18n="prog.h2">Понятная программа: 3&nbsp;уровня по&nbsp;60&nbsp;уроков</h2>
+            <h2 id="program-title" data-i18n="prog.h2">Понятная программа: 4&nbsp;уровня по&nbsp;60&nbsp;уроков</h2>
             <p class="lead" data-i18n="prog.p">Вы всегда знаете, где вы сейчас и что дальше. При 2–3 занятиях в неделю один уровень — это примерно 6 месяцев.</p>
           </div>
           <div class="big60" aria-hidden="true"><b>60</b><span data-i18n="prog.big"><strong>уроков</strong>в каждом уровне</span></div>
@@ -701,36 +702,47 @@
         <div class="levels">
           <article class="level level-1 reveal">
             <span class="level-goal" data-i18n="prog.goal">Цель за 6 месяцев</span>
-            <div class="level-top"><span class="level-num" data-i18n="prog.l1">Уровень 1</span><span class="cefr">A1 → A2</span></div>
-            <h3 data-i18n="prog.l1h">С нуля до разговора</h3>
+            <div class="level-top"><span class="level-num">A1</span></div>
+            <h3 data-i18n="prog.a1h">Первые шаги</h3>
             <div class="level-meta"><span data-i18n="prog.lessons">60 уроков</span><span data-i18n="prog.months">≈ 6 месяцев</span></div>
             <p class="level-can" data-i18n="prog.can">Что вы сможете</p>
             <ul>
-              <li data-i18n="prog.l1a">Рассказать о себе, работе и планах</li>
-              <li data-i18n="prog.l1b">Справиться в кафе, магазине, у врача и в банке</li>
-              <li data-i18n="prog.l1c">Поддержать простой разговор с местными</li>
+              <li data-i18n="prog.a1a">Рассказать о себе, своей семье и работе</li>
+              <li data-i18n="prog.a1b">Справиться в кафе и магазине</li>
+              <li data-i18n="prog.a1c">Понять простой вопрос и ответить на него</li>
             </ul>
           </article>
           <article class="level level-2 reveal">
-            <div class="level-top"><span class="level-num" data-i18n="prog.l2">Уровень 2</span><span class="cefr">A2 → B1</span></div>
-            <h3 data-i18n="prog.l2h">Уверенный разговор</h3>
+            <div class="level-top"><span class="level-num">A2</span></div>
+            <h3 data-i18n="prog.a2h">Разговор на каждый день</h3>
             <div class="level-meta"><span data-i18n="prog.lessons">60 уроков</span><span data-i18n="prog.months">≈ 6 месяцев</span></div>
             <p class="level-can" data-i18n="prog.can">Что вы сможете</p>
             <ul>
-              <li data-i18n="prog.l2a">Говорить о прошлом и будущем без долгих пауз</li>
-              <li data-i18n="prog.l2b">Обсуждать работу, новости и свои впечатления</li>
-              <li data-i18n="prog.l2c">Смотреть сериалы на испанском с субтитрами</li>
+              <li data-i18n="prog.a2a">Справиться у врача, в банке и в госучреждениях</li>
+              <li data-i18n="prog.a2b">Рассказать, как прошли выходные и что планируете</li>
+              <li data-i18n="prog.a2c">Поддержать простой разговор с местными</li>
             </ul>
           </article>
           <article class="level level-3 reveal">
-            <div class="level-top"><span class="level-num" data-i18n="prog.l3">Уровень 3</span><span class="cefr">B1 → B2</span></div>
-            <h3 data-i18n="prog.l3h">Свободный испанский</h3>
+            <div class="level-top"><span class="level-num">B1</span></div>
+            <h3 data-i18n="prog.b1h">Уверенный разговор</h3>
             <div class="level-meta"><span data-i18n="prog.lessons">60 уроков</span><span data-i18n="prog.months">≈ 6 месяцев</span></div>
             <p class="level-can" data-i18n="prog.can">Что вы сможете</p>
             <ul>
-              <li data-i18n="prog.l3a">Спорить, шутить и отстаивать своё мнение</li>
-              <li data-i18n="prog.l3b">Работать и проходить собеседования на испанском</li>
-              <li data-i18n="prog.l3c">Понимать быструю речь носителей</li>
+              <li data-i18n="prog.b1a">Говорить о прошлом и будущем без долгих пауз</li>
+              <li data-i18n="prog.b1b">Обсуждать работу, новости и свои впечатления</li>
+              <li data-i18n="prog.b1c">Смотреть сериалы на испанском с субтитрами</li>
+            </ul>
+          </article>
+          <article class="level level-4 reveal">
+            <div class="level-top"><span class="level-num">B2</span></div>
+            <h3 data-i18n="prog.b2h">Свободный испанский</h3>
+            <div class="level-meta"><span data-i18n="prog.lessons">60 уроков</span><span data-i18n="prog.months">≈ 6 месяцев</span></div>
+            <p class="level-can" data-i18n="prog.can">Что вы сможете</p>
+            <ul>
+              <li data-i18n="prog.b2a">Спорить, шутить и отстаивать своё мнение</li>
+              <li data-i18n="prog.b2b">Работать и проходить собеседования на испанском</li>
+              <li data-i18n="prog.b2c">Понимать быструю речь носителей</li>
             </ul>
           </article>
         </div>
@@ -800,7 +812,7 @@
           <article class="way way-1 reveal">
             <span class="way-label" data-i18n="ways.l1">С преподавателем</span>
             <h3 data-i18n="ways.h1">Весь урок — вместе с Даниэлем</h3>
-            <div class="way-meta"><span data-i18n="ways.m1a">Живой урок · 50 минут</span><span data-i18n="ways.m1b">Уровни 1–3</span></div>
+            <div class="way-meta"><span data-i18n="ways.m1a">Живой урок · 50 минут</span><span data-i18n="ways.m1b">Уровни A1–B2</span></div>
             <ol class="stages">
               <li class="stage live"><b>1</b><span class="stage-name" data-i18n="ways.st1">Объяснение</span><span class="stage-who"><i class="dot" aria-hidden="true"></i><span data-i18n="ways.live">с Даниэлем</span></span></li>
               <li class="stage live"><b>2</b><span class="stage-name" data-i18n="ways.st2">Тренировка</span><span class="stage-who"><i class="dot" aria-hidden="true"></i><span data-i18n="ways.live">с Даниэлем</span></span></li>
@@ -811,21 +823,21 @@
               <li data-i18n="ways.a1">Можно задать вопрос в любой момент и сразу получить ответ — по-русски, если нужно</li>
               <li data-i18n="ways.a2">Ошибки поправляем на месте, пока они не закрепились</li>
             </ul>
-            <p class="way-note" data-i18n="ways.n1"><b>Начинаете с нуля?</b> Тогда этот формат для вас: первый уровень проходим только вместе. Так проще — с первых уроков ставим правильное произношение, и начать говорить совсем не страшно.</p>
+            <p class="way-note" data-i18n="ways.n1"><b>Начинаете с нуля?</b> Тогда этот формат для вас: уровень A1 проходим только вместе. Так проще — с первых уроков ставим правильное произношение, и начать говорить совсем не страшно.</p>
             <div class="way-foot">
               <a class="btn btn-coral btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="two-ways-teacher"><span data-i18n="ways.b1">Начать с бесплатной консультации</span></a>
             </div>
           </article>
           <article class="way way-2 reveal">
             <span class="way-label" data-i18n="ways.l2">Сами + разговорная практика</span>
-            <h3 data-i18n="ways.h2b">Теория — сами, разговор —&nbsp;с&nbsp;Даниэлем</h3>
-            <div class="way-meta"><span data-i18n="ways.m2a">Живая встреча · 25 минут</span><span data-i18n="ways.m2b">Уровни 2–3</span></div>
+            <h3 data-i18n="ways.h2b">Теория&nbsp;— сами, разговор&nbsp;— с&nbsp;Даниэлем</h3>
+            <div class="way-meta"><span data-i18n="ways.m2a">Живая встреча · 25 минут</span><span data-i18n="ways.m2b">С уровня A2</span></div>
             <ol class="stages">
               <li class="stage"><b>1</b><span class="stage-name" data-i18n="ways.st1">Объяснение</span><span class="stage-who"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span data-i18n="ways.self">сами</span></span></li>
               <li class="stage"><b>2</b><span class="stage-name" data-i18n="ways.st2">Тренировка</span><span class="stage-who"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span data-i18n="ways.self">сами</span></span></li>
               <li class="stage live"><b>3</b><span class="stage-name" data-i18n="ways.st3">Разговор</span><span class="stage-who"><i class="dot" aria-hidden="true"></i><span data-i18n="ways.live">с Даниэлем</span></span></li>
             </ol>
-            <p data-i18n="ways.p2">Объяснения, видео и упражнения вы проходите сами в личном кабинете, когда вам удобно. А потом приходите на короткую живую встречу — только разговорная практика.</p>
+            <p data-i18n="ways.p2">Если хотите, с уровня A2 объяснения, видео и упражнения можно проходить самостоятельно в личном кабинете, когда вам удобно. А потом приходите на короткую живую встречу — только разговорная практика.</p>
             <ul>
               <li data-i18n="ways.c1">Свой темп: хоть каждый день, хоть только по выходным</li>
               <li data-i18n="ways.c2">Всё время с Даниэлем уходит на разговор</li>
@@ -857,7 +869,7 @@
           <article class="folder folder-blue reveal">
             <h3 data-i18n="fmt.h1">Индивидуально</h3>
             <p data-i18n="fmt.p1">Всё внимание — вам: больше разговорной практики, темы и темп под ваши задачи.</p>
-            <div class="pills"><span class="pill" data-i18n="fmt.t1">Уровень 1</span><span class="pill" data-i18n="fmt.t1b">Уровень 2</span><span class="pill" data-i18n="fmt.t1c">Уровень 3</span><span class="pill solid" data-i18n="fmt.t2">Разговорная практика</span></div>
+            <div class="pills"><span class="pill">A1</span><span class="pill">A2</span><span class="pill">B1</span><span class="pill">B2</span><span class="pill solid" data-i18n="fmt.t2">Разговорная практика</span></div>
             <div class="folder-foot">
               <a class="btn btn-coral btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="format-one-to-one"><span data-i18n="fmt.b1">Обсудить на консультации</span></a>
               <small data-i18n="fmt.s1">от $20 за урок</small>
@@ -1008,7 +1020,7 @@
         </div>
         <div class="faq reveal">
           <details><summary><span data-i18n="faq.q1">Я совсем не говорю по-испански. Можно прийти?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a1">Конечно. Начать с нуля — нормально. На консультации мы можем говорить по-русски, а испанский подключать постепенно.</p></details>
-          <details><summary><span data-i18n="faq.q5">Сколько длится обучение?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a5">Программа — это 3 уровня по 60 уроков. При 2–3 занятиях в неделю один уровень занимает около 6 месяцев: за первый вы с нуля доходите до живого разговора на бытовые темы. Можно заниматься чаще или реже — идём в вашем темпе.</p></details>
+          <details><summary><span data-i18n="faq.q5">Сколько длится обучение?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a5">Программа — это 4 уровня (A1, A2, B1, B2) по 60 уроков. При 2–3 занятиях в неделю один уровень занимает около 6 месяцев: за первый, A1, вы с нуля начинаете говорить на простые бытовые темы. Можно заниматься чаще или реже — идём в вашем темпе.</p></details>
           <details><summary><span data-i18n="faq.q6">Сколько стоят уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a6">Индивидуальные — от $20 за урок: пакет из 4 уроков стоит $25 за урок, из 8 — $22, из 16 — $20. В мини-группе — от $12 за урок. Первая консультация бесплатная.</p></details>
           <details><summary><span data-i18n="faq.q2">Консультация действительно бесплатная?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a2">Да. За 20 минут мы определим ваш текущий уровень, обсудим цели и подберём подходящий формат. Платить за консультацию не нужно.</p></details>
           <details><summary><span data-i18n="faq.q3">Если я живу не в Испании, смогу заниматься?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a3">Да. Уроки проходят онлайн, так что можно подключаться из другой страны. Удобное время выберем с учётом часовых поясов.</p></details>
@@ -1057,7 +1069,7 @@
     // English text for every element tagged data-i18n / data-i18n-attr. The Russian stays in the HTML.
     const I18N_EN = {
 "meta.title": "From zero to conversational Spanish in 6 months — with Daniel",
-"meta.desc": "From zero to conversational Spanish in 6 months: a clear program of 3 levels, 60 lessons each. Online, with a native-speaker teacher. Free 20-minute consultation.",
+"meta.desc": "From zero to conversational Spanish in 6 months: a clear program of 4 levels (A1–B2), 60 lessons each. Online, with a native-speaker teacher. Free 20-minute consultation.",
 "skip": "Skip to content",
 "nav.aria": "Main navigation",
 "brand.aria": "Home — Spanish with Daniel",
@@ -1110,28 +1122,29 @@
 "why.dp": "Lessons built around your goal, schedule and pace. We don’t move on until a topic has stuck.",
 "why.t1": "lesson 1",
 "why.t2": "lesson 60: real conversation",
-"prog.h2": "A clear program: 3&nbsp;levels, 60&nbsp;lessons each",
+"prog.h2": "A clear program: 4&nbsp;levels, 60&nbsp;lessons each",
 "prog.p": "You always know where you are and what comes next. With 2–3 lessons a week, one level takes about 6 months.",
 "prog.big": "<strong>lessons</strong>in every level",
 "prog.goal": "Your 6-month goal",
 "prog.lessons": "60 lessons",
 "prog.months": "≈ 6 months",
 "prog.can": "What you’ll be able to do",
-"prog.l1": "Level 1",
-"prog.l1h": "From zero to conversation",
-"prog.l1a": "Talk about yourself, your work and your plans",
-"prog.l1b": "Handle cafés, shops, the doctor and the bank",
-"prog.l1c": "Keep up a simple conversation with locals",
-"prog.l2": "Level 2",
-"prog.l2h": "Confident conversation",
-"prog.l2a": "Talk about the past and future without long pauses",
-"prog.l2b": "Discuss work, the news and how you feel about things",
-"prog.l2c": "Watch Spanish series with subtitles",
-"prog.l3": "Level 3",
-"prog.l3h": "Fluent Spanish",
-"prog.l3a": "Argue, joke and stand your ground",
-"prog.l3b": "Work and do job interviews in Spanish",
-"prog.l3c": "Follow fast native speech",
+"prog.a1h": "First steps",
+"prog.a1a": "Talk about yourself, your family and your work",
+"prog.a1b": "Get by in cafés and shops",
+"prog.a1c": "Understand a simple question and answer it",
+"prog.a2h": "Everyday conversations",
+"prog.a2a": "Handle the doctor, the bank and official offices",
+"prog.a2b": "Say how your weekend went and what you’re planning",
+"prog.a2c": "Keep up a simple conversation with locals",
+"prog.b1h": "Confident conversation",
+"prog.b1a": "Talk about the past and future without long pauses",
+"prog.b1b": "Discuss work, the news and how you feel about things",
+"prog.b1c": "Watch Spanish series with subtitles",
+"prog.b2h": "Fluent Spanish",
+"prog.b2a": "Argue, joke and stand your ground",
+"prog.b2b": "Work and do job interviews in Spanish",
+"prog.b2c": "Follow fast native speech",
 "prog.foot": "Already speak a little? We’ll start at your level — we’ll find it in the free consultation.",
 "prog.btn": "Find my level",
 "fmt.h2": "Choose your format",
@@ -1139,9 +1152,6 @@
 "fmt.note": "Spanish can be easy — and fun!",
 "fmt.h1": "One-to-one",
 "fmt.p1": "All the attention on you: more speaking practice, with topics and pace set by your goals.",
-"fmt.t1": "Level 1",
-"fmt.t1b": "Level 2",
-"fmt.t1c": "Level 3",
 "fmt.t2": "Conversation practice",
 "fmt.b1": "Discuss it on a free call",
 "fmt.s1": "from $20 a lesson",
@@ -1175,7 +1185,7 @@
 "ways.l1": "Teacher-led",
 "ways.h1": "The whole lesson with Daniel",
 "ways.m1a": "Live lesson · 50 minutes",
-"ways.m1b": "Levels 1–3",
+"ways.m1b": "Levels A1–B2",
 "ways.st1": "Present",
 "ways.st2": "Practice",
 "ways.st3": "Produce",
@@ -1184,13 +1194,13 @@
 "ways.p1": "Daniel explains the new topic, you practise it straight away, then put it to use in conversation. All three steps, in one lesson.",
 "ways.a1": "Ask a question at any moment and get an answer right away — in English if needed",
 "ways.a2": "Mistakes get fixed on the spot, before they stick",
-"ways.n1": "<b>Starting from zero?</b> Then this is the format for you: Level 1 is always taught live. It’s easier that way — you get the pronunciation right from the first lessons, and starting to speak isn’t scary at all.",
+"ways.n1": "<b>Starting from zero?</b> Then this is the format for you: A1 is always taught live. It’s easier that way — you get the pronunciation right from the first lessons, and starting to speak isn’t scary at all.",
 "ways.b1": "Start with a free consultation",
 "ways.l2": "Self-study + speaking",
 "ways.h2b": "Study on your own, speak with Daniel",
 "ways.m2a": "Live session · 25 minutes",
-"ways.m2b": "Levels 2–3",
-"ways.p2": "You go through the explanations, videos and exercises on your own in the student area, whenever suits you. Then you join a short live session — nothing but speaking practice.",
+"ways.m2b": "From A2",
+"ways.p2": "From A2, if you like, you can go through the explanations, videos and exercises on your own in the student area, whenever suits you. Then you join a short live session — nothing but speaking practice.",
 "ways.c1": "Your own pace: every day, or just at weekends",
 "ways.c2": "All your time with Daniel goes into speaking",
 "ways.n2": "This is called <b>flipped learning</b>: you learn the theory at home and spend all your live time on what you’re learning the language for — talking.",
@@ -1256,7 +1266,7 @@
 "faq.q1": "I don’t speak any Spanish at all. Can I still join?",
 "faq.a1": "Of course. Starting from zero is normal. In the consultation we can talk in English and bring in Spanish gradually.",
 "faq.q5": "How long does it take?",
-"faq.a5": "The program is 3 levels of 60 lessons each. With 2–3 lessons a week, one level takes about 6 months: in the first one you go from zero to real conversation about everyday life. You can study more or less often — we go at your pace.",
+"faq.a5": "The program is 4 levels (A1, A2, B1, B2) of 60 lessons each. With 2–3 lessons a week, one level takes about 6 months: in the first one, A1, you go from zero to talking about simple everyday things. You can study more or less often — we go at your pace.",
 "faq.q6": "How much are the lessons?",
 "faq.a6": "One-to-one lessons start at $20: a pack of 4 lessons is $25 per lesson, 8 lessons is $22 and 16 lessons is $20. Mini-group lessons start at $12 per lesson. The first consultation is free.",
 "faq.q2": "Is the consultation really free?",
