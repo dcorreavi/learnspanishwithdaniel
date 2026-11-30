@@ -202,29 +202,14 @@
     .tag-2{right:0;top:0}
 
     /* Program */
-    .program-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:52px}
-    .big60{display:flex;align-items:center;gap:18px;justify-self:end}
-    .big60 b{font-size:clamp(84px,10vw,132px);font-weight:700;line-height:.85;letter-spacing:-.05em;color:var(--blue)}
-    .big60 span{font-size:18px;line-height:1.3;color:var(--muted)}
-    .big60 span strong{display:block;color:var(--ink);font-size:22px;font-weight:600}
-    .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
-    .level{position:relative;background:#fff;border-radius:var(--radius);padding:30px 24px 30px;display:flex;flex-direction:column;border:2px solid transparent}
-    .level-1{--lc:var(--coral);border-color:var(--coral)}
-    .level-2{--lc:var(--blue)}
-    .level-3{--lc:#13A06E}
-    .level-4{--lc:var(--ink)}
-    .level-goal{position:absolute;top:-15px;left:28px;background:var(--coral);color:#fff;font-size:13px;font-weight:600;padding:5px 13px;border-radius:100px}
-    .level-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-    .level-num{background:var(--lc);color:#fff;font-weight:600;font-size:14px;padding:6px 14px;border-radius:100px}
-    .level h3{font-size:23px;font-weight:500;margin-bottom:14px}
-    .level-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-    .level-meta span{background:var(--grey);border-radius:100px;padding:5px 12px;font-size:14px;font-weight:500}
-    .level-meta span:first-child{background:var(--lc);color:#fff}
-    .level-can{font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
-    .level ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-    .level li{position:relative;padding-left:32px;font-size:16px;line-height:1.45;color:#2d2f36}
-    .level li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--lc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
-    .levels-foot{margin-top:28px;background:#fff;border-radius:var(--radius);padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--muted);font-size:16px}
+    /* Program as one path: A1 -> A2 -> B1 -> B2, one name and one real-life outcome per stop. */
+    .path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+    .path::before{content:"";position:absolute;top:27px;left:28px;right:calc((100% - 72px)/4 - 28px);height:3px;border-radius:3px;background:rgba(59,43,245,.22)}
+    .stop{position:relative;display:grid;align-content:start;gap:8px}
+    .stop-code{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:18px;letter-spacing:-.01em;margin-bottom:14px;box-shadow:0 0 0 6px var(--grey)}
+    .stop h3{font-size:22px;font-weight:600;line-height:1.2;text-wrap:balance}
+    .stop p{font-size:16px;line-height:1.45;color:#4a4d57;max-width:24ch}
+    .levels-foot{margin-top:48px;background:#fff;border-radius:var(--radius);padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--muted);font-size:16px}
 
     /* How a lesson works */
     .lesson{position:relative;background:#141417;color:#fff;border-radius:32px;padding:84px 64px 64px;overflow:hidden}
@@ -376,9 +361,12 @@
     html.i18n-wait body{visibility:hidden}
 
     @media (max-width:1020px){
-      .program-head{grid-template-columns:1fr}
-      .big60{justify-self:start}
-      .levels{grid-template-columns:1fr 1fr;gap:34px 24px}
+      .path{grid-template-columns:1fr;gap:26px;max-width:620px}
+      .path::before{top:28px;bottom:28px;left:27px;right:auto;width:3px;height:auto}
+      .stop{grid-template-columns:56px 1fr;column-gap:20px;row-gap:4px;align-items:center}
+      .stop-code{grid-row:1 / span 2;margin:0}
+      .stop h3{align-self:end}
+      .stop p{align-self:start;max-width:none}
       .lesson{padding:84px 40px 48px}
       .lesson-grid{grid-template-columns:1fr;gap:44px}
       .mock{max-width:560px}
@@ -457,8 +445,11 @@
       .mock-q{font-size:16px}
       .mock-opt{font-size:12.5px;padding:8px 12px}
       .mock-nav{padding:9px;font-size:11px;gap:5px}
-      .levels{grid-template-columns:1fr;max-width:620px}
-      .level{padding:28px 22px}
+      .stop-code{width:48px;height:48px;font-size:16px}
+      .stop{grid-template-columns:48px 1fr;column-gap:16px}
+      .path::before{left:23px;top:24px;bottom:24px}
+      .stop h3{font-size:19px}
+      .stop p{font-size:15px}
       .band-inner{grid-template-columns:1fr;padding:32px 20px 26px}
       .faq summary{font-size:16px;padding:20px 16px 20px 20px}
       .faq details p{padding:0 20px 22px}
@@ -644,62 +635,18 @@
     <!-- PROGRAM -->
     <section class="section section-grey" id="program" aria-labelledby="program-title">
       <div class="container">
-        <div class="program-head reveal">
-          <div class="section-head" style="margin:0">
-            <h2 id="program-title" data-i18n="prog.h2">Понятная программа: 4&nbsp;уровня по&nbsp;60&nbsp;уроков</h2>
-            <p class="lead" data-i18n="prog.p">Вы всегда знаете, где вы сейчас и что дальше. При 2–3 занятиях в неделю один уровень — это примерно 6 месяцев.</p>
-          </div>
-          <div class="big60" aria-hidden="true"><b>60</b><span data-i18n="prog.big"><strong>уроков</strong>в каждом уровне</span></div>
+        <div class="section-head reveal">
+          <h2 id="program-title" data-i18n="prog.h2">От первых слов до свободного испанского</h2>
+          <p class="lead" data-i18n="prog.p">4 уровня, в каждом 60 уроков — примерно 6 месяцев при 2–3 занятиях в неделю.</p>
         </div>
-        <div class="levels">
-          <article class="level level-1 reveal">
-            <span class="level-goal" data-i18n="prog.goal">Цель за 6 месяцев</span>
-            <div class="level-top"><span class="level-num">A1</span></div>
-            <h3 data-i18n="prog.a1h">Первые шаги</h3>
-            <div class="level-meta"><span data-i18n="prog.lessons">60 уроков</span><span data-i18n="prog.months">≈ 6 месяцев</span></div>
-            <p class="level-can" data-i18n="prog.can">Что вы сможете</p>
-            <ul>
-              <li data-i18n="prog.a1a">Рассказать о себе, своей семье и работе</li>
-              <li data-i18n="prog.a1b">Справиться в кафе и магазине</li>
-              <li data-i18n="prog.a1c">Понять простой вопрос и ответить на него</li>
-            </ul>
-          </article>
-          <article class="level level-2 reveal">
-            <div class="level-top"><span class="level-num">A2</span></div>
-            <h3 data-i18n="prog.a2h">Разговор на каждый день</h3>
-            <div class="level-meta"><span data-i18n="prog.lessons">60 уроков</span><span data-i18n="prog.months">≈ 6 месяцев</span></div>
-            <p class="level-can" data-i18n="prog.can">Что вы сможете</p>
-            <ul>
-              <li data-i18n="prog.a2a">Справиться у врача, в банке и в госучреждениях</li>
-              <li data-i18n="prog.a2b">Рассказать, как прошли выходные и что планируете</li>
-              <li data-i18n="prog.a2c">Поддержать простой разговор с местными</li>
-            </ul>
-          </article>
-          <article class="level level-3 reveal">
-            <div class="level-top"><span class="level-num">B1</span></div>
-            <h3 data-i18n="prog.b1h">Уверенный разговор</h3>
-            <div class="level-meta"><span data-i18n="prog.lessons">60 уроков</span><span data-i18n="prog.months">≈ 6 месяцев</span></div>
-            <p class="level-can" data-i18n="prog.can">Что вы сможете</p>
-            <ul>
-              <li data-i18n="prog.b1a">Говорить о прошлом и будущем без долгих пауз</li>
-              <li data-i18n="prog.b1b">Обсуждать работу, новости и свои впечатления</li>
-              <li data-i18n="prog.b1c">Смотреть сериалы на испанском с субтитрами</li>
-            </ul>
-          </article>
-          <article class="level level-4 reveal">
-            <div class="level-top"><span class="level-num">B2</span></div>
-            <h3 data-i18n="prog.b2h">Свободный испанский</h3>
-            <div class="level-meta"><span data-i18n="prog.lessons">60 уроков</span><span data-i18n="prog.months">≈ 6 месяцев</span></div>
-            <p class="level-can" data-i18n="prog.can">Что вы сможете</p>
-            <ul>
-              <li data-i18n="prog.b2a">Спорить, шутить и отстаивать своё мнение</li>
-              <li data-i18n="prog.b2b">Работать и проходить собеседования на испанском</li>
-              <li data-i18n="prog.b2c">Понимать быструю речь носителей</li>
-            </ul>
-          </article>
-        </div>
+        <ol class="path reveal">
+          <li class="stop"><span class="stop-code">A1</span><h3 data-i18n="prog.a1h">Первые шаги</h3><p data-i18n="prog.a1">Рассказать о себе и справиться в кафе</p></li>
+          <li class="stop"><span class="stop-code">A2</span><h3 data-i18n="prog.a2h">Разговор на каждый день</h3><p data-i18n="prog.a2">Сходить к врачу или в банк</p></li>
+          <li class="stop"><span class="stop-code">B1</span><h3 data-i18n="prog.b1h">Уверенный разговор</h3><p data-i18n="prog.b1">Смотреть сериалы на испанском с субтитрами</p></li>
+          <li class="stop"><span class="stop-code">B2</span><h3 data-i18n="prog.b2h">Свободный испанский</h3><p data-i18n="prog.b2">Пройти собеседование на испанском</p></li>
+        </ol>
         <div class="levels-foot reveal">
-          <span data-i18n="prog.foot">Уже немного говорите? Начнём с вашего уровня — определим его на бесплатной консультации.</span>
+          <span data-i18n="prog.foot">Уже немного говорите? Начнём с вашего уровня.</span>
           <a class="btn btn-blue btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="program"><span data-i18n="prog.btn">Узнать свой уровень</span></a>
         </div>
       </div>
@@ -963,30 +910,17 @@
 "why.dp": "Lessons built around your goal, schedule and pace. We don’t move on until a topic has stuck.",
 "why.t1": "lesson 1",
 "why.t2": "lesson 60: real conversation",
-"prog.h2": "A clear program: 4&nbsp;levels, 60&nbsp;lessons each",
-"prog.p": "You always know where you are and what comes next. With 2–3 lessons a week, one level takes about 6 months.",
-"prog.big": "<strong>lessons</strong>in every level",
-"prog.goal": "Your 6-month goal",
-"prog.lessons": "60 lessons",
-"prog.months": "≈ 6 months",
-"prog.can": "What you’ll be able to do",
+"prog.h2": "From your first words to fluent Spanish",
+"prog.p": "4 levels of 60 lessons each — about 6 months per level with 2–3 lessons a week.",
 "prog.a1h": "First steps",
-"prog.a1a": "Talk about yourself, your family and your work",
-"prog.a1b": "Get by in cafés and shops",
-"prog.a1c": "Understand a simple question and answer it",
+"prog.a1": "Talk about yourself and get by in a café",
 "prog.a2h": "Everyday conversations",
-"prog.a2a": "Handle the doctor, the bank and official offices",
-"prog.a2b": "Say how your weekend went and what you’re planning",
-"prog.a2c": "Keep up a simple conversation with locals",
+"prog.a2": "Handle the doctor or the bank",
 "prog.b1h": "Confident conversation",
-"prog.b1a": "Talk about the past and future without long pauses",
-"prog.b1b": "Discuss work, the news and how you feel about things",
-"prog.b1c": "Watch Spanish series with subtitles",
+"prog.b1": "Watch Spanish series with subtitles",
 "prog.b2h": "Fluent Spanish",
-"prog.b2a": "Argue, joke and stand your ground",
-"prog.b2b": "Work and do job interviews in Spanish",
-"prog.b2c": "Follow fast native speech",
-"prog.foot": "Already speak a little? We’ll start at your level — we’ll find it in the free consultation.",
+"prog.b2": "Do a job interview in Spanish",
+"prog.foot": "Already speak a little? We’ll start at your level.",
 "prog.btn": "Find my level",
 "les.tag": "2 ways",
 "les.h2": "How you learn",
