@@ -290,7 +290,6 @@
     .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
     .price{position:relative;background:var(--grey);border-radius:var(--radius);padding:36px 36px 34px;display:flex;flex-direction:column}
     .price-1{--pc:var(--blue)}
-    .price-2{--pc:var(--coral)}
     .price-label{align-self:flex-start;background:var(--pc);color:#fff;font-size:14px;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:10px}
     .price-from{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}
     .price-from small{font-size:18px;color:var(--muted)}
@@ -303,6 +302,12 @@
     .best{display:inline-block;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:700;padding:3px 9px;border-radius:100px;margin-left:8px;white-space:nowrap}
     .price .btn{margin-top:auto;white-space:normal;text-align:center}
     .price-note{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
+    /* One price card on its own: price and button on the left, packs on the right. */
+    .price-grid.solo{grid-template-columns:1fr}
+    .price-solo{display:grid;grid-template-columns:1fr 1.15fr;column-gap:64px;align-items:center;padding:44px 52px}
+    .price-main{display:flex;flex-direction:column;align-items:flex-start}
+    .price-solo .packs{margin:0}
+    .price-solo .btn{margin-top:30px}
 
     /* Formats */
     .formats-top{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:60px}
@@ -314,15 +319,18 @@
     .folder::before{content:"";position:absolute;top:-27px;right:0;width:56%;height:28px;background:inherit;border-radius:14px 24px 0 0}
     .folder::after{content:"";position:absolute;top:-14px;right:56%;width:14px;height:14px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--fc) 14px)}
     .folder-blue{background:var(--blue);--fc:var(--blue)}
-    .folder-coral{background:var(--coral);--fc:var(--coral)}
     .folder h3{font-size:30px;font-weight:500;margin-bottom:18px}
     .folder p{opacity:.92;font-size:16px;max-width:420px;margin-bottom:34px}
     .folder .pills{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
     .folder .pill{border-color:rgba(255,255,255,.8);color:#fff}
-    .folder-coral .pill{background:#fff;border-color:#fff;color:var(--coral)}
     .folder .pill.solid{background:#fff;color:var(--blue);border-color:#fff}
     .folder-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
     .folder-foot small{font-size:14px;opacity:.85}
+    /* One format card on its own: text on the left, tags and button on the right. */
+    .format-grid.solo{grid-template-columns:1fr}
+    .folder-solo{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:center}
+    .folder-solo p{margin-bottom:0}
+    .folder-solo .folder-side .pills{margin-bottom:32px}
 
     /* Consultation */
     .consult-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:stretch}
@@ -424,6 +432,12 @@
       .lesson-grid{grid-template-columns:1fr;gap:44px}
       .mock{max-width:560px}
       .price-grid{grid-template-columns:1fr;max-width:620px}
+      .price-solo{display:flex;flex-direction:column;align-items:stretch;padding:36px 36px 34px}
+      .price-main{display:contents}
+      .price-solo .packs{margin:24px 0 28px;order:1}
+      .price-solo .btn{margin-top:0;order:2;align-self:stretch}
+      .folder-solo{display:flex;flex-direction:column}
+      .folder-solo p{margin-bottom:34px}
       .ways{grid-template-columns:1fr;max-width:620px}
       .nav-links{display:none}
       .hero-grid{grid-template-columns:1fr;gap:56px}
@@ -857,7 +871,7 @@
       <div class="container">
         <div class="formats-top reveal">
           <div class="section-head" style="margin:0">
-            <h2 id="formats-title" data-i18n="fmt.h2">Выберите свой формат</h2>
+            <h2 id="formats-title" data-i18n="fmt.h2">Уроки под ваш график</h2>
             <p class="lead" data-i18n="fmt.p">Плотный график, работа по сменам или маленький ребёнок? Не проблема — подберём формат, который впишется в вашу жизнь.</p>
           </div>
           <div class="sticky-note hand" aria-hidden="true">
@@ -865,23 +879,18 @@
             <svg viewBox="0 0 80 90" fill="none"><path d="M10 4c40 6 66 30 50 80" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/></svg>
           </div>
         </div>
-        <div class="format-grid">
-          <article class="folder folder-blue reveal">
-            <h3 data-i18n="fmt.h1">Индивидуально</h3>
-            <p data-i18n="fmt.p1">Всё внимание — вам: больше разговорной практики, темы и темп под ваши задачи.</p>
-            <div class="pills"><span class="pill">A1</span><span class="pill">A2</span><span class="pill">B1</span><span class="pill">B2</span><span class="pill solid" data-i18n="fmt.t2">Разговорная практика</span></div>
-            <div class="folder-foot">
-              <a class="btn btn-coral btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="format-one-to-one"><span data-i18n="fmt.b1">Обсудить на консультации</span></a>
-              <small data-i18n="fmt.s1">от $20 за урок</small>
+        <div class="format-grid solo">
+          <article class="folder folder-blue folder-solo reveal">
+            <div class="folder-text">
+              <h3 data-i18n="fmt.h1">Индивидуально</h3>
+              <p data-i18n="fmt.p1">Всё внимание — вам: больше разговорной практики, темы и темп под ваши задачи.</p>
             </div>
-          </article>
-          <article class="folder folder-coral reveal">
-            <h3 data-i18n="fmt.h2b">В мини-группе</h3>
-            <p data-i18n="fmt.p2">Живые диалоги и поддержка других учеников — для тех, кому веселее учиться вместе.</p>
-            <div class="pills"><span class="pill" data-i18n="fmt.t3">Живые диалоги</span><span class="pill" data-i18n="fmt.t4">Ролевые ситуации</span><span class="pill" data-i18n="fmt.t5">Поддержка группы</span></div>
-            <div class="folder-foot">
-              <a class="btn btn-blue btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="format-group"><span data-i18n="fmt.b2">Узнать о группах</span></a>
-              <small data-i18n="fmt.s2">от $12 за урок</small>
+            <div class="folder-side">
+              <div class="pills"><span class="pill">A1</span><span class="pill">A2</span><span class="pill">B1</span><span class="pill">B2</span><span class="pill solid" data-i18n="fmt.t2">Разговорная практика</span></div>
+              <div class="folder-foot">
+                <a class="btn btn-coral btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="format-one-to-one"><span data-i18n="fmt.b1">Обсудить на консультации</span></a>
+                <small data-i18n="fmt.s1">от $18 за урок</small>
+              </div>
             </div>
           </article>
         </div>
@@ -895,28 +904,19 @@
           <h2 id="pricing-title" data-i18n="pr.h2">Стоимость</h2>
           <p class="lead" data-i18n="pr.p">Чем больше пакет, тем дешевле урок. Первая консультация — бесплатно.</p>
         </div>
-        <div class="price-grid">
-          <article class="price price-1 reveal">
-            <span class="price-label" data-i18n="pr.l1">Индивидуально</span>
-            <div class="price-from"><small data-i18n="pr.from">от</small><b>$20</b><span data-i18n="pr.per">/ урок</span></div>
-            <p class="price-sub" data-i18n="pr.s1">Всё внимание — вам и вашим целям</p>
+        <div class="price-grid solo">
+          <article class="price price-1 price-solo reveal">
+            <div class="price-main">
+              <span class="price-label" data-i18n="pr.l1">Индивидуально</span>
+              <div class="price-from"><small data-i18n="pr.from">от</small><b>$18</b><span data-i18n="pr.per">/ урок</span></div>
+              <p class="price-sub" data-i18n="pr.s1">Всё внимание — вам и вашим целям</p>
+              <a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="pricing-one-to-one"><span data-i18n="pr.b1">Начать с бесплатной консультации</span></a>
+            </div>
             <ul class="packs">
               <li><span data-i18n="pr.p4">Пакет 4 урока</span><b data-i18n="pr.a4">$25 / урок</b></li>
-              <li><span data-i18n="pr.p8">Пакет 8 уроков</span><b data-i18n="pr.a8">$22 / урок</b></li>
-              <li><span><span data-i18n="pr.p16">Пакет 16 уроков</span><span class="best" data-i18n="pr.best">выгоднее всего</span></span><b data-i18n="pr.a16">$20 / урок</b></li>
+              <li><span data-i18n="pr.p8">Пакет 8 уроков</span><b data-i18n="pr.a8">$20 / урок</b></li>
+              <li><span><span data-i18n="pr.p16">Пакет 16 уроков</span><span class="best" data-i18n="pr.best">выгоднее всего</span></span><b data-i18n="pr.a16">$18 / урок</b></li>
             </ul>
-            <a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="pricing-one-to-one"><span data-i18n="pr.b1">Начать с бесплатной консультации</span></a>
-          </article>
-          <article class="price price-2 reveal">
-            <span class="price-label" data-i18n="pr.l2">В мини-группе</span>
-            <div class="price-from"><small data-i18n="pr.from">от</small><b>$12</b><span data-i18n="pr.per">/ урок</span></div>
-            <p class="price-sub" data-i18n="pr.s2">Живая практика в небольшой группе — дешевле</p>
-            <ul class="packs">
-              <li><span data-i18n="pr.p4">Пакет 4 урока</span><b data-i18n="pr.g4">$15 / урок</b></li>
-              <li><span data-i18n="pr.p8">Пакет 8 уроков</span><b data-i18n="pr.g8">$13 / урок</b></li>
-              <li><span><span data-i18n="pr.p16">Пакет 16 уроков</span><span class="best" data-i18n="pr.best">выгоднее всего</span></span><b data-i18n="pr.g16">$12 / урок</b></li>
-            </ul>
-            <a class="btn btn-blue" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="pricing-group"><span data-i18n="pr.b2">Узнать о группах</span></a>
           </article>
         </div>
         <p class="price-note reveal" data-i18n="pr.note">Цены в долларах США за один урок. Расписание и оплату обсудим на консультации.</p>
@@ -1021,10 +1021,10 @@
         <div class="faq reveal">
           <details><summary><span data-i18n="faq.q1">Я совсем не говорю по-испански. Можно прийти?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a1">Конечно. Начать с нуля — нормально. На консультации мы можем говорить по-русски, а испанский подключать постепенно.</p></details>
           <details><summary><span data-i18n="faq.q5">Сколько длится обучение?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a5">Программа — это 4 уровня (A1, A2, B1, B2) по 60 уроков. При 2–3 занятиях в неделю один уровень занимает около 6 месяцев: за первый, A1, вы с нуля начинаете говорить на простые бытовые темы. Можно заниматься чаще или реже — идём в вашем темпе.</p></details>
-          <details><summary><span data-i18n="faq.q6">Сколько стоят уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a6">Индивидуальные — от $20 за урок: пакет из 4 уроков стоит $25 за урок, из 8 — $22, из 16 — $20. В мини-группе — от $12 за урок. Первая консультация бесплатная.</p></details>
+          <details><summary><span data-i18n="faq.q6">Сколько стоят уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a6">Индивидуальные — от $18 за урок: пакет из 4 уроков стоит $25 за урок, из 8 — $20, из 16 — $18. Первая консультация бесплатная.</p></details>
           <details><summary><span data-i18n="faq.q2">Консультация действительно бесплатная?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a2">Да. За 20 минут мы определим ваш текущий уровень, обсудим цели и подберём подходящий формат. Платить за консультацию не нужно.</p></details>
           <details><summary><span data-i18n="faq.q3">Если я живу не в Испании, смогу заниматься?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a3">Да. Уроки проходят онлайн, так что можно подключаться из другой страны. Удобное время выберем с учётом часовых поясов.</p></details>
-          <details><summary><span data-i18n="faq.q4">Нужно сразу выбирать мини-группу или индивидуальные уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a4">Нет. Сначала обсудим ваши цели и уровень, а затем решим, какой формат будет полезнее и комфортнее.</p></details>
+          <details><summary><span data-i18n="faq.q4">Нужно сразу решать, учиться с преподавателем или самостоятельно?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a4">Нет. Сначала обсудим ваши цели и уровень, а затем решим, какой формат будет полезнее и комфортнее. Если начинаете с нуля, первый уровень, A1, проходим вместе на живых уроках.</p></details>
         </div>
       </div>
     </section>
@@ -1056,7 +1056,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span data-i18n="foot.small">Испанский для реальной жизни · Индивидуально и в мини-группе</span>
+        <span data-i18n="foot.small">Испанский для реальной жизни · С преподавателем или самостоятельно</span>
         <span>© 2026 español con Daniel</span>
       </div>
     </div>
@@ -1147,21 +1147,14 @@
 "prog.b2c": "Follow fast native speech",
 "prog.foot": "Already speak a little? We’ll start at your level — we’ll find it in the free consultation.",
 "prog.btn": "Find my level",
-"fmt.h2": "Choose your format",
+"fmt.h2": "Lessons that fit your schedule",
 "fmt.p": "Busy schedule, shift work or a small child at home? No problem — we’ll find a format that fits your life.",
 "fmt.note": "Spanish can be easy — and fun!",
 "fmt.h1": "One-to-one",
 "fmt.p1": "All the attention on you: more speaking practice, with topics and pace set by your goals.",
 "fmt.t2": "Conversation practice",
 "fmt.b1": "Discuss it on a free call",
-"fmt.s1": "from $20 a lesson",
-"fmt.h2b": "In a mini-group",
-"fmt.p2": "Real dialogues and support from other learners — for people who enjoy learning together.",
-"fmt.t3": "Real dialogues",
-"fmt.t4": "Role-play situations",
-"fmt.t5": "Group support",
-"fmt.b2": "Ask about groups",
-"fmt.s2": "from $12 a lesson",
+"fmt.s1": "from $18 a lesson",
 "les.tag": "One lesson",
 "les.h2": "How a lesson works",
 "les.m.you": "You",
@@ -1209,23 +1202,17 @@
 "pr.h2": "Pricing",
 "pr.p": "The bigger the pack, the cheaper each lesson. Your first consultation is free.",
 "pr.l1": "One-to-one",
-"pr.l2": "In a mini-group",
 "pr.from": "from",
 "pr.per": "/ lesson",
 "pr.s1": "All the attention on you and your goals",
-"pr.s2": "Real practice in a small group — for less",
 "pr.p4": "Pack of 4 lessons",
 "pr.p8": "Pack of 8 lessons",
 "pr.p16": "Pack of 16 lessons",
 "pr.best": "best value",
 "pr.a4": "$25 / lesson",
-"pr.a8": "$22 / lesson",
-"pr.a16": "$20 / lesson",
-"pr.g4": "$15 / lesson",
-"pr.g8": "$13 / lesson",
-"pr.g16": "$12 / lesson",
+"pr.a8": "$20 / lesson",
+"pr.a16": "$18 / lesson",
 "pr.b1": "Start with a free consultation",
-"pr.b2": "Ask about groups",
 "pr.note": "Prices in US dollars per lesson. We’ll sort out the schedule and payment in the consultation.",
 "con.h2": "Let’s just chat.",
 "con.hand": "I’ll show you how lessons work, find your level and make a plan",
@@ -1268,13 +1255,13 @@
 "faq.q5": "How long does it take?",
 "faq.a5": "The program is 4 levels (A1, A2, B1, B2) of 60 lessons each. With 2–3 lessons a week, one level takes about 6 months: in the first one, A1, you go from zero to talking about simple everyday things. You can study more or less often — we go at your pace.",
 "faq.q6": "How much are the lessons?",
-"faq.a6": "One-to-one lessons start at $20: a pack of 4 lessons is $25 per lesson, 8 lessons is $22 and 16 lessons is $20. Mini-group lessons start at $12 per lesson. The first consultation is free.",
+"faq.a6": "One-to-one lessons start at $18: a pack of 4 lessons is $25 per lesson, 8 lessons is $20 and 16 lessons is $18. The first consultation is free.",
 "faq.q2": "Is the consultation really free?",
 "faq.a2": "Yes. In 20 minutes we’ll find your current level, talk about your goals and choose the right format. You don’t pay for the consultation.",
 "faq.q3": "Can I take lessons if I don’t live in Spain?",
 "faq.a3": "Yes. Lessons are online, so you can join from any country. We’ll find a time that works across time zones.",
-"faq.q4": "Do I have to choose between a mini-group and one-to-one lessons right away?",
-"faq.a4": "No. First we’ll talk about your goals and level, then decide which format will be most useful and comfortable.",
+"faq.q4": "Do I have to decide right away between lessons with a teacher and self-study?",
+"faq.a4": "No. First we’ll talk about your goals and level, then decide which format will be most useful and comfortable. If you’re starting from zero, we do the first level, A1, together in live lessons.",
 "end.h2": "Let’s just talk",
 "end.p": "In 20 minutes we’ll find your level, talk about your goals and plan the first steps. <strong>I speak English</strong>, so there’s nothing to worry about.",
 "end.btn": "Book for free",
@@ -1282,7 +1269,7 @@
 "foot.top": "Back to top",
 "foot.test": "Level test",
 "foot.speak": "Speaking check",
-"foot.small": "Spanish for real life · One-to-one and in a mini-group",
+"foot.small": "Spanish for real life · With a teacher or on your own",
 "cta.mobile": "Free consultation · 20 minutes"
     };
     (function () {
