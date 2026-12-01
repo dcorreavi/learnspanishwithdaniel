@@ -88,8 +88,10 @@
     .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:17px;letter-spacing:-.01em}
     .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:22px;transform:rotate(-6deg)}
     .brand b{font-weight:700}
-    .nav-links{display:flex;gap:28px;font-size:15px}
-    .nav-links a{text-decoration:none;color:var(--muted)}
+    .nav-links{display:flex;gap:22px;font-size:15px}
+    .nav-links a{text-decoration:none;color:var(--muted);white-space:nowrap}
+    /* Narrow laptops: hide two links so the menu stays on one line */
+    @media (max-width:1180px){.nav-links a[data-i18n="nav.who"],.nav-links a[data-i18n="nav.formats"]{display:none}}
     .nav-links a:hover{color:var(--ink)}
     .nav-end{display:flex;align-items:center;gap:12px}
     .nav-end .btn{min-height:44px;padding:0 20px;font-size:15px;box-shadow:none}
@@ -525,6 +527,7 @@
         <a href="#lesson" data-i18n="nav.formats">Форматы</a>
         <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
         <a href="#test" data-i18n="nav.test">Тест уровня</a>
+        <a href="/speaking-club/?cta=landing-nav" data-i18n="nav.club">Разговорный клуб</a>
       </div>
       <div class="nav-end">
         <div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div>
@@ -892,6 +895,7 @@
         <div class="footer-links">
           <a href="/placement-game/" data-i18n="foot.test">Тест уровня</a>
           <a href="/speaking/" data-i18n="foot.speak">Проверка речи</a>
+          <a href="/speaking-club/?cta=landing-footer" data-i18n="foot.club">Разговорный клуб</a>
           <a href="/privacy/" data-i18n="foot.privacy">Конфиденциальность</a>
         </div>
       </div>
@@ -918,6 +922,7 @@
 "nav.formats": "Formats",
 "nav.reviews": "Reviews",
 "nav.test": "Level test",
+"nav.club": "Speaking club",
 "nav.login": "Log in",
 "nav.signup": "Sign up",
 "hero.h1": "Learned words in an app <em>but still can’t&nbsp;talk?</em>",
@@ -1055,6 +1060,7 @@
 "foot.top": "Back to top",
 "foot.test": "Level test",
 "foot.speak": "Speaking check",
+"foot.club": "Speaking club",
 "foot.privacy": "Privacy",
 "foot.small": "Spanish for real life · With a teacher or on your own",
 "cta.mobile": "Free consultation · 20 minutes"
