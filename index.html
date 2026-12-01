@@ -170,8 +170,12 @@
     .route li:not(:last-child)::after{content:"";position:absolute;right:-21px;top:50%;width:16px;height:2px;border-radius:2px;background:#c9ccd4}
     .route li.now{background:var(--blue);color:#fff}
     .route li.now small{font-size:12px;font-weight:600;opacity:.85}
-    .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-    .logos li{display:grid;place-items:center;height:68px;padding:0 12px;border:1.5px solid #e3e5ea;border-radius:16px;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#5b5f6b;text-align:center}
+    .logos{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:22px 44px}
+    .logos li{display:flex;align-items:center}
+    .logos img{display:block;width:auto;max-width:100%}
+    .logo-skyeng{height:27px}
+    .logo-tripleten{height:29px}
+    .logo-fliptalk{height:46px}
 
     /* Program */
     /* Program as one path: A1 -> A2 -> B1 -> B2, one name and one real-life outcome per stop. */
@@ -383,10 +387,12 @@
       .icon-tile{width:56px;height:56px}
       .about-photo{max-width:220px}
       .about-bio{font-size:16.5px}
-      .logos{grid-template-columns:1fr 1fr}
+      .logos{gap:16px 20px}
+      .logo-skyeng{height:19px}
+      .logo-tripleten{height:21px}
+      .logo-fliptalk{height:34px}
       .route{gap:8px}
       .route li:not(:last-child)::after{display:none}
-      .logos li{height:60px;font-size:17px}
       .consult-photo{min-height:380px}
       .consult-photo .c-panel{width:56%;left:3%;height:58%}
       .consult-photo .cutout{height:72%;left:0}
@@ -567,10 +573,9 @@
             </ol>
             <p class="about-sub" data-i18n="why.wrote">Автор учебных программ для</p>
             <ul class="logos">
-              <li>Skyeng</li>
-              <li>Fliptalk</li>
-              <li>TripleTen</li>
-              <li>Platzi</li>
+              <li><img class="logo-skyeng" src="logos/skyeng.png" width="762" height="120" alt="Skyeng" loading="lazy" decoding="async"></li>
+              <li><img class="logo-tripleten" src="logos/tripleten.png" width="526" height="120" alt="TripleTen" loading="lazy" decoding="async"></li>
+              <li><img class="logo-fliptalk" src="logos/fliptalk.png" width="237" height="120" alt="FlipTalk" loading="lazy" decoding="async"></li>
             </ul>
           </div>
         </div>
