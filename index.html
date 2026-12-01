@@ -15,8 +15,8 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta data-i18n-attr="content:meta.desc" name="description" content="Испанский с нуля до разговорного за 6 месяцев: понятная программа из 4 уровней (A1–B2) по 60 уроков. Онлайн, с преподавателем-носителем, который говорит по-русски. Бесплатная консультация — 20 минут.">
-  <meta property="og:title" content="Испанский с нуля до разговорного за 6 месяцев — с Даниэлем">
+  <meta data-i18n-attr="content:meta.desc" name="description" content="Выучили слова в приложении, но всё ещё не можете заговорить? Понятный план от A1 до B2, регулярные живые уроки с преподавателем-носителем, настоящий разговор и культура. Бесплатная 20-минутная консультация.">
+  <meta property="og:title" content="Учите слова в приложении, а заговорить не получается? — Испанский с Даниэлем">
   <meta property="og:description" content="Испанский для жизни, работы и путешествий. Преподаватель говорит по-русски. Бесплатная 20-минутная консультация.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://learnspanishwithdaniel.xyz/">
@@ -25,7 +25,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="From zero to conversational Spanish in 6 months — español con Daniel">
   <meta name="twitter:card" content="summary_large_image">
-  <title data-i18n="meta.title">Испанский с нуля до разговорного за 6 месяцев — с Даниэлем</title>
+  <title data-i18n="meta.title">Учите слова в приложении, а заговорить не получается? — Испанский с Даниэлем</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -101,7 +101,7 @@
     /* Hero */
     .hero{padding:56px 0 88px;position:relative}
     .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-    .hero h1{font-size:clamp(36px,4.6vw,56px);font-weight:600;letter-spacing:-.03em;margin-bottom:34px}
+    .hero h1{font-size:clamp(36px,4.6vw,56px);font-weight:600;letter-spacing:-.03em;margin-bottom:34px;text-wrap:balance}
     .hero h1 em{font-style:normal;color:var(--blue)}
     .points{list-style:none;display:grid;gap:12px;max-width:500px;margin:0 0 36px;padding:0}
     .points li{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:17px;line-height:1.5;color:#26272d}
@@ -515,10 +515,11 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div>
-          <h1 id="hero-title" data-i18n="hero.h1">С нуля до разговорного испанского <em>за&nbsp;6&nbsp;месяцев</em></h1>
+          <h1 id="hero-title" data-i18n="hero.h1">Учите слова в&nbsp;приложении, <em>а&nbsp;заговорить не&nbsp;получается?</em></h1>
           <ul class="points">
-            <li><span data-i18n="hero.n1">Для тех, кто устал от <b>фраз из учебника</b>, которые никто не говорит, и <b>скучной грамматики</b></span></li>
-            <li><span data-i18n="hero.n2">Понятная программа: <b>60 уроков</b> — и вы <b>свободно говорите</b> о себе, работе и жизни</span></li>
+            <li><span data-i18n="hero.n1"><b>Понятный план от A1 до B2</b>: всегда знаете, что дальше</span></li>
+            <li><span data-i18n="hero.n2"><b>Регулярные живые уроки</b> с преподавателем-носителем</span></li>
+            <li><span data-i18n="hero.n3"><b>Разговор и культура</b>: говорите в основном вы, и испанский звучит как в жизни</span></li>
           </ul>
           <div class="hero-actions">
             <a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="hero"><span data-i18n="hero.btn">Записаться на бесплатную консультацию</span></a>
@@ -857,8 +858,8 @@
     'use strict';
     // English text for every element tagged data-i18n / data-i18n-attr. The Russian stays in the HTML.
     const I18N_EN = {
-"meta.title": "From zero to conversational Spanish in 6 months — with Daniel",
-"meta.desc": "From zero to conversational Spanish in 6 months: a clear program of 4 levels (A1–B2), 60 lessons each. Online, with a native-speaker teacher. Free 20-minute consultation.",
+"meta.title": "Learned words in an app but still can’t talk? — Spanish with Daniel",
+"meta.desc": "Learned words in an app but still can’t talk? A clear A1–B2 plan, regular live lessons with a native teacher, real conversation and culture. Free 20-minute consultation.",
 "skip": "Skip to content",
 "nav.aria": "Main navigation",
 "brand.aria": "Home — Spanish with Daniel",
@@ -869,9 +870,10 @@
 "nav.test": "Level test",
 "nav.login": "Log in",
 "nav.signup": "Sign up",
-"hero.h1": "From zero to conversational Spanish <em>in&nbsp;6&nbsp;months</em>",
-"hero.n1": "For anyone tired of <b>textbook phrases</b> nobody actually says and <b>dull grammar drills</b>",
-"hero.n2": "A clear program: <b>60 lessons</b> and you’re <b>chatting freely</b> about yourself, work and life",
+"hero.h1": "Learned words in an app <em>but still can’t&nbsp;talk?</em>",
+"hero.n1": "<b>A clear A1–B2 plan</b>: you always know what comes next",
+"hero.n2": "<b>Regular live lessons</b> with a native teacher",
+"hero.n3": "<b>Real conversation and culture</b>: you do most of the talking, in the Spanish people actually speak",
 "hero.btn": "Book a free consultation",
 "hero.meta": "<b>20 minutes</b> · online · free",
 "hero.alt": "An online lesson: a student and Daniel on a video call, with her grammar progress and speaking time — she speaks 70% of the lesson",
