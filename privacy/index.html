@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>
+/* Language: ?lang= wins, then a saved choice, then Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh. */
+(function(){var l=new URLSearchParams(location.search).get('lang');
+  if(l!=='ru'&&l!=='en'){try{l=localStorage.getItem('lang')}catch(e){}}
+  if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}
+  document.documentElement.lang=l;document.title=l==='en'?'Privacy policy · Español con Daniel':'Политика конфиденциальности · Español con Daniel'})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Политика конфиденциальности · Español con Daniel</title>
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- PRIVACY POLICY. Both languages are in the page; the one that doesn't match <html lang> is hidden.
+     When a new service starts handling visitors' data, add it to "Services we use" in both languages. -->
+<style>
+:root{--blue:#3B2BF5;--ink:#0E0E12;--muted:#555A66;--line:#E3E5EA;--grey:#F3F4F6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=en] .ru,html[lang=ru] .en{display:none}
+a{color:var(--blue)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 20px 72px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:17px}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:22px;transform:rotate(-6deg)}
+.lang-switch{display:inline-flex;padding:3px;border-radius:100px;background:var(--grey)}
+.lang-switch a{min-width:38px;padding:6px 8px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-decoration:none;text-align:center}
+html[lang=en] .lang-switch [hreflang=en],html[lang=ru] .lang-switch [hreflang=ru]{background:var(--ink);color:#fff}
+h1{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.12;letter-spacing:-.02em}
+.upd{margin:10px 0 0;color:var(--muted);font-size:15px}
+h2{margin:36px 0 8px;font-size:21px;letter-spacing:-.01em}
+p,li{color:#2a2c33}
+ul{padding-left:22px}li{margin:6px 0}
+.back{margin-top:44px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">¡</span><span><b>español</b> con Daniel</span></a>
+    <div class="lang-switch" role="group" aria-label="Язык / Language"><a href="?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a><a href="?lang=ru" hreflang="ru" lang="ru" onclick="try{localStorage.setItem('lang','ru')}catch(e){}">RU</a></div>
+  </header>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <main class="en" lang="en">
+    <h1>Privacy policy</h1>
+    <p class="upd">Last updated: 1 December 2026</p>
+
+    <h2>Who we are</h2>
+    <p>Español con Daniel is run by Daniel, a Spanish teacher. This policy covers learnspanishwithdaniel.xyz, the student area at app.learnspanishwithdaniel.xyz, the level test, the speaking check, bookings and the speaking club. For any question about your data, write to <a href="mailto:hola@learnspanishwithdaniel.xyz">hola@learnspanishwithdaniel.xyz</a>.</p>
+
+    <h2>What we collect and why</h2>
+    <ul>
+      <li><b>Booking a consultation or a lesson:</b> your name, email, time zone, language and the note you leave. We use them to arrange the call, put it in Daniel’s calendar, send you the confirmation and a reminder, and let you reschedule or cancel.</li>
+      <li><b>Speaking club:</b> your name, email and, if you give it, your Spanish level. We use them to save your place, send you the meeting link and a reminder, and plan the small groups.</li>
+      <li><b>Level test and speaking check:</b> if you leave your name and email, we send you your result and, now and then, tips and news about our classes. Every such email has an unsubscribe link. In the speaking check, your recording is sent to OpenAI to transcribe and assess it. We don’t keep the recording or the transcript.</li>
+      <li><b>Student area:</b> your account (email, name and, if you sign in with Google, your profile photo), your level and way of learning, your progress in the lessons, your purchases and your bookings.</li>
+      <li><b>Payments:</b> handled by Stripe on its own page. We never see or store your card details. We keep what you bought and how much you paid.</li>
+      <li><b>Visit statistics:</b> the website uses the VK Ads pixel (Top.Mail.Ru) and may use Google Analytics to count visits and sign-ups, so we know which ads work. They use cookies or similar technology.</li>
+    </ul>
+
+    <h2>Services we use</h2>
+    <p>These companies process data for us, only for the purposes above:</p>
+    <ul>
+      <li><b>Supabase</b>: the student area’s accounts and database, including bookings (servers in the EU).</li>
+      <li><b>Brevo</b>: sending emails and keeping the mailing list.</li>
+      <li><b>Google</b>: Daniel’s Google Calendar, Google Meet for one-to-one calls, and “Continue with Google” sign-in.</li>
+      <li><b>Jitsi Meet</b>: video calls for the speaking club.</li>
+      <li><b>Stripe</b>: card payments.</li>
+      <li><b>OpenAI</b> and <b>Cloudflare</b>: the speaking check.</li>
+      <li><b>VK / Top.Mail.Ru</b> and <b>Google Analytics</b>: visit statistics and ad measurement.</li>
+      <li><b>GitHub Pages</b>: hosting this website.</li>
+    </ul>
+    <p>We don’t sell your data, and we don’t share it with anyone else.</p>
+
+    <h2>How long we keep it</h2>
+    <p>As long as it’s needed for the purpose: while you’re a student, while a booking or a place is active, and for basic records afterwards (for example, payments, which the law requires us to keep). You can ask us to delete your data at any time.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your data, to receive a copy, or to stop us using it, by writing to <a href="mailto:hola@learnspanishwithdaniel.xyz">hola@learnspanishwithdaniel.xyz</a>. You can unsubscribe from emails with the link in any of them. If you think we handle your data wrongly, you can complain to the Spanish data protection authority (AEPD, aepd.es).</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, we’ll update it here and change the date at the top.</p>
+    <p class="back"><a href="/">← Back to the website</a></p>
+  </main>
+
+  <!-- ===================== РУССКИЙ ===================== -->
+  <main class="ru" lang="ru">
+    <h1>Политика конфиденциальности</h1>
+    <p class="upd">Обновлено: 1 декабря 2026</p>
+
+    <h2>Кто мы</h2>
+    <p>Español con Daniel ведёт Даниэль, преподаватель испанского. Эта политика относится к сайту learnspanishwithdaniel.xyz, кабинету ученика app.learnspanishwithdaniel.xyz, тесту уровня, проверке разговорной речи, записи на занятия и разговорному клубу. По любым вопросам о ваших данных пишите на <a href="mailto:hola@learnspanishwithdaniel.xyz">hola@learnspanishwithdaniel.xyz</a>.</p>
+
+    <h2>Какие данные мы собираем и зачем</h2>
+    <ul>
+      <li><b>Запись на консультацию или урок:</b> имя, email, часовой пояс, язык и комментарий, если вы его оставили. Они нужны, чтобы назначить встречу, внести её в календарь Даниэля, отправить подтверждение и напоминание и дать вам возможность перенести или отменить запись.</li>
+      <li><b>Разговорный клуб:</b> имя, email и, если вы его указали, уровень испанского. Они нужны, чтобы закрепить за вами место, прислать ссылку на встречу и напоминание и разделить участников на небольшие группы.</li>
+      <li><b>Тест уровня и проверка разговорной речи:</b> если вы оставили имя и email, мы присылаем результат, а иногда — советы и новости о занятиях. В каждом таком письме есть ссылка, чтобы отписаться. При проверке речи запись вашего голоса отправляется в OpenAI для расшифровки и оценки. Мы не храним ни запись, ни расшифровку.</li>
+      <li><b>Кабинет ученика:</b> аккаунт (email, имя и, если вы входите через Google, фото профиля), уровень и способ обучения, прогресс в уроках, покупки и записи на занятия.</li>
+      <li><b>Оплата:</b> проходит на странице Stripe. Мы не видим и не храним данные карты. Мы сохраняем, что вы купили и сколько заплатили.</li>
+      <li><b>Статистика посещений:</b> на сайте работает пиксель VK Рекламы (Top.Mail.Ru) и может работать Google Analytics. Они считают посещения и записи, чтобы мы понимали, какая реклама работает, и используют cookie или похожие технологии.</li>
+    </ul>
+
+    <h2>Какими сервисами мы пользуемся</h2>
+    <p>Эти компании обрабатывают данные по нашему поручению и только для целей, указанных выше:</p>
+    <ul>
+      <li><b>Supabase</b> — аккаунты и база данных кабинета ученика, включая записи на занятия (серверы в ЕС).</li>
+      <li><b>Brevo</b> — отправка писем и список рассылки.</li>
+      <li><b>Google</b> — Google Календарь Даниэля, Google Meet для индивидуальных занятий и вход через Google.</li>
+      <li><b>Jitsi Meet</b> — видеозвонки разговорного клуба.</li>
+      <li><b>Stripe</b> — оплата картой.</li>
+      <li><b>OpenAI</b> и <b>Cloudflare</b> — проверка разговорной речи.</li>
+      <li><b>VK / Top.Mail.Ru</b> и <b>Google Analytics</b> — статистика посещений и оценка рекламы.</li>
+      <li><b>GitHub Pages</b> — хостинг этого сайта.</li>
+    </ul>
+    <p>Мы не продаём ваши данные и никому больше их не передаём.</p>
+
+    <h2>Как долго мы храним данные</h2>
+    <p>Столько, сколько нужно для этих целей: пока вы учитесь, пока действует запись или место в клубе, а после — только основные записи (например, об оплатах, которые мы обязаны хранить по закону). Вы можете в любой момент попросить удалить ваши данные.</p>
+
+    <h2>Ваши права</h2>
+    <p>Вы можете попросить показать, исправить или удалить ваши данные, получить их копию или прекратить их использование — напишите на <a href="mailto:hola@learnspanishwithdaniel.xyz">hola@learnspanishwithdaniel.xyz</a>. Отписаться от писем можно по ссылке в любом из них. Если вы считаете, что мы обращаемся с данными неправильно, вы можете подать жалобу в испанское агентство по защите данных (AEPD, aepd.es).</p>
+
+    <h2>Изменения</h2>
+    <p>Если политика изменится, мы обновим её на этой странице и поменяем дату вверху.</p>
+    <p class="back"><a href="/">← Вернуться на сайт</a></p>
+  </main>
+</div>
+</body>
+</html>
