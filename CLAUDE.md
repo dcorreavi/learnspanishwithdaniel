@@ -10,6 +10,7 @@ I'm not a programmer. Explain changes in plain language, and tell me in a senten
 
 - `index.html`: the landing page. It includes the game teaser, the reviews and the booking links.
 - `placement-game/index.html`: Palabra, the placement game. It ends with an email gate, then shows the player's level.
+- `book/index.html`: the booking page for the free 20-minute consultation (it replaces Calendly). The landing page opens it in a panel; the games link to it. It calls the `booking` Supabase function in the student-area repo (`~/dev/lms`), which reads Daniel's Google Calendar, creates the event with a Google Meet link and sends the emails. Links in the confirmation email (`?b=…&t=…`) open the same page to reschedule or cancel.
 - `speaking/index.html`: the speaking check. Spin a topic, answer aloud for up to a minute, then get a level and corrections. It calls a Cloudflare Worker that lives in its own repo, `~/dev/speaking-worker`, which holds the OpenAI key and the daily limits.
 - Shared files at the root: favicons, `social-preview.jpg` (the link preview image) and `avatars/` (the reviewers' photos).
 
@@ -24,7 +25,7 @@ The speaking check sends `lang` to the worker, which answers in that language.
 ## Services the pages use
 
 - **Brevo** collects the email from the placement game's gate. It is sent the same way Brevo's own form sends it.
-- **Calendly** handles booking a lesson.
+- **Booking**: our own `/book/` page (Google Calendar + Google Meet, through the student area's Supabase). Calendly stays only as the fallback link on that page while it's phased out.
 - **Google Analytics (gtag)** and the **VK pixel** (`top-fwz1.mail.ru`) handle analytics. If you add or rename a tracked event, tell me so I can update my ad campaigns.
 
 ## Publishing

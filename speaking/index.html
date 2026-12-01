@@ -97,7 +97,7 @@ details{margin-top:14px;font-size:15px;color:var(--soft)}summary{cursor:pointer;
 /* The page records up to a minute of speech and sends it to a small Cloudflare Worker (repo: speaking-worker),
    which holds the OpenAI key, transcribes the audio and returns a level with corrections. */
 const API=location.hostname==='localhost'?'http://localhost:8787/':'https://speaking-worker.dcorreavi.workers.dev/';
-const BOOKING_URL='https://calendly.com/dcorreavi/free-consultation';
+const BOOKING_URL='/book/?cta=speaking-check';
 const TRIES_PER_DAY=3,MAX_SECONDS=60,MIN_SECONDS=10;
 /* Email gate: the same Brevo form as the placement game, sent the way Brevo's own form sends it. */
 const LEAD_FORM={url:'https://8c4bf166.sibforms.com/serve/MUIFAGL4IC-hjcEbQj2COzn1aWBjoREC1y3ovnW88T7DVQVmQvyi0RIN4x7wRjkglouLP92VWJIIgQoSanPGa0ae4hy3KbnrTDOwrU5SXlmGcg4FxZtmKep9daVRw4VekyYAD2cyBTyYlEitzJi-TE5vUN-x3MtiDOtdLxqcMv4y8N8Nz3dejLjekPLCS7KXw4IVFkh1LoVbBqrwuQ==',
@@ -188,7 +188,7 @@ function gate(data){
 const pace=w=>w<90?(EN?'slow — normal at the start':'медленно — это нормально в начале'):w<140?(EN?'a calm, confident pace':'спокойный, уверенный темп'):(EN?'fluent, almost like a real conversation':'бегло, почти как в живом разговоре');
 function ctaCard(title){return `<div class="card cta"><h2>${title||(EN?'Want to speak <em>more freely?</em>':'Хочешь говорить <em>свободнее?</em>')}</h2><p>${EN?'In a free call we’ll go through your speaking live and make a plan: what to learn and in what order.':'На бесплатной встрече разберём твою речь вживую и составим план: что учить и в каком порядке.'}</p>
     <a class="btn" id="cta" href="${BOOKING_URL}" target="_blank" rel="noopener noreferrer">${EN?'Book a free call →':'Записаться на бесплатную встречу →'}</a><p class="fine">${EN?'20 minutes · free · in English if you like':'20 минут · бесплатно · можно по-русски'}</p></div>`}
-function bindCta(){const a=$('#cta');if(!a)return;const u=new URL(BOOKING_URL),q=new URLSearchParams(location.search);for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(q.has(k))u.searchParams.set(k,q.get(k));a.href=u.href;a.onclick=()=>goal('speaking_cta')}
+function bindCta(){const a=$('#cta');if(!a)return;const u=new URL(BOOKING_URL,location.href),q=new URLSearchParams(location.search);for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(q.has(k))u.searchParams.set(k,q.get(k));u.searchParams.set('lang',EN?'en':'ru');a.href=u.href;a.onclick=()=>goal('speaking_cta')}
 function result(d){goal('speaking_result');const li=LEVELS.indexOf(d.level),fillers=Object.entries(d.fillers||{}),fn=fillers.reduce((a,[,n])=>a+n,0),p=last[topic],left=triesLeft();last[topic]={level:d.level,wpm:d.wpm};
   app.innerHTML=`<div class="eyebrow">${EN?'Your feedback · ':'Твой разбор · '}${esc(TOPICS[topic][0])}</div>
     <div class="card" style="margin-top:14px"><div class="level"><strong>${d.level}</strong><div style="flex:1"><small>${EN?'Approximate speaking level':'Примерный разговорный уровень'}</small><div class="track">${LEVELS.map((l,i)=>`<i class="${i<li?'on':i===li?'now':''}">${l}</i>`).join('')}</div></div></div>

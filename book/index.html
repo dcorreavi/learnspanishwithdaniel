@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>
+/* Language: ?lang= wins (links from the student area and emails), then a saved choice, then Russian for browsers
+   set to Russian, Ukrainian, Belarusian or Kazakh, English for everyone else. */
+var EN=(function(){var l=new URLSearchParams(location.search).get('lang');
+  if(l!=='ru'&&l!=='en'){try{l=localStorage.getItem('lang')}catch(e){}}
+  if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}
+  document.documentElement.lang=l;return l==='en'})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<title>Бесплатная консультация · Español con Daniel</title>
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  BOOKING PAGE for the free 20-minute consultation (replaces Calendly).
+  Free times come from Daniel's Google Calendar through the "booking" function in the student-area project
+  (Supabase, repo ~/dev/lms). It also makes the calendar event with a Google Meet link and sends the emails.
+  The landing page opens this page in a panel (?embed=1); the games and the student area link to it directly.
+  ?b=<id>&t=<code> (from the confirmation email) shows the booking with Reschedule / Cancel.
+  Tracking: a completed booking fires gtag "consultation_booked" and the VK Ads goal "consultation_booked".
+-->
+<style>
+:root{--blue:#3B2BF5;--blue-dark:#2A1DD6;--blue-soft:#EEECFF;--coral:#FF4438;--coral-dark:#E8352A;--mint:#4BD3A0;--mint-soft:#DDF7EC;
+  --grey:#F3F4F6;--ink:#0E0E12;--muted:#555A66;--line:#E3E5EA;--err:#C8241A}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.55 "Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}a{color:var(--blue)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:18px 20px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:17px;letter-spacing:-.01em}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:22px;transform:rotate(-6deg)}
+.top-end{display:flex;align-items:center;gap:8px}
+.lang-switch{display:inline-flex;padding:3px;border-radius:100px;background:var(--grey)}
+.lang-switch button{min-width:38px;min-height:32px;padding:0 8px;border:0;border-radius:100px;background:none;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.lang-switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.x{display:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--grey);font-size:22px;line-height:1}
+.embed .brand{visibility:hidden}.embed .x{display:grid;place-items:center}.embed .wrap{padding-top:14px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+h1{margin-top:6px;font-size:clamp(28px,5vw,38px);line-height:1.1;letter-spacing:-.02em}
+.lead{margin-top:10px;color:var(--muted);font-size:17px}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.perks li{padding:6px 12px;border-radius:100px;background:var(--mint-soft);color:#0B5B3E;font-size:14px;font-weight:600}
+.step{margin-top:28px;padding:22px;border:1.5px solid var(--line);border-radius:22px}
+.step h2{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.01em}
+.step h2 i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:14px}
+.step.off{opacity:.55}.step.off h2 i{background:var(--muted)}
+.tz{margin-top:6px;font-size:14px;color:var(--muted)}
+.tz button{padding:0;border:0;background:none;color:var(--blue);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:2px}
+.tz select{margin-top:8px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15px}
+.days{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding:2px 2px 8px;scrollbar-width:thin}
+.day{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:9px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:12.5px;color:var(--muted)}
+.day b{font-size:20px;line-height:1.1;color:var(--ink)}
+.day:hover{border-color:#B7B0FB}
+.day[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#D9D5FF}.day[aria-pressed=true] b{color:#fff}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}
+.time{min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.time:hover{border-color:#B7B0FB}.time[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.picked{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--blue-soft);color:#241A9E;font-weight:600}
+.field{margin-top:14px}
+label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:16px}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+textarea{min-height:92px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:100px;border:0;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 12px 28px rgba(255,68,56,.28)}.btn-coral:hover{background:var(--coral-dark)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-dark);color:#fff}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.fine{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.err{margin-top:12px;color:var(--err);font-size:15px}
+.spin{width:30px;height:30px;margin:28px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:t .8s linear infinite}
+.btn .spin{width:18px;height:18px;margin:0;border-width:2px;border-color:rgba(255,255,255,.4);border-top-color:#fff}
+@keyframes t{to{transform:rotate(360deg)}}
+.done{margin-top:26px;padding:26px;border-radius:24px;background:var(--mint-soft)}
+.done .ok{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--mint);color:#fff;font-size:28px;font-weight:700}
+.done h2{margin-top:14px;font-size:clamp(24px,4vw,30px);line-height:1.15;letter-spacing:-.01em}
+.when{margin-top:12px;font-size:18px;font-weight:600}
+.done p{margin-top:8px;color:#244A3B}
+.card{margin-top:26px;padding:22px;border:1.5px solid var(--line);border-radius:22px}
+.muted{color:var(--muted)}
+.linkbtn{padding:0;border:0;background:none;color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:560px){body{font-size:16px}.step,.card{padding:18px}.btn{width:100%}.wrap{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:2s!important}}
+</style>
+<!-- Top.Mail.Ru counter (VK Ads pixel 3812030), same as the landing page -->
+<script>
+var _tmr=window._tmr||(window._tmr=[]);
+_tmr.push({id:"3812030",type:"pageView",start:(new Date()).getTime()});
+(function(d,w,id){if(d.getElementById(id))return;var ts=d.createElement("script");ts.type="text/javascript";ts.async=true;ts.id=id;
+ts.src="https://top-fwz1.mail.ru/js/code.js";var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(ts,s)};
+if(w.opera=="[object Opera]"){d.addEventListener("DOMContentLoaded",f,false)}else{f()}})(document,window,"tmr-code");
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="Español con Daniel"><span class="brand-mark" aria-hidden="true">¡</span><span><b>español</b> con Daniel</span></a>
+    <div class="top-end">
+      <div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div>
+      <button type="button" class="x" id="close" aria-label="Закрыть">×</button>
+    </div>
+  </header>
+  <main id="app"><div class="spin" aria-label="…"></div></main>
+</div>
+<script>
+'use strict';
+/* The booking engine (Supabase Edge Function in the student-area project). The key is the public one. */
+const API='https://nsmbeynoqtmtbfwowzyp.supabase.co/functions/v1/booking';
+const API_KEY='sb_publishable_-mhA6q_UKcN6reJ6gzNVZg_BcTGU1j8';
+/* While Calendly is being phased out: if booking here doesn't work, people can still book there. */
+const FALLBACK_URL='https://calendly.com/dcorreavi/free-consultation';
+const Q=new URLSearchParams(location.search);
+const EMBED=Q.get('embed')==='1';
+const CTA=(Q.get('cta')||'').slice(0,40)||(EMBED?'landing':'direct');
+const UTM={};for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(Q.get(k))UTM[k]=Q.get(k);
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const goal=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params||{});if(window._tmr)window._tmr.push({id:'3812030',type:'reachGoal',goal:name})}catch(_){}};
+const LOC=EN?'en-GB':'ru-RU';
+let tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(_){return 'UTC'}})();
+
+document.title=EN?'Free consultation · Español con Daniel':'Бесплатная консультация · Español con Daniel';
+if(EMBED){document.documentElement.classList.add('embed');$('#close').setAttribute('aria-label',EN?'Close':'Закрыть');
+  const closePanel=()=>parent.postMessage({type:'booking-close'},location.origin);
+  $('#close').onclick=closePanel;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.target.closest('select'))closePanel()})}
+document.querySelectorAll('[data-setlang]').forEach(b=>{b.setAttribute('aria-pressed',String((b.dataset.setlang==='en')===EN));
+  b.onclick=()=>{if((b.dataset.setlang==='en')===EN)return;try{localStorage.setItem('lang',b.dataset.setlang)}catch(_){}
+    const u=new URL(location.href);u.searchParams.set('lang',b.dataset.setlang);location.replace(u.href)}});
+
+/* ---------- time helpers: everything is shown in the visitor's time zone (they can change it) ---------- */
+const fmt=(d,o)=>new Intl.DateTimeFormat(LOC,{timeZone:tz,...o}).format(d);
+const dayKey=d=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const fmtTime=d=>fmt(d,{hour:'2-digit',minute:'2-digit'});
+const fmtWhen=d=>fmt(d,{weekday:'long',day:'numeric',month:'long'})+', '+fmtTime(d);
+function tzName(){let off='';try{off=new Intl.DateTimeFormat('en-GB',{timeZone:tz,timeZoneName:'shortOffset'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName').value}catch(_){}
+  return tz.split('/').pop().replace(/_/g,' ')+(off?' ('+off+')':'')}
+
+async function api(body){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:API_KEY},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error||'server');e.data=j;throw e}
+  return j;
+}
+const ERR={
+  taken:EN?'Someone just took that time. Please pick another one.':'Это время только что заняли. Выбери, пожалуйста, другое.',
+  already_booked:EN?'This email already has a consultation booked. Check your inbox for the confirmation: it has a link to reschedule.':'На этот email уже есть запись на консультацию. Посмотри письмо с подтверждением: там есть ссылка, чтобы перенести.',
+  day_full:EN?'That day just filled up. Please pick another day.':'Этот день только что заполнился. Выбери, пожалуйста, другой.',
+  email:EN?'Please check your email address.':'Проверь, пожалуйста, адрес почты.',
+  name:EN?'Please write your name.':'Напиши, пожалуйста, своё имя.',
+  past:EN?'This consultation has already started.':'Эта консультация уже началась.',
+  cancelled:EN?'This consultation was cancelled.':'Эта консультация отменена.',
+  not_found:EN?'We couldn’t find this booking. Please use the link from your latest email.':'Не нашли эту запись. Открой ссылку из последнего письма.'};
+const errText=e=>ERR[e.message]||(EN?'Something went wrong. Please try again in a minute.':'Что-то пошло не так. Попробуй ещё раз через минуту.');
+const fallback=()=>`<p class="fine">${EN?'Booking isn’t working right now.':'Запись сейчас не работает.'} <a href="${FALLBACK_URL}" target="_blank" rel="noopener">${EN?'Book on Calendly instead':'Записаться через Calendly'}</a>.</p>`;
+
+/* ---------- the day + time picker ---------- */
+function tzLine(onChange){
+  const el=document.createElement('p');el.className='tz';
+  const draw=()=>{el.innerHTML=`${EN?'Times in your time zone:':'Время в твоём часовом поясе:'} <b>${esc(tzName())}</b> · <button type="button">${EN?'change':'изменить'}</button>`;
+    el.querySelector('button').onclick=()=>{
+      const zones=Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):[tz];
+      el.innerHTML=`<label for="tzsel" style="margin:0">${EN?'Your time zone':'Твой часовой пояс'}</label><select id="tzsel">${zones.map(z=>`<option${z===tz?' selected':''}>${esc(z)}</option>`).join('')}</select>`;
+      const s=el.querySelector('select');s.focus();s.onchange=()=>{tz=s.value;draw();onChange()}}};
+  draw();return el;
+}
+async function picker(el,{label,onPick,onReady}){
+  el.innerHTML='<div class="spin" aria-label="…"></div>';
+  let slots;
+  try{slots=(await api({action:'slots',kind:'consultation'})).slots.map(t=>new Date(t))}
+  catch(e){el.innerHTML=`<p class="err">${esc(errText(e))}</p>${fallback()}`;return}
+  if(!slots.length){el.innerHTML=`<p class="muted" style="margin-top:12px">${EN?'All consultation times for the next few weeks are taken.':'Все время для консультаций на ближайшие недели занято.'}</p>${fallback()}`;return}
+  let day=null,pick=null;
+  const tzEl=tzLine(()=>{day=null;pick=null;draw();onReady&&onReady(null)});
+  const box=document.createElement('div');
+  el.innerHTML='';el.append(tzEl,box);
+  function draw(){
+    const days=[...new Map(slots.map(d=>[dayKey(d),d])).values()];
+    if(!day||!days.some(d=>dayKey(d)===day))day=dayKey(days[0]);
+    const sl=(box.querySelector('.days')||{}).scrollLeft||0;
+    box.innerHTML=`<div class="days" role="group" aria-label="${EN?'Day':'День'}">${days.map(d=>`<button type="button" class="day" aria-pressed="${dayKey(d)===day}" data-day="${dayKey(d)}"><span>${esc(fmt(d,{weekday:'short'}))}</span><b>${esc(fmt(d,{day:'numeric'}))}</b><span>${esc(fmt(d,{month:'short'}))}</span></button>`).join('')}</div>
+      <div class="times" role="group" aria-label="${EN?'Time':'Время'}">${slots.filter(d=>dayKey(d)===day).map(d=>`<button type="button" class="time" aria-pressed="${!!pick&&+pick===+d}" data-t="${+d}">${esc(fmtTime(d))}</button>`).join('')}</div>
+      ${label?`<div class="actions"><button type="button" class="btn btn-coral" id="pickgo"${pick?'':' disabled'}>${pick?esc(label(pick)):(EN?'Pick a time':'Выбери время')}</button></div><p class="err" hidden></p>`:''}`;
+    box.querySelector('.days').scrollLeft=sl;
+    box.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=b.dataset.day;pick=null;draw();onReady&&onReady(null)});
+    box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{pick=new Date(+b.dataset.t);draw();onReady&&onReady(pick)});
+    const go=box.querySelector('#pickgo');
+    if(go)go.onclick=async()=>{go.disabled=true;go.innerHTML='<span class="spin" aria-label="…"></span>';
+      const p=box.querySelector('.err');p.hidden=true;
+      try{await onPick(pick)}catch(e){p.hidden=false;p.textContent=errText(e);go.disabled=false;go.textContent=label(pick);
+        if(e.message==='taken')setTimeout(()=>picker(el,{label,onPick,onReady}),1500)}};
+  }
+  draw();
+}
+
+/* ---------- book a consultation ---------- */
+function bookView(){
+  app.innerHTML=`<div class="eyebrow">${EN?'Free · 20 minutes · Google Meet':'Бесплатно · 20 минут · Google Meet'}</div>
+    <h1>${EN?'Book a free consultation with Daniel':'Запишись на бесплатную консультацию с Даниэлем'}</h1>
+    <p class="lead">${EN?'We’ll talk about your goals, check your level and make a plan for what to learn next. In English or Russian, whichever you prefer.':'Поговорим о твоих целях, проверим уровень и составим план: что учить дальше. Можно по-русски.'}</p>
+    <ul class="perks"><li>${EN?'No commitment':'Без обязательств'}</li><li>${EN?'Video call in your browser':'Видеозвонок в браузере'}</li><li>${EN?'Reschedule any time':'Можно перенести'}</li></ul>
+    <section class="step" id="s1"><h2><i>1</i>${EN?'Pick a day and time':'Выбери день и время'}</h2><div id="pick"></div></section>
+    <form class="step off" id="s2" novalidate><h2><i>2</i>${EN?'Your details':'Твои данные'}</h2>
+      <p class="picked" id="picked" hidden></p>
+      <div class="field"><label for="f-name">${EN?'Your name':'Как тебя зовут'}</label><input type="text" id="f-name" name="name" autocomplete="name" maxlength="100" required disabled></div>
+      <div class="field"><label for="f-email">${EN?'Email':'Email'} <small>${EN?'(the confirmation and the Meet link go here)':'(сюда придёт подтверждение и ссылка на Meet)'}</small></label><input type="email" id="f-email" name="email" autocomplete="email" maxlength="200" required disabled></div>
+      <div class="field"><label for="f-note">${EN?'What would you like to talk about?':'О чём хочешь поговорить?'} <small>${EN?'(optional)':'(необязательно)'}</small></label>
+        <textarea id="f-note" name="note" maxlength="1000" placeholder="${EN?'E.g. I’m moving to Spain in spring and want to speak at work.':'Например: весной переезжаю в Испанию и хочу говорить на работе.'}" disabled></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="actions"><button class="btn btn-coral" id="go" disabled>${EN?'Book the consultation':'Записаться на консультацию'}</button></div>
+      <p class="err" id="ferr" hidden></p>
+      <p class="fine">${EN?'Your details are used only to arrange this call.':'Твои данные нужны только для этой встречи.'}</p>
+    </form>`;
+  let picked=null;
+  const s2=$('#s2'),fields=s2.querySelectorAll('input:not(#f-website),textarea,#go');
+  picker($('#pick'),{onReady:p=>{picked=p;
+    s2.classList.toggle('off',!p);fields.forEach(f=>f.disabled=!p);
+    const pe=$('#picked');pe.hidden=!p;if(p){pe.textContent=fmtWhen(p);if(!$('#f-name').value)$('#f-name').focus({preventScroll:true});s2.scrollIntoView({behavior:'smooth',block:'nearest'})}}});
+  s2.onsubmit=async e=>{e.preventDefault();
+    const ferr=$('#ferr');ferr.hidden=true;
+    const name=$('#f-name').value.trim(),email=$('#f-email').value.trim();
+    if(!name){ferr.hidden=false;ferr.textContent=ERR.name;return $('#f-name').focus()}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ferr.hidden=false;ferr.textContent=ERR.email;return $('#f-email').focus()}
+    const go=$('#go');go.disabled=true;go.innerHTML='<span class="spin" aria-label="…"></span>';
+    try{
+      const j=await api({action:'book',kind:'consultation',start:picked.toISOString(),name,email,note:$('#f-note').value.trim(),
+        website:$('#f-website').value,lang:EN?'en':'ru',tz,cta:CTA,utm:UTM});
+      goal('consultation_booked',{position:CTA,language:EN?'en':'ru'});
+      doneView(j.booking,email);
+    }catch(err){
+      go.disabled=false;go.textContent=EN?'Book the consultation':'Записаться на консультацию';
+      ferr.hidden=false;ferr.textContent=errText(err);
+      if(err.message==='taken'||err.message==='day_full'){picked=null;bookAgainPicker()}
+      else if(!ERR[err.message])ferr.insertAdjacentHTML('afterend',fallback());
+    }};
+  function bookAgainPicker(){picker($('#pick'),{onReady:p=>{picked=p;const pe=$('#picked');pe.hidden=!p;if(p)pe.textContent=fmtWhen(p)}});$('#s1').scrollIntoView({behavior:'smooth'})}
+}
+
+function calLinks(b){
+  const g=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const title=EN?'Free consultation with Daniel (Español con Daniel)':'Бесплатная консультация с Даниэлем (Español con Daniel)';
+  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:title,dates:g(b.starts_at)+'/'+g(b.ends_at),details:b.meet_url||'',location:b.meet_url||''});
+}
+function doneView(b,email){
+  app.innerHTML=`<section class="done" role="status"><div class="ok" aria-hidden="true">✓</div>
+    <h2>${EN?'You’re booked!':'Ты записан(а)!'}</h2>
+    <p class="when">${esc(fmtWhen(new Date(b.starts_at)))}</p>
+    <p>${EN?`We’ve sent the details and the Google Meet link to <b>${esc(email)}</b>. If it isn’t there in a few minutes, check the spam folder.`:`Подтверждение и ссылку на Google Meet отправили на <b>${esc(email)}</b>. Если письма нет через пару минут, загляни в «Спам».`}</p>
+    <div class="actions">${b.meet_url?`<a class="btn btn-blue" href="${esc(b.meet_url)}" target="_blank" rel="noopener">${EN?'Open the Meet link':'Открыть ссылку Meet'}</a>`:''}
+      <a class="btn btn-line" href="${esc(calLinks(b))}" target="_blank" rel="noopener">${EN?'Add to Google Calendar':'Добавить в Google Календарь'}</a></div>
+    <p class="fine" style="color:#244A3B">${EN?'Need another time? The email has a link to reschedule or cancel.':'Нужно другое время? В письме есть ссылка, чтобы перенести или отменить.'}</p></section>
+    ${EMBED?'':`<p class="fine" style="margin-top:20px"><a href="/">${EN?'← Back to the website':'← Вернуться на сайт'}</a></p>`}`;
+  app.scrollIntoView();
+}
+
+/* ---------- manage a booking (link from the email) ---------- */
+async function manageView(){
+  const id=Q.get('b'),token=Q.get('t');
+  let b;
+  try{b=(await api({action:'get',id,token})).booking}
+  catch(e){app.innerHTML=`<h1>${EN?'Your consultation':'Твоя консультация'}</h1><p class="err">${esc(errText(e))}</p><div class="actions"><a class="btn btn-coral" href="./">${EN?'Book a new time':'Выбрать новое время'}</a></div>`;return}
+  const start=new Date(b.starts_at),over=Date.now()>=+start;
+  if(b.status!=='confirmed'||over){
+    app.innerHTML=`<h1>${EN?'Your consultation':'Твоя консультация'}</h1>
+      <p class="lead">${b.status!=='confirmed'?(EN?'This consultation was cancelled.':'Эта консультация отменена.'):(EN?'This consultation has already taken place.':'Эта консультация уже прошла.')}</p>
+      <div class="actions"><a class="btn btn-coral" href="./?lang=${EN?'en':'ru'}">${EN?'Book a new time':'Выбрать новое время'}</a></div>`;return}
+  app.innerHTML=`<div class="eyebrow">${EN?'Free consultation · 20 minutes':'Бесплатная консультация · 20 минут'}</div>
+    <h1>${EN?`Hi ${esc(b.name.split(' ')[0])}! Here’s your consultation`:`Привет, ${esc(b.name.split(' ')[0])}! Твоя консультация`}</h1>
+    <section class="card"><p class="when" style="margin:0">${esc(fmtWhen(start))}</p><p class="tz">${esc(tzName())}</p>
+      <div class="actions">${b.meet_url?`<a class="btn btn-blue" href="${esc(b.meet_url)}" target="_blank" rel="noopener">${EN?'Join on Google Meet':'Войти в Google Meet'}</a>`:''}
+        <button type="button" class="btn btn-line" id="mv">${EN?'Pick another time':'Выбрать другое время'}</button></div>
+      <p class="fine"><button type="button" class="linkbtn" id="cx">${EN?'Cancel the consultation':'Отменить консультацию'}</button></p></section>
+    <section class="step" id="mvbox" hidden><h2>${EN?'Pick a new time':'Выбери новое время'}</h2><div id="pick"></div></section>
+    <p class="err" id="merr" hidden></p>`;
+  $('#mv').onclick=()=>{const box=$('#mvbox');box.hidden=false;box.scrollIntoView({behavior:'smooth'});
+    picker($('#pick'),{label:t=>(EN?'Move to ':'Перенести на ')+fmt(t,{weekday:'short',day:'numeric',month:'short'})+', '+fmtTime(t),
+      onPick:async t=>{await api({action:'reschedule',id,token,start:t.toISOString()});goal('consultation_moved');
+        app.innerHTML=`<section class="done" role="status"><div class="ok" aria-hidden="true">✓</div><h2>${EN?'Moved!':'Перенесено!'}</h2><p class="when">${esc(fmtWhen(t))}</p><p>${EN?'We’ve emailed you the new time. The Meet link stays the same.':'Новое время — в письме. Ссылка на Meet та же.'}</p></section>`}})};
+  $('#cx').onclick=async()=>{
+    const btn=$('#cx');
+    if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent=EN?'Yes, cancel it':'Да, отменить';btn.style.color='var(--err)';return}
+    btn.disabled=true;
+    try{await api({action:'cancel',id,token});goal('consultation_cancelled');
+      app.innerHTML=`<h1>${EN?'Cancelled':'Отменено'}</h1><p class="lead">${EN?'Your consultation is cancelled. Whenever you’re ready, book another time.':'Консультация отменена. Когда будешь готов(а), выбери другое время.'}</p>
+        <div class="actions"><a class="btn btn-coral" href="./?lang=${EN?'en':'ru'}">${EN?'Book a new time':'Выбрать новое время'}</a></div>`}
+    catch(e){btn.disabled=false;const m=$('#merr');m.hidden=false;m.textContent=errText(e)}};
+}
+
+if(Q.get('b')&&Q.get('t'))manageView();else bookView();
+</script>
+</body>
+</html>
