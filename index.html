@@ -690,12 +690,12 @@
           <p class="lead" data-i18n="les.p">У вас ненормированный рабочий график или маленький ребёнок? Не проблема! В нашей школе несколько форматов обучения, и один из них точно подойдёт вам.</p>
         </div>
         <div class="fmt-switch reveal" role="tablist" data-i18n-attr="aria-label:fmt.sw.aria" aria-label="Формат обучения">
-          <button type="button" role="tab" id="fmt-tab-teacher" aria-controls="fmt-card-teacher" aria-selected="true" data-i18n="fmt.sw.t">Индивидуальные уроки</button>
-          <button type="button" role="tab" id="fmt-tab-course" aria-controls="fmt-card-course" aria-selected="false" tabindex="-1" data-i18n="fmt.sw.c">Онлайн-курс</button>
+          <button type="button" role="tab" id="fmt-tab-course" aria-controls="fmt-card-course" aria-selected="true" data-i18n="fmt.sw.c">Онлайн-курс</button>
+          <button type="button" role="tab" id="fmt-tab-teacher" aria-controls="fmt-card-teacher" aria-selected="false" tabindex="-1" data-i18n="fmt.sw.t">Индивидуальные уроки</button>
         </div>
         <div class="formats">
           <!-- One-to-one lessons with a teacher -->
-          <article class="lesson learn fcard reveal" id="fmt-card-teacher" role="tabpanel" aria-labelledby="fmt-teacher">
+          <article class="lesson learn fcard reveal" id="fmt-card-teacher" role="tabpanel" aria-labelledby="fmt-teacher" hidden>
             <span class="lesson-tag" data-i18n="les.tag">Рекомендуем, если начинаете с нуля</span>
             <h3 id="fmt-teacher" data-i18n="fmt.t.h">Индивидуальные уроки с преподавателем</h3>
             <p class="fcard-lead" data-i18n="fmt.t.p">Живые уроки с Даниэлем каждую неделю, и всё внимание — вам.</p>
@@ -797,7 +797,7 @@
             </div>
           </article>
           <!-- Online course -->
-          <article class="lesson learn fcard fcard-course reveal" id="fmt-card-course" role="tabpanel" aria-labelledby="fmt-course" hidden>
+          <article class="lesson learn fcard fcard-course reveal" id="fmt-card-course" role="tabpanel" aria-labelledby="fmt-course">
             <span class="lesson-tag" data-i18n="fmt.c.tag">От A1 до B2</span>
             <h3 id="fmt-course" data-i18n="fmt.c.h">Онлайн-курс</h3>
             <p class="fcard-lead" data-i18n="fmt.c.p">Учитесь в своём темпе, а живые люди рядом, когда они нужны.</p>
