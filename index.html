@@ -271,11 +271,11 @@
     .mock-nav{background:var(--grey);border-radius:12px;padding:12px;font-size:12.5px;display:grid;gap:7px;color:var(--muted)}
     .mock-nav b{color:var(--ink);font-size:13px;margin-bottom:2px}
     .mock-nav .on{color:var(--blue);font-weight:600}
-    .learn-foot{position:relative;z-index:1;margin-top:34px;padding-top:30px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
-    .learn-self{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;color:#c4c6cf;font-size:15.5px;max-width:620px}
-    .learn-self b{color:#fff;font-weight:600}
-    .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);box-shadow:none}
-    .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+    .learn-foot{position:relative;z-index:1;margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+    /* Self-study: a small separate block under the dark one, so the dark block has one button. */
+    .self-strip{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;background:var(--grey);border-radius:var(--radius);padding:24px 32px}
+    .self-strip p{color:#3a3c44;font-size:16px;max-width:640px}
+    .self-strip b{color:var(--ink);font-weight:600}
 
 
 
@@ -440,6 +440,8 @@
       .lesson-tag{top:20px;right:18px}
       .lesson h2{margin-bottom:32px}
       .learn-foot .btn{width:100%}
+      .self-strip{padding:22px 20px}
+      .self-strip .btn{width:100%}
       .tour-step{padding:13px 14px;grid-template-columns:32px 1fr;gap:2px 12px}
       .tour-n{width:32px;height:32px;font-size:14px}
       .tour-title{font-size:17px;line-height:32px}
@@ -744,11 +746,11 @@
           </div>
           <div class="learn-foot">
             <a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="two-ways-teacher"><span data-i18n="learn.bt">Записаться на бесплатную консультацию</span></a>
-            <div class="learn-self">
-              <span data-i18n="learn.self"><b>Хотите учиться сами?</b> С уровня A2 — уроки в своём темпе и 25-минутные разговорные сессии.</span>
-              <a class="btn btn-ghost btn-sm" href="https://app.learnspanishwithdaniel.xyz/?lang=ru&amp;signup=1&amp;track=self_study" data-signup-track="self_study"><span data-i18n="learn.bs">Начать бесплатно</span></a>
-            </div>
           </div>
+        </div>
+        <div class="self-strip reveal">
+          <p data-i18n="learn.self"><b>Хотите учиться сами?</b> С уровня A2 — уроки в своём темпе и 25-минутные разговорные сессии.</p>
+          <a class="btn btn-blue btn-sm" href="https://app.learnspanishwithdaniel.xyz/?lang=ru&amp;signup=1&amp;track=self_study" data-signup-track="self_study"><span data-i18n="learn.bs">Начать бесплатно</span></a>
         </div>
       </div>
     </section>
@@ -770,8 +772,8 @@
           <h3 data-i18n="con.h3">Бесплатная консультация</h3>
           <ol class="steps">
             <li><b>1</b><span data-i18n="con.s1">Знакомимся и обсуждаем ваши цели</span></li>
-            <li><b>2</b><span data-i18n="con.s2">Немного говорим, чтобы понять уровень</span></li>
-            <li><b>3</b><span data-i18n="con.s3">Подбираем формат и первые шаги</span></li>
+            <li><b>2</b><span data-i18n="con.s2">Определяем ваш уровень и подходящий курс</span></li>
+            <li><b>3</b><span data-i18n="con.s3">Выбираем удобное расписание</span></li>
           </ol>
           <a class="btn btn-blue" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="consult"><span data-i18n="con.btn">Записаться на консультацию</span></a>
           <p class="fine" data-i18n="con.fine">Это не экзамен. Если удобнее, весь разговор пройдёт по-русски.</p>
@@ -995,8 +997,8 @@
 "con.badge": "20 minutes · online",
 "con.h3": "Free consultation",
 "con.s1": "We get to know each other and talk about your goals",
-"con.s2": "We chat a little to find your level",
-"con.s3": "We choose a format and your first steps",
+"con.s2": "We find your level and the right course",
+"con.s3": "We choose a schedule that works for you",
 "con.btn": "Book a consultation",
 "con.fine": "It’s not an exam. If you prefer, we can talk entirely in English.",
 "test.h2": "Find your level in 5 minutes",
