@@ -31,8 +31,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!--
     LANDING PAGE: bright, contemporary layout (blue, coral, mint). Images are embedded, so this file is self-contained.
-    Booking links open Calendly (BOOKING_URL near the bottom). Tracking is the same as
-    the main page: VK Ads pixel 3812030 "booking_click" goal + gtag "calendar_click".
+    Booking buttons open our own booking page (/book/) in a panel over this page (BOOKING_URL near the bottom).
+    Tracking: a click fires VK Ads pixel 3812030 "booking_click" + gtag "calendar_click" (as before); a finished
+    booking fires "consultation_booked" (gtag + VK goal) from the booking page.
   -->
   <style>
     :root{
@@ -479,6 +480,12 @@
       .mobile-cta{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;transform:translateY(140%);transition:transform .25s ease}
       .mobile-cta.is-on{transform:none}
     }
+    /* Booking panel: the /book/ page over the landing page */
+    .booking-panel{width:min(760px,100vw);height:min(920px,100dvh);max-width:100vw;max-height:100dvh;padding:0;border:0;border-radius:28px;background:#fff;box-shadow:0 40px 90px rgba(14,14,18,.35);overflow:hidden}
+    .booking-panel::backdrop{background:rgba(14,14,18,.55)}
+    .booking-panel iframe{display:block;width:100%;height:100%;border:0}
+    html.booking-open{overflow:hidden}
+    @media (max-width:760px){.booking-panel{width:100vw;height:100dvh;border-radius:0}}
   </style>
   <!-- Top.Mail.Ru counter (VK Ads pixel 3812030) -->
   <script type="text/javascript">
@@ -539,7 +546,7 @@
             <li><span data-i18n="hero.n3"><b>Разговор и культура</b>: говорите в основном вы, и испанский звучит как в жизни</span></li>
           </ul>
           <div class="hero-actions">
-            <a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="hero"><span data-i18n="hero.btn">Записаться на бесплатную консультацию</span></a>
+            <a class="btn btn-coral" href="/book/" data-booking data-cta="hero"><span data-i18n="hero.btn">Записаться на бесплатную консультацию</span></a>
             <span class="hero-meta" data-i18n="hero.meta"><b>20 минут</b> · онлайн · можно по-русски</span>
           </div>
         </div>
@@ -640,7 +647,7 @@
         </ol>
         <div class="levels-foot reveal">
           <span data-i18n="prog.foot">Уже немного говорите? Начнём с вашего уровня.</span>
-          <a class="btn btn-blue btn-sm" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="program"><span data-i18n="prog.btn">Узнать свой уровень</span></a>
+          <a class="btn btn-blue btn-sm" href="/book/" data-booking data-cta="program"><span data-i18n="prog.btn">Узнать свой уровень</span></a>
         </div>
       </div>
     </section>
@@ -745,7 +752,7 @@
             </div>
           </div>
           <div class="learn-foot">
-            <a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="two-ways-teacher"><span data-i18n="learn.bt">Записаться на бесплатную консультацию</span></a>
+            <a class="btn btn-coral" href="/book/" data-booking data-cta="two-ways-teacher"><span data-i18n="learn.bt">Записаться на бесплатную консультацию</span></a>
           </div>
         </div>
         <div class="self-strip reveal">
@@ -775,7 +782,7 @@
             <li><b>2</b><span data-i18n="con.s2">Определяем ваш уровень и подходящий курс</span></li>
             <li><b>3</b><span data-i18n="con.s3">Выбираем удобное расписание</span></li>
           </ol>
-          <a class="btn btn-blue" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="consult"><span data-i18n="con.btn">Записаться на консультацию</span></a>
+          <a class="btn btn-blue" href="/book/" data-booking data-cta="consult"><span data-i18n="con.btn">Записаться на консультацию</span></a>
           <p class="fine" data-i18n="con.fine">Это не экзамен. Если удобнее, весь разговор пройдёт по-русски.</p>
         </div>
       </div>
@@ -871,7 +878,7 @@
           <svg class="c4" viewBox="0 0 100 100" aria-hidden="true"><use href="#star" fill="currentColor"/></svg>
           <h2 id="end-title" data-i18n="end.h2">Давайте просто поговорим</h2>
           <p data-i18n="end.p">За 20 минут поймём ваш уровень, обсудим цели и наметим первые шаги. <strong>Я говорю по-русски</strong> — переживать не о чем.</p>
-          <a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="footer"><span data-i18n="end.btn">Записаться бесплатно</span></a>
+          <a class="btn btn-coral" href="/book/" data-booking data-cta="footer"><span data-i18n="end.btn">Записаться бесплатно</span></a>
           <div class="note-line" data-i18n="end.note">20 минут · онлайн · бесплатно</div>
         </div>
       </div>
@@ -895,7 +902,7 @@
     </div>
   </footer>
 
-  <div class="mobile-cta"><a class="btn btn-coral" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener noreferrer" data-booking data-cta="mobile-sticky"><span data-i18n="cta.mobile">Бесплатная консультация · 20 минут</span></a></div>
+  <div class="mobile-cta"><a class="btn btn-coral" href="/book/" data-booking data-cta="mobile-sticky"><span data-i18n="cta.mobile">Бесплатная консультация · 20 минут</span></a></div>
 
   <script>
     'use strict';
@@ -1123,16 +1130,40 @@
   </script>
   <script>
     'use strict';
-    // Direct Calendly booking link — campaign tags from the page URL are passed through.
-    const BOOKING_URL = 'https://calendly.com/dcorreavi/free-consultation';
-    const bookingUrl = new URL(BOOKING_URL);
+    // Our booking page. Campaign tags from the page URL and the button's position go with it,
+    // so each booking records where it came from.
+    const BOOKING_URL = '/book/';
     const campaignParameters = new URLSearchParams(window.location.search);
-    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
-      if (campaignParameters.has(key)) bookingUrl.searchParams.set(key, campaignParameters.get(key));
-    }
+    const bookingHref = (cta, embed) => {
+      const u = new URL(BOOKING_URL, window.location.href);
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+        if (campaignParameters.has(key)) u.searchParams.set(key, campaignParameters.get(key));
+      }
+      if (cta) u.searchParams.set('cta', cta);
+      u.searchParams.set('lang', window.SITE_LANG === 'en' ? 'en' : 'ru');
+      if (embed) u.searchParams.set('embed', '1');
+      return u.pathname + u.search;
+    };
+    // The booking page opens in a full-screen panel, so visitors never leave the landing page.
+    let bookingPanel = null;
+    const openBooking = (cta) => {
+      if (!bookingPanel) {
+        bookingPanel = document.createElement('dialog');
+        bookingPanel.className = 'booking-panel';
+        bookingPanel.addEventListener('close', () => { bookingPanel.querySelector('iframe').src = 'about:blank'; document.documentElement.classList.remove('booking-open'); });
+        bookingPanel.addEventListener('click', (e) => { if (e.target === bookingPanel) bookingPanel.close(); });
+        bookingPanel.innerHTML = '<iframe title="Booking"></iframe>';
+        document.body.appendChild(bookingPanel);
+        window.addEventListener('message', (e) => { if (e.origin === window.location.origin && e.data && e.data.type === 'booking-close') bookingPanel.close(); });
+      }
+      bookingPanel.querySelector('iframe').title = window.SITE_LANG === 'en' ? 'Book a free consultation' : 'Запись на бесплатную консультацию';
+      bookingPanel.querySelector('iframe').src = bookingHref(cta, true);
+      document.documentElement.classList.add('booking-open');
+      bookingPanel.showModal();
+    };
     document.querySelectorAll('[data-booking]').forEach((link) => {
-      link.href = bookingUrl.href;
-      link.addEventListener('click', () => {
+      link.href = bookingHref(link.dataset.cta, false);
+      link.addEventListener('click', (e) => {
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'calendar_click', { position: link.dataset.cta, language: window.SITE_LANG, page_version: 'v2' });
         }
@@ -1140,6 +1171,10 @@
         if (window._tmr) {
           window._tmr.push({ id: '3812030', type: 'reachGoal', goal: 'booking_click' });
         }
+        // A normal click opens the panel; Ctrl/⌘-click or a middle click still opens the page in a new tab.
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || typeof HTMLDialogElement !== 'function') return;
+        e.preventDefault();
+        openBooking(link.dataset.cta);
       });
     });
 

@@ -516,7 +516,7 @@ function results(partial=false){
         <div class="res-hero" aria-hidden="true">${heroArt(state.country)}</div>
         <h2>${EN?'And how do you speak Spanish?':'А как ты говоришь по-испански?'}</h2>
         <p>${EN?'In a free 20-minute call with me, we’ll check your speaking level and talk about what to learn next.':'На бесплатной 20-минутной встрече со мной проверим разговорный уровень и обсудим, что учить дальше.'}</p>
-        <a class="primary orange res-cta" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener">${EN?'Check my speaking level':'Проверить разговорный уровень'} <span>↗</span></a>
+        <a class="primary orange res-cta" href="/book/?cta=placement-game&lang=${EN?'en':'ru'}" target="_blank" rel="noopener">${EN?'Check my speaking level':'Проверить разговорный уровень'} <span>↗</span></a>
         <div class="res-under">${EN?'20 minutes · free · in English if you like':'20 минут · бесплатно · можно по-русски'}</div>
         <details class="review"><summary>${EN?'Words from this game (':'Слова этой игры ('}${state.answers.length})</summary>${state.answers.map(a=>`<div class="review-row"><span>${a.correct?'✓':'○'} ${a.ru}<br><small>${a.regional?(EN?'Local expression':'Местное выражение'):(EN?'Stage ':'Ступень ')+(a.stage+1)}</small></span><strong>${a.answer}</strong></div>`).join('')}</details>
         <button class="textbtn" id="again">${EN?'Play again or choose another country →':'Сыграть ещё раз или выбрать другую страну →'}</button>
@@ -809,7 +809,7 @@ results=function(partial=false){
         <h2>${EN?'You know the words.':'Слова знаешь.'} <em>${EN?'But how do you speak?':'А как говоришь?'}</em></h2>
         <p>${EN?'The game checked your vocabulary. A conversation shows the rest — in a free call with me.':'Игра проверила словарь. Разговор покажет остальное — на бесплатной встрече со мной.'}</p>
         <ul class="res2-perks"><li>${EN?'We’ll assess your speaking level':'Оценим разговорный уровень'}</li><li>${EN?'We’ll make a plan for what to learn next':'Составим план: что учить дальше'}</li><li>${EN?'In English if you like, no stress':'Можно по-русски, без стресса'}</li></ul>
-        <a class="primary orange" href="https://calendly.com/dcorreavi/free-consultation" target="_blank" rel="noopener">${EN?'Book a free call':'Записаться на бесплатную встречу'} <span>↗</span></a>
+        <a class="primary orange" href="/book/?cta=placement-game&lang=${EN?'en':'ru'}" target="_blank" rel="noopener">${EN?'Book a free call':'Записаться на бесплатную встречу'} <span>↗</span></a>
         <div class="res2-under">${EN?'20 minutes · free · no commitment':'20 минут · бесплатно · без обязательств'}</div>
         <div class="res2-actions"><button class="ghost" id="again">${EN?'Play again':'Сыграть ещё раз'}</button><button class="ghost" id="change">${EN?'Another hero':'Другой герой'}</button></div>
         <details class="review"><summary>${EN?'Words from the game (':'Слова из игры ('}${state.answers.length})</summary>${state.answers.map(a=>`<div class="review-row"><span>${a.correct?'✓':'○'} ${a.ru}<br><small>${a.regional?(EN?'Local expression':'Местное выражение'):(EN?'Stage ':'Ступень ')+(a.stage+1)}</small></span><strong>${a.answer}</strong></div>`).join('')}</details>
