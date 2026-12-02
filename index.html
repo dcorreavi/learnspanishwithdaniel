@@ -15,8 +15,8 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta data-i18n-attr="content:meta.desc" name="description" content="Испанский для реальной жизни: онлайн-курс от A1 до B2 или индивидуальные уроки с преподавателем-носителем, который говорит по-русски. Бесплатная консультация — 20 минут.">
-  <meta property="og:title" content="Испанский для реальной жизни — онлайн-школа Español con Daniel">
+  <meta data-i18n-attr="content:meta.desc" name="description" content="Всё, что нужно, чтобы с нуля уверенно заговорить по-испански: понятная программа от A1 до B2, персональная практика с ИИ и живое общение с носителями. Преподаватель говорит по-русски. Бесплатная консультация — 20 минут.">
+  <meta property="og:title" content="Учитесь. Практикуйтесь. Говорите. — онлайн-школа Español con Daniel">
   <meta property="og:description" content="Испанский для жизни, работы и путешествий. Преподаватель говорит по-русски. Бесплатная 20-минутная консультация.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://learnspanishwithdaniel.xyz/">
@@ -25,7 +25,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="From zero to conversational Spanish in 6 months — español con Daniel">
   <meta name="twitter:card" content="summary_large_image">
-  <title data-i18n="meta.title">Испанский для реальной жизни — онлайн-школа Español con Daniel</title>
+  <title data-i18n="meta.title">Учитесь. Практикуйтесь. Говорите. — онлайн-школа Español con Daniel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -102,9 +102,12 @@
     /* Hero */
     .hero{padding:56px 0 88px;position:relative}
     .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-    .hero h1{font-size:clamp(36px,4.6vw,56px);font-weight:600;letter-spacing:-.03em;margin-bottom:34px;text-wrap:balance}
+    .tagline{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 18px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+    .tagline span:nth-child(2){color:var(--blue)}
+    .tagline span:nth-child(3){color:var(--coral)}
+    .hero h1{font-size:clamp(34px,4.1vw,50px);font-weight:600;letter-spacing:-.03em;margin-bottom:34px;text-wrap:balance}
     .hero h1 em{font-style:normal;color:var(--blue)}
-    .hero-sub{font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:#3a3c44;max-width:470px;margin:0 0 36px;text-wrap:pretty}
+    .hero-sub{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#3a3c44;max-width:500px;margin:0 0 36px;text-wrap:pretty}
     .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
     .hero-meta{font-size:14px;color:var(--muted)}
     .hero-meta b{color:var(--ink);font-weight:600}
@@ -573,8 +576,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div>
-          <h1 id="hero-title" data-i18n="hero.h1">Испанский <em>для реальной жизни</em></h1>
-          <p class="hero-sub" data-i18n="hero.sub">Для тех, кто устал учить слова в&nbsp;приложениях, но&nbsp;так и&nbsp;не&nbsp;заговорил</p>
+          <p class="tagline" data-i18n="hero.tag"><span>Учитесь.</span> <span>Практикуйтесь.</span> <span>Говорите.</span></p>
+          <h1 id="hero-title" data-i18n="hero.h1">Всё, что нужно, чтобы с&nbsp;нуля <em>уверенно заговорить по-испански</em></h1>
+          <p class="hero-sub" data-i18n="hero.sub">Полноценное изучение испанского: понятная программа, персональная практика с&nbsp;ИИ и&nbsp;живое общение с&nbsp;людьми.</p>
           <div class="hero-actions">
             <a class="btn btn-coral" href="/book/" data-booking data-cta="hero"><span data-i18n="hero.btn">Записаться на бесплатную консультацию</span></a>
             <span class="hero-meta" data-i18n="hero.meta"><b>20 минут</b> · онлайн · можно по-русски</span>
@@ -806,20 +810,20 @@
               <div class="tour-steps" role="tablist" aria-orientation="vertical" aria-labelledby="fmt-course">
               <button class="tour-step" type="button" role="tab" id="ctour-tab-1" aria-controls="ctour-panel-1" aria-selected="true" tabindex="0">
                 <span class="tour-n">1</span>
-                <span class="tour-title" data-i18n="crs.s1">Программа от A1 до B2</span>
-                <span class="tour-detail" data-i18n="crs.d1">Готовый маршрут по уровням: короткие уроки, которые вы проходите в своём темпе, когда удобно.</span>
+                <span class="tour-title" data-i18n="crs.s1">Понятный путь обучения</span>
+                <span class="tour-detail" data-i18n="crs.d1">Пошаговая программа от A1 до B2. Вы всегда знаете, что учить дальше и сколько уже пройдено.</span>
                 <span class="tour-timer" aria-hidden="true"><i></i></span>
               </button>
               <button class="tour-step" type="button" role="tab" id="ctour-tab-2" aria-controls="ctour-panel-2" aria-selected="false" tabindex="-1">
                 <span class="tour-n">2</span>
-                <span class="tour-title" data-i18n="crs.s2">Уроки под ваши цели</span>
-                <span class="tour-detail" data-i18n="crs.d2">Расскажите Лоле, нашему ИИ-помощнику, о работе, поездке или хобби, и она создаст уроки специально для вас.</span>
+                <span class="tour-title" data-i18n="crs.s2">Персональные уроки с ИИ</span>
+                <span class="tour-detail" data-i18n="crs.d2">Грамматика, лексика, чтение, аудирование, письмо и говорение — в уроках, подобранных под ваши интересы и цели. В каждом уроке есть задание «Скажи вслух», где вы говорите сами.</span>
                 <span class="tour-timer" aria-hidden="true"><i></i></span>
               </button>
               <button class="tour-step" type="button" role="tab" id="ctour-tab-3" aria-controls="ctour-panel-3" aria-selected="false" tabindex="-1">
                 <span class="tour-n">3</span>
-                <span class="tour-title" data-i18n="crs.s3">Контрольные точки с носителем</span>
-                <span class="tour-detail" data-i18n="crs.d3">На ключевых этапах курса вы проходите живую проверку речи с носителем языка и видите, чего уже достигли.</span>
+                <span class="tour-title" data-i18n="crs.s3">Разговорные проверки с носителями</span>
+                <span class="tour-detail" data-i18n="crs.d3">Проверьте свой испанский в живом разговоре: персональная обратная связь и оценка прогресса.</span>
                 <span class="tour-timer" aria-hidden="true"><i></i></span>
               </button>
               <button class="tour-step" type="button" role="tab" id="ctour-tab-4" aria-controls="ctour-panel-4" aria-selected="false" tabindex="-1">
@@ -831,7 +835,7 @@
               <button class="tour-step" type="button" role="tab" id="ctour-tab-5" aria-controls="ctour-panel-5" aria-selected="false" tabindex="-1">
                 <span class="tour-n">5</span>
                 <span class="tour-title" data-i18n="crs.s5">Живой урок, когда нужно*</span>
-                <span class="tour-detail" data-i18n="crs.d5">Хочется настоящего общения или что-то не получается? Запишитесь на индивидуальное занятие в любой момент.</span>
+                <span class="tour-detail" data-i18n="crs.d5">Что-то не получается или хочется больше разговорной практики? Запишитесь на индивидуальное занятие в любой момент.</span>
                 <span class="tour-timer" aria-hidden="true"><i></i></span>
               </button>
               </div>
@@ -1034,7 +1038,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span data-i18n="foot.small">Испанский для реальной жизни · Онлайн-курс или уроки с преподавателем</span>
+        <span data-i18n="foot.small">Учитесь. Практикуйтесь. Говорите. · Онлайн-курс или уроки с преподавателем</span>
         <span>© 2026 español con Daniel</span>
       </div>
     </div>
@@ -1046,8 +1050,8 @@
     'use strict';
     // English text for every element tagged data-i18n / data-i18n-attr. The Russian stays in the HTML.
     const I18N_EN = {
-"meta.title": "Spanish for real life — Español con Daniel online school",
-"meta.desc": "Spanish for real life: an online course from A1 to B2 or one-to-one lessons with a native-speaker teacher. Free 20-minute consultation.",
+"meta.title": "Learn. Practice. Speak. — Español con Daniel online school",
+"meta.desc": "Everything you need to go from beginner to confident Spanish speaker: a clear A1–B2 program, personalized AI practice and real conversation with native speakers. Free 20-minute consultation.",
 "skip": "Skip to content",
 "nav.aria": "Main navigation",
 "brand.aria": "Home — Spanish with Daniel",
@@ -1055,8 +1059,9 @@
 "nav.club": "Speaking club",
 "nav.login": "Log in",
 "nav.signup": "Sign up",
-"hero.h1": "Spanish <em>for real life</em>",
-"hero.sub": "For those tired of learning words on apps and still can’t talk",
+"hero.tag": "<span>Learn.</span> <span>Practice.</span> <span>Speak.</span>",
+"hero.h1": "Everything you need to go from beginner to <em>confident Spanish speaker</em>",
+"hero.sub": "A complete Spanish learning experience that combines structured learning, personalized AI practice, and real human interaction.",
 "hero.btn": "Book a free consultation",
 "hero.meta": "<b>20 minutes</b> · online · free",
 "hero.alt": "An online lesson: a student and Daniel on a video call, with her grammar progress and speaking time — she speaks 70% of the lesson",
@@ -1112,16 +1117,16 @@
 "fmt.c.h": "Online course",
 "fmt.c.p": "Learn at your own pace, with real people there when you need them.",
 "fmt.c.note": "* Individual live speaking sessions are paid separately",
-"crs.s1": "A program from A1 to B2",
-"crs.d1": "A ready-made route, level by level: short lessons you take at your own pace, whenever suits you.",
-"crs.s2": "Lessons for your goals",
-"crs.d2": "Tell Lola, our AI tutor, about your job, a trip or a hobby, and she’ll create lessons just for you.",
-"crs.s3": "Checkpoints with a native speaker",
-"crs.d3": "At key milestones you take a live speaking assessment with a native speaker and see how far you’ve come.",
+"crs.s1": "Structured learning path",
+"crs.d1": "A clear, step-by-step program from A1 to B2. Always know what to learn next and how far you’ve come.",
+"crs.s2": "AI-powered personalized lessons",
+"crs.d2": "Practice grammar, vocabulary, reading, listening, writing, and speaking with lessons tailored to your interests and goals. Every lesson has a “Say it” activity where you speak out loud.",
+"crs.s3": "Speaking checkpoints with native speakers",
+"crs.d3": "Put your Spanish to the test with real conversations, personalized feedback, and progress assessments.",
 "crs.s4": "Community",
 "crs.d4": "Live sessions every week where you speak Spanish with other learners.",
 "crs.s5": "A live lesson whenever you need one*",
-"crs.d5": "Craving real conversation or stuck on something? Book a one-to-one session any time.",
+"crs.d5": "Stuck on something or want additional speaking practice? Book a one-to-one session any time.",
 "crs.p.t": "My program",
 "crs.l.n": "Lola",
 "crs.l.m": "AI tutor",
@@ -1242,7 +1247,7 @@
 "foot.speak": "Speaking check",
 "foot.club": "Speaking club",
 "foot.privacy": "Privacy",
-"foot.small": "Spanish for real life · Online course or lessons with a teacher",
+"foot.small": "Learn. Practice. Speak. · Online course or lessons with a teacher",
 "cta.mobile": "Free consultation · 20 minutes"
     };
     (function () {
