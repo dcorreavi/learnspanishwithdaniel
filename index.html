@@ -159,6 +159,12 @@
     .hs-chip{position:absolute;font-weight:700;font-size:9px;padding:5px 8px;border-radius:8px;box-shadow:0 2px 6px rgba(14,14,18,.10)}
     .hs-chip.count{right:8px;top:8px;background:rgba(255,255,255,.96);color:var(--ink);border:1px solid var(--line)}
     .hs-chip.go{left:8px;bottom:8px;background:var(--ink);color:#fff}
+    .hs-pinlabel{position:absolute;left:47%;top:54%;display:inline-flex;align-items:center;gap:5px;background:#fff;
+      border-radius:8px;padding:5px 8px;font-weight:700;font-size:9px;color:var(--ink);white-space:nowrap;
+      box-shadow:0 4px 12px rgba(14,14,18,.16);border:1px solid var(--line)}
+    .hs-pinlabel:after{content:"";position:absolute;left:22px;top:-4px;width:8px;height:8px;background:#fff;
+      border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+    .hs-pinlabel-dot{width:7px;height:7px;border-radius:50%;background:var(--coral);flex:none}
     .hs-photo{width:100%;height:172px;object-fit:cover;display:block}
     .hs-row{display:flex;align-items:center;gap:8px;margin-top:2px}
     .hs-place{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;margin-top:1px}
@@ -675,75 +681,82 @@
               <article class="hcar-slide is-active" role="tabpanel" data-i18n-attr="aria-label:car.a3" aria-label="Исследуйте настоящий город">
                 <div class="hs-map">
                   <svg viewBox="0 0 300 252" role="presentation" aria-hidden="true">
-  <rect width="300" height="252" fill="#F4F5F8"/>
-  <!-- city blocks -->
-  <g fill="#E6E8EE">
-    <rect x="64" y="56" width="50" height="48" rx="4"/><rect x="64" y="112" width="46" height="52" rx="4"/>
-    <rect x="64" y="172" width="46" height="52" rx="4"/><rect x="120" y="56" width="52" height="48" rx="4"/>
-    <rect x="120" y="162" width="52" height="62" rx="4"/><rect x="180" y="56" width="52" height="46" rx="4"/>
-    <rect x="180" y="140" width="52" height="84" rx="4"/><rect x="240" y="56" width="54" height="46" rx="4"/>
-    <rect x="240" y="110" width="54" height="52" rx="4"/><rect x="240" y="170" width="54" height="54" rx="4"/>
-    <rect x="6" y="176" width="48" height="48" rx="4"/>
+  <rect width="300" height="252" fill="#FCFAF4"/>
+  <!-- pastel city blocks -->
+  <g>
+    <rect x="62" y="58" width="52" height="46" rx="6" fill="#FDE7DC"/>
+    <rect x="62" y="110" width="48" height="44" rx="6" fill="#FFF3D1"/>
+    <rect x="62" y="160" width="44" height="46" rx="6" fill="#E3F4EA"/>
+    <rect x="118" y="58" width="54" height="46" rx="6" fill="#ECE8FB"/>
+    <rect x="118" y="110" width="50" height="44" rx="6" fill="#FDE7DC"/>
+    <rect x="118" y="160" width="52" height="46" rx="6" fill="#FFF3D1"/>
+    <rect x="176" y="58" width="52" height="46" rx="6" fill="#E3F4EA"/>
+    <rect x="232" y="58" width="56" height="46" rx="6" fill="#FDE7DC"/>
+    <rect x="176" y="160" width="52" height="46" rx="6" fill="#ECE8FB"/>
+    <rect x="232" y="110" width="56" height="50" rx="6" fill="#FFF3D1"/>
+    <rect x="232" y="166" width="56" height="40" rx="6" fill="#E3F4EA"/>
+    <rect x="10" y="160" width="46" height="46" rx="6" fill="#ECE8FB"/>
   </g>
   <!-- park -->
-  <rect x="-4" y="-4" width="62" height="58" rx="6" fill="#DDF7EC"/>
-  <g fill="#9FDFC6"><circle cx="12" cy="12" r="5.5"/><circle cx="30" cy="20" r="4.5"/><circle cx="14" cy="36" r="4.5"/><circle cx="38" cy="40" r="3.5"/></g>
+  <rect x="-6" y="-6" width="64" height="58" rx="10" fill="#DDF7EC"/>
+  <g fill="#9FDFC6"><circle cx="12" cy="12" r="6"/><circle cx="30" cy="20" r="4.5"/><circle cx="14" cy="36" r="4.5"/><circle cx="38" cy="40" r="3.6"/></g>
   <!-- Palacio Real -->
   <g>
-    <rect x="72" y="14" width="48" height="26" rx="2" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1"/>
-    <rect x="72" y="8" width="11" height="32" rx="2" fill="#F0F1F5"/>
-    <rect x="109" y="8" width="11" height="32" rx="2" fill="#F0F1F5"/>
-    <path d="M120 8V1h9v3.5h-6V8z" fill="#FF4438"/>
-    <text x="72" y="52" font-family="Manrope,sans-serif" font-size="6.8" font-weight="800" fill="#555A66">Palacio Real</text>
+    <rect x="68" y="16" width="48" height="24" rx="3" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
+    <rect x="68" y="10" width="11" height="30" rx="2.5" fill="#F3F4F6" stroke="#C9CDD6" stroke-width="1.2"/>
+    <rect x="105" y="10" width="11" height="30" rx="2.5" fill="#F3F4F6" stroke="#C9CDD6" stroke-width="1.2"/>
+    <path d="M116 10V3h9v3.5h-6V10z" fill="#FF4438"/>
+    <g fill="#E6E8EE"><rect x="76" y="24" width="5" height="7" rx="1"/><rect x="86" y="24" width="5" height="7" rx="1"/><rect x="96" y="24" width="5" height="7" rx="1"/></g>
+    <text x="68" y="56" font-family="Onest,sans-serif" font-size="7" font-weight="700" fill="#555A66">Palacio Real</text>
   </g>
   <!-- Mercado de San Miguel -->
   <g>
-    <rect x="114" y="124" width="70" height="24" rx="3" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1"/>
-    <g fill="#DDF7EC" stroke="#C9CDD6" stroke-width=".9">
-      <path d="M116 124q8-11 16 0z"/><path d="M132 124q8-11 16 0z"/><path d="M148 124q8-11 16 0z"/><path d="M164 124q8-11 16 0z"/>
+    <rect x="112" y="158" width="62" height="20" rx="3" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
+    <g fill="#DDF7EC" stroke="#8FD9BE" stroke-width="1">
+      <path d="M114 158q7-10 14 0z"/><path d="M128 158q7-10 14 0z"/><path d="M142 158q7-10 14 0z"/><path d="M156 158q7-10 14 0z"/>
     </g>
-    <text x="114" y="160" font-family="Manrope,sans-serif" font-size="6.6" font-weight="800" fill="#555A66">Mercado de San Miguel</text>
+    <text x="112" y="190" font-family="Onest,sans-serif" font-size="6.8" font-weight="700" fill="#555A66">Mercado de San Miguel</text>
   </g>
   <!-- Plaza Mayor -->
   <g>
-    <rect x="196" y="94" width="66" height="42" rx="3" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1"/>
-    <rect x="206" y="102" width="46" height="26" rx="2" fill="#F4F5F8"/>
-    <g fill="#C9CDD6"><circle cx="203" cy="101" r="1.3"/><circle cx="203" cy="115" r="1.3"/><circle cx="203" cy="129" r="1.3"/><circle cx="255" cy="101" r="1.3"/><circle cx="255" cy="115" r="1.3"/><circle cx="255" cy="129" r="1.3"/></g>
-    <text x="196" y="88" font-family="Manrope,sans-serif" font-size="7.2" font-weight="800" fill="#555A66">Plaza Mayor</text>
+    <rect x="208" y="38" width="66" height="42" rx="4" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
+    <rect x="217" y="46" width="48" height="26" rx="2" fill="#F3F4F6"/>
+    <g fill="#C9CDD6"><circle cx="214" cy="45" r="1.4"/><circle cx="214" cy="58" r="1.4"/><circle cx="214" cy="71" r="1.4"/><circle cx="268" cy="45" r="1.4"/><circle cx="268" cy="58" r="1.4"/><circle cx="268" cy="71" r="1.4"/></g>
+    <text x="208" y="92" font-family="Onest,sans-serif" font-size="7" font-weight="700" fill="#555A66">Plaza Mayor</text>
   </g>
   <!-- church -->
   <g>
-    <rect x="28" y="192" width="26" height="30" rx="2" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1"/>
-    <rect x="38" y="180" width="8" height="16" rx="1.5" fill="#F0F1F5"/>
-    <path d="M42 176v-6M39 173h6" stroke="#555A66" stroke-width="1.7"/>
-    <text x="6" y="238" font-family="Manrope,sans-serif" font-size="6.4" font-weight="800" fill="#9AA0A8">Calle Mayor</text>
+    <rect x="26" y="196" width="24" height="28" rx="2" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
+    <rect x="35" y="185" width="7" height="14" rx="1.5" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
+    <path d="M38.5 181v-6M35.8 178h5.4" stroke="#555A66" stroke-width="1.6"/>
   </g>
-  <!-- route -->
-  <path d="M100 122 C 132 104, 160 106, 186 112" fill="none" stroke="#3B2BF5" stroke-width="2.6" stroke-dasharray="2 7" stroke-linecap="round"/>
-  <!-- pin 1: available -->
-  <g>
-    <rect x="186" y="96" width="30" height="30" rx="10" fill="#FF4438" stroke="#fff" stroke-width="1.6"/>
-    <path d="M195 106h9v5a4.5 4.5 0 0 1-4.5 4.5A4.5 4.5 0 0 1 195 111z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M204 107h1.5a2.5 2.5 0 0 1 0 5H204" fill="none" stroke="#fff" stroke-width="1.8"/>
-    <circle cx="186" cy="96" r="8" fill="#fff"/><text x="186" y="99" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" font-weight="800" fill="#0E0E12">1</text>
+  <text x="18" y="238" font-family="Onest,sans-serif" font-size="6.4" font-weight="700" fill="#9AA0A8">Calle Mayor</text>
+  <!-- route to the cafe -->
+  <path d="M100 116 C 128 100, 156 96, 182 102" fill="none" stroke="#3B2BF5" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <!-- secondary place: coming soon -->
+  <g opacity=".95">
+    <circle cx="150" cy="74" r="11" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.4"/>
+    <rect x="145.5" y="71" width="9" height="7" rx="2" fill="none" stroke="#555A66" stroke-width="1.5"/>
+    <path d="M147.5 71v-2a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#555A66" stroke-width="1.5"/>
   </g>
-  <!-- pin 2: coming soon -->
+  <!-- cafe pin: Google-Maps style teardrop with a cup -->
   <g>
-    <rect x="146" y="58" width="26" height="26" rx="9" fill="#0E0E12" stroke="#fff" stroke-width="1.4"/>
-    <rect x="153" y="70" width="10" height="8" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/>
-    <path d="M155 70v-2.5a3 3 0 0 1 6 0V70" fill="none" stroke="#fff" stroke-width="1.6"/>
-    <circle cx="146" cy="58" r="7.5" fill="#fff"/><text x="146" y="61" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7.5" font-weight="800" fill="#0E0E12">2</text>
+    <path d="M196 128c-9 0-16-7-16-16 0-10 16-26 16-26s16 16 16 26c0 9-7 16-16 16z" fill="#FF4438" stroke="#fff" stroke-width="2.4"/>
+    <path d="M189.5 106h9v5a4.5 4.5 0 0 1-4.5 4.5 4.5 4.5 0 0 1-4.5-4.5z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M198.5 107h1.6a2.4 2.4 0 0 1 0 4.8h-1.6" fill="none" stroke="#fff" stroke-width="1.9"/>
+    <ellipse cx="196" cy="130" rx="7" ry="2.4" fill="rgba(14,14,18,.18)"/>
   </g>
   <!-- you -->
   <g>
-    <circle cx="100" cy="122" r="17" fill="#F3F4F6" stroke="#3B2BF5" stroke-width="3.2"/>
-    <circle cx="100" cy="116" r="5.4" fill="#0E0E12"/><path d="M89 135a11 11 0 0 1 22 0z" fill="#0E0E12"/>
-    <rect x="86" y="142" width="28" height="12" rx="3" fill="#3B2BF5"/>
-    <text x="100" y="150.6" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7.6" font-weight="800" fill="#fff" data-i18n="car.you">ВЫ</text>
+    <circle cx="100" cy="116" r="16" fill="#F3F4F6" stroke="#3B2BF5" stroke-width="3"/>
+    <circle cx="100" cy="111" r="5" fill="#0E0E12"/><path d="M90.5 128a9.5 9.5 0 0 1 19 0z" fill="#0E0E12"/>
+    <rect x="87" y="134" width="26" height="11" rx="3" fill="#3B2BF5"/>
+    <text x="100" y="142" text-anchor="middle" font-family="Onest,sans-serif" font-size="7.4" font-weight="700" fill="#fff" data-i18n="car.you">ВЫ</text>
   </g>
 </svg>
                   <div class="hs-chip count" data-i18n="car.places">40 мест</div>
                   <div class="hs-chip go" data-i18n="car.go">Куда угодно →</div>
+                  <div class="hs-pinlabel"><span class="hs-pinlabel-dot"></span>Hey My Coffee - Sol</div>
                 </div>
                 <div class="hs-pad" style="flex:1;justify-content:center">
                   <div class="hs-kicker" data-i18n="car.k3">Шаг 3 · Мадрид</div>
