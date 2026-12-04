@@ -126,64 +126,38 @@
     .call-tag .live{width:7px;height:7px;border-radius:50%;background:var(--mint)}
     .call-star{position:absolute;left:-1%;top:2%;width:9%;color:var(--coral);z-index:2}
 
-    /* ---- Hero carousel ---- */
-    .hero-visual.hcar{position:relative;max-width:560px;width:100%;min-width:0;justify-self:end}
-    .hcar-steps{display:flex;justify-content:center;gap:2px;margin-bottom:14px;flex-wrap:wrap}
-    .hcar-step{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 6px;border-radius:100px;
-      font-family:inherit;font-weight:700;font-size:11px;letter-spacing:.02em;color:#9AA0A8;cursor:pointer}
-    .hcar-step i{font-style:normal;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:9px}
-    .hcar-step[aria-selected="true"]{color:var(--ink)}
-    .hcar-step[aria-selected="true"] i{background:var(--blue);border-color:var(--blue);color:#fff}
-    .hcar-viewport{overflow:hidden;margin:0 -28px;padding:6px 28px 24px}
-    .hcar-track{display:flex;gap:16px;will-change:transform;transition:transform .65s cubic-bezier(.22,.7,.2,1)}
-    .hcar-slide{flex:0 0 300px;height:424px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);overflow:hidden;
-      display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(14,14,18,.04);transform:scale(.9);opacity:.45;
-      transition:transform .65s cubic-bezier(.22,.7,.2,1),opacity .65s,box-shadow .3s}
-    .hcar-slide.is-active{transform:none;opacity:1;box-shadow:0 12px 28px rgba(14,14,18,.10)}
-    .hs-pad{padding:16px 17px;display:flex;flex-direction:column;gap:8px}
-    .hs-center{align-items:center;text-align:center;justify-content:center;flex:1}
-    .hs-kicker{font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8A9099}
-    .hs-title{font-weight:700;font-size:21px;line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
-    .hs-sub{font-size:12px;line-height:1.45;color:var(--muted)}
-    .hs-city{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:12px;background:var(--grey);font-weight:700;font-size:12.5px;color:var(--muted)}
-    .hs-city.on{background:var(--ink);color:#fff}
-    .hs-city .dot{width:9px;height:9px;border-radius:50%}
-    .hs-city .tick{margin-left:auto;font-weight:700;color:var(--mint)}
-    .hs-upload{flex:1;margin-top:4px;border:2px dashed #C9CDD6;border-radius:16px;display:grid;place-items:center;color:var(--blue);font-size:30px;font-weight:600;background:var(--grey)}
-    .hs-avatar{width:128px;height:128px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 20px rgba(14,14,18,.10)}
-    .hs-avatar-wrap{position:relative;display:inline-flex}
-    .hs-add{position:absolute;right:-4px;bottom:-4px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;
-      display:grid;place-items:center;font-size:23px;font-weight:600;line-height:1;border:3px solid #fff;box-shadow:0 6px 16px rgba(59,43,245,.30)}
-    .hs-map{position:relative;flex:none;aspect-ratio:300/252}
-    .hs-map svg{display:block;width:100%;height:100%}
-    .hs-chip{position:absolute;font-weight:700;font-size:9px;padding:5px 8px;border-radius:8px;box-shadow:0 2px 6px rgba(14,14,18,.10)}
-    .hs-chip.count{right:8px;top:8px;background:rgba(255,255,255,.96);color:var(--ink);border:1px solid var(--line)}
-    .hs-chip.go{left:8px;bottom:8px;background:var(--ink);color:#fff}
-    .hs-pinlabel{position:absolute;left:47%;top:54%;display:inline-flex;align-items:center;gap:5px;background:#fff;
-      border-radius:8px;padding:5px 8px;font-weight:700;font-size:9px;color:var(--ink);white-space:nowrap;
-      box-shadow:0 4px 12px rgba(14,14,18,.16);border:1px solid var(--line)}
-    .hs-pinlabel:after{content:"";position:absolute;left:22px;top:-4px;width:8px;height:8px;background:#fff;
-      border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
-    .hs-pinlabel-dot{width:7px;height:7px;border-radius:50%;background:var(--coral);flex:none}
-    .hs-photo{width:100%;height:172px;object-fit:cover;display:block}
-    .hs-row{display:flex;align-items:center;gap:8px;margin-top:2px}
-    .hs-place{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;margin-top:1px}
-    .hs-place-name{display:flex;align-items:center;gap:5px;font-weight:700;font-size:12.5px;letter-spacing:-.01em;color:var(--ink)}
-    .hs-place-name svg{width:11px;height:11px;color:var(--coral);flex:none}
-    .hs-place:hover .hs-place-name{text-decoration:underline}
-    .hs-rating{font-size:11px;font-weight:600;color:var(--muted)}
-    .hs-rating b{color:var(--ink);font-weight:700}
-    .hs-rating .star{color:var(--yellow)}
-    .hs-walk{text-decoration:none}
-    .hs-xp{font-weight:700;font-size:10px;background:var(--grey);color:var(--muted);padding:4px 9px;border-radius:20px}
-    .hs-link{font-weight:700;font-size:10px;background:var(--blue);color:#fff;padding:5px 10px;border-radius:20px}
-    @media (prefers-reduced-motion:reduce){.hcar-track,.hcar-slide{transition:none}}
-    .hcar-static .hcar-track,.hcar-static .hcar-slide{transition:none}
+    /* ---- Hero map ---- */
+    .hero-visual.hmap{position:relative;max-width:560px;width:100%;min-width:0;justify-self:end}
+    .hmap-steps{display:flex;justify-content:center;gap:2px;margin-bottom:14px;flex-wrap:wrap}
+    .hmap-step{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.02em;color:#9AA0A8}
+    .hmap-step i{font-style:normal;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:9px}
+    .hmap-step.on{color:var(--ink)}
+    .hmap-step.on i{background:var(--blue);border-color:var(--blue);color:#fff}
+    .hmap-stage{position:relative;width:100%;aspect-ratio:520/560;border-radius:var(--radius);overflow:hidden;
+      border:1px solid var(--line);background:#F1EBDD;box-shadow:0 12px 28px rgba(14,14,18,.10)}
+    .hmap-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .hmap-badge{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.96);border:1px solid var(--line);
+      border-radius:9px;padding:6px 10px;font-weight:700;font-size:10px;color:var(--ink);box-shadow:0 2px 8px rgba(14,14,18,.08)}
+    .hmap-card{position:absolute;left:14px;bottom:14px;width:min(300px,72%);background:#fff;border-radius:18px;
+      padding:14px 15px;box-shadow:0 18px 40px rgba(14,14,18,.20);border:1px solid rgba(255,255,255,.7)}
+    .hmap-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+    .hmap-tag{font-weight:700;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:#EEF0FF;
+      padding:4px 7px;border-radius:6px}
+    .hmap-status{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:9px;color:var(--muted)}
+    .hmap-status b{width:6px;height:6px;border-radius:50%;background:#2FA36B;display:inline-block}
+    .hmap-title{font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+    .hmap-place{display:flex;align-items:center;gap:5px;margin-top:5px;font-weight:700;font-size:11.5px;color:var(--ink)}
+    .hmap-place svg{width:10px;height:10px;color:var(--coral);flex:none}
+    .hmap-rating{font-weight:600;font-size:10.5px;color:var(--muted);margin-left:auto}
+    .hmap-rating .star{color:var(--yellow)}
+    .hmap-obj{font-size:11.5px;line-height:1.4;color:var(--muted);margin-top:7px}
+    .hmap-meta{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:10px;color:var(--muted)}
+    .hmap-meta span{display:inline-flex;align-items:center;gap:4px;background:var(--grey);padding:4px 9px;border-radius:20px}
     @media (max-width:760px){
-      .hero-visual.hcar{max-width:440px}
-      .hcar-viewport{margin:0 -16px;padding:4px 16px 18px}
-      .hcar-slide{flex-basis:272px;height:404px}
-      .hcar-step span{display:none}
+      .hero-visual.hmap{max-width:440px}
+      .hmap-stage{aspect-ratio:3/4}
+      .hmap-card{width:calc(100% - 28px);left:14px;bottom:14px}
+      .hmap-step span{display:none}
     }
     .widget{position:absolute;z-index:3;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 18px 40px rgba(14,14,18,.14)}
     .w-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.25}
@@ -649,134 +623,113 @@
             <span class="hero-meta" data-i18n="hero.meta"><b>Бесплатно</b> · без карты</span>
           </div>
         </div>
-        <div class="hero-visual hcar" id="heroCarousel" role="group" data-i18n-attr="aria-label:hero.alt" aria-label="Карусель о том, как учат в Español Simple: выбрать город, получить аватар, исследовать город и учиться на месте">
-          <div class="hcar-steps" role="tablist" aria-label="Как это работает">
-            <button class="hcar-step" role="tab" data-go="0" aria-selected="false"><i>1</i><span data-i18n="car.s1">Город</span></button>
-            <button class="hcar-step" role="tab" data-go="1" aria-selected="false"><i>2</i><span data-i18n="car.s2">Аватар</span></button>
-            <button class="hcar-step" role="tab" data-go="2" aria-selected="true"><i>3</i><span data-i18n="car.s3">Карта</span></button>
-            <button class="hcar-step" role="tab" data-go="3" aria-selected="false"><i>4</i><span data-i18n="car.s4">Урок</span></button>
+        <div class="hero-visual hmap" role="group" data-i18n-attr="aria-label:hero.alt" aria-label="Карта Мадрида: аватар ученика на Калье Майор, пройденные уроки соединены пунктиром, выбранное место — Hey My Coffee - Sol">
+          <div class="hmap-steps" aria-label="Как это работает">
+            <span class="hmap-step"><i>1</i><span data-i18n="car.s1">Город</span></span>
+            <span class="hmap-step"><i>2</i><span data-i18n="car.s2">Аватар</span></span>
+            <span class="hmap-step on"><i>3</i><span data-i18n="car.s3">Карта</span></span>
+            <span class="hmap-step"><i>4</i><span data-i18n="car.s4">Урок</span></span>
           </div>
-          <div class="hcar-viewport">
-            <div class="hcar-track">
-              <article class="hcar-slide" role="tabpanel" data-i18n-attr="aria-label:car.a1" aria-label="Выберите город">
-                <div class="hs-pad" style="flex:1;justify-content:center">
-                  <div class="hs-kicker" data-i18n="car.k1">Шаг 1</div>
-                  <div class="hs-title" data-i18n="car.t1">Выберите город</div>
-                  <div class="hs-city on"><span class="dot" style="background:#FF4438"></span><span data-i18n="car.c1">Мадрид</span><span class="tick">✓</span></div>
-                  <div class="hs-city"><span class="dot" style="background:#F0B429"></span><span data-i18n="car.c2">Ciudad de México</span></div>
-                  <div class="hs-city"><span class="dot" style="background:#7FA6C9"></span><span data-i18n="car.c3">Буэнос-Айрес</span></div>
-                </div>
-              </article>
-              <article class="hcar-slide" role="tabpanel" data-i18n-attr="aria-label:car.a2" aria-label="Ваш аватар">
-                <div class="hs-pad hs-center">
-                  <div class="hs-kicker" data-i18n="car.k2">Шаг 2</div>
-                  <div class="hs-avatar-wrap">
-                    <div class="hs-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#F3F4F6"/><circle cx="50" cy="40" r="16" fill="#0E0E12"/><path d="M18 92a32 32 0 0 1 64 0z" fill="#0E0E12"/></svg></div>
-                    <span class="hs-add" aria-hidden="true">+</span>
-                  </div>
-                  <div class="hs-title" style="margin-top:14px" data-i18n="car.t2">Ваш аватар</div>
-                  <div class="hs-sub" data-i18n="car.sub2">Загрузите селфи — и аватар встанет на карту.</div>
-                </div>
-              </article>
-              <article class="hcar-slide is-active" role="tabpanel" data-i18n-attr="aria-label:car.a3" aria-label="Исследуйте настоящий город">
-                <div class="hs-map">
-                  <svg viewBox="0 0 300 252" role="presentation" aria-hidden="true">
-  <rect width="300" height="252" fill="#FCFAF4"/>
-  <!-- pastel city blocks -->
-  <g>
-    <rect x="62" y="58" width="52" height="46" rx="6" fill="#FDE7DC"/>
-    <rect x="62" y="110" width="48" height="44" rx="6" fill="#FFF3D1"/>
-    <rect x="62" y="160" width="44" height="46" rx="6" fill="#E3F4EA"/>
-    <rect x="118" y="58" width="54" height="46" rx="6" fill="#ECE8FB"/>
-    <rect x="118" y="110" width="50" height="44" rx="6" fill="#FDE7DC"/>
-    <rect x="118" y="160" width="52" height="46" rx="6" fill="#FFF3D1"/>
-    <rect x="176" y="58" width="52" height="46" rx="6" fill="#E3F4EA"/>
-    <rect x="232" y="58" width="56" height="46" rx="6" fill="#FDE7DC"/>
-    <rect x="176" y="160" width="52" height="46" rx="6" fill="#ECE8FB"/>
-    <rect x="232" y="110" width="56" height="50" rx="6" fill="#FFF3D1"/>
-    <rect x="232" y="166" width="56" height="40" rx="6" fill="#E3F4EA"/>
-    <rect x="10" y="160" width="46" height="46" rx="6" fill="#ECE8FB"/>
-  </g>
-  <!-- park -->
-  <rect x="-6" y="-6" width="64" height="58" rx="10" fill="#DDF7EC"/>
-  <g fill="#9FDFC6"><circle cx="12" cy="12" r="6"/><circle cx="30" cy="20" r="4.5"/><circle cx="14" cy="36" r="4.5"/><circle cx="38" cy="40" r="3.6"/></g>
+          <div class="hmap-stage">
+            <svg viewBox="0 0 520 560" role="img" aria-label="Карта Мадрида: аватар ученика на Калье Майор, пройденные уроки соединены пунктиром, выбранное место — Hey My Coffee - Sol у Пуэрта-дель-Соль">
+  <rect width="520" height="560" fill="#F4EFE1"/>
+  <rect x="-20" y="330" width="170" height="250" rx="16" fill="#DDF7EC"/>
+  <rect x="97" y="97" width="62" height="59" rx="7" fill="#E9E2CF"/><rect x="177" y="97" width="62" height="59" rx="7" fill="#E4E7EE"/><rect x="257" y="97" width="62" height="59" rx="7" fill="#EFE7DA"/><rect x="337" y="97" width="62" height="59" rx="7" fill="#E6E9DF"/><rect x="417" y="97" width="62" height="59" rx="7" fill="#E9E2CF"/><rect x="257" y="174" width="62" height="59" rx="7" fill="#E6E9DF"/><rect x="337" y="174" width="62" height="59" rx="7" fill="#E9E2CF"/><rect x="97" y="251" width="62" height="60" rx="7" fill="#EFE7DA"/><rect x="177" y="251" width="62" height="60" rx="7" fill="#E6E9DF"/><rect x="337" y="251" width="62" height="60" rx="7" fill="#E4E7EE"/><rect x="417" y="251" width="62" height="60" rx="7" fill="#EFE7DA"/><rect x="97" y="329" width="62" height="60" rx="7" fill="#E6E9DF"/><rect x="177" y="329" width="62" height="60" rx="7" fill="#E9E2CF"/><rect x="257" y="329" width="62" height="60" rx="7" fill="#E4E7EE"/><rect x="417" y="329" width="62" height="60" rx="7" fill="#E6E9DF"/><rect x="97" y="407" width="62" height="62" rx="7" fill="#E9E2CF"/><rect x="177" y="407" width="62" height="62" rx="7" fill="#E4E7EE"/><rect x="257" y="407" width="62" height="62" rx="7" fill="#EFE7DA"/><rect x="337" y="407" width="62" height="62" rx="7" fill="#E6E9DF"/><rect x="417" y="407" width="62" height="62" rx="7" fill="#E9E2CF"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round"><path stroke-width="13" d="M0 88 H520"/><path stroke-width="13" d="M0 165 H520"/><path stroke-width="13" d="M0 242 H520"/><path stroke-width="13" d="M0 320 H520"/><path stroke-width="13" d="M0 398 H520"/><path stroke-width="13" d="M0 478 H520"/><path stroke-width="13" d="M88 0 V560"/><path stroke-width="13" d="M168 0 V560"/><path stroke-width="13" d="M248 0 V560"/><path stroke-width="13" d="M328 0 V560"/><path stroke-width="13" d="M408 0 V560"/><path stroke-width="13" d="M488 0 V560"/><path stroke-width="13" d="M96 250 L250 288 L404 300"/><path stroke-width="13" d="M96 96 L300 124 L470 140"/><path stroke-width="13" d="M404 300 L520 236"/><path stroke-width="13" d="M330 404 L312 482 L300 560"/></g>
+  <!-- Plaza de Oriente -->
+  <rect x="177" y="174" width="62" height="59" rx="9" fill="#DDF7EC"/>
+  <g fill="#9FDFC6"><circle cx="193" cy="190" r="5"/><circle cx="223" cy="202" r="4"/><circle cx="199" cy="224" r="4"/></g>
   <!-- Palacio Real -->
   <g>
-    <rect x="68" y="16" width="48" height="24" rx="3" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
-    <rect x="68" y="10" width="11" height="30" rx="2.5" fill="#F3F4F6" stroke="#C9CDD6" stroke-width="1.2"/>
-    <rect x="105" y="10" width="11" height="30" rx="2.5" fill="#F3F4F6" stroke="#C9CDD6" stroke-width="1.2"/>
-    <path d="M116 10V3h9v3.5h-6V10z" fill="#FF4438"/>
-    <g fill="#E6E8EE"><rect x="76" y="24" width="5" height="7" rx="1"/><rect x="86" y="24" width="5" height="7" rx="1"/><rect x="96" y="24" width="5" height="7" rx="1"/></g>
-    <text x="68" y="56" font-family="Onest,sans-serif" font-size="7" font-weight="700" fill="#555A66">Palacio Real</text>
-  </g>
-  <!-- Mercado de San Miguel -->
-  <g>
-    <rect x="112" y="158" width="62" height="20" rx="3" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
-    <g fill="#DDF7EC" stroke="#8FD9BE" stroke-width="1">
-      <path d="M114 158q7-10 14 0z"/><path d="M128 158q7-10 14 0z"/><path d="M142 158q7-10 14 0z"/><path d="M156 158q7-10 14 0z"/>
-    </g>
-    <text x="112" y="190" font-family="Onest,sans-serif" font-size="6.8" font-weight="700" fill="#555A66">Mercado de San Miguel</text>
+    <rect x="26" y="150" width="58" height="82" rx="4" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.5"/>
+    <rect x="26" y="138" width="14" height="94" rx="3" fill="#F3F4F6" stroke="#C9CDD6" stroke-width="1.5"/>
+    <rect x="70" y="138" width="14" height="94" rx="3" fill="#F3F4F6" stroke="#C9CDD6" stroke-width="1.5"/>
+    <path d="M80 138 V128 h12 v5 h-8 v5 z" fill="#FF4438"/>
+    <g fill="#E6E8EE"><rect x="36" y="166" width="7" height="9" rx="1.5"/><rect x="48" y="166" width="7" height="9" rx="1.5"/><rect x="60" y="166" width="7" height="9" rx="1.5"/></g>
+    <text x="18" y="252" font-family="Onest,sans-serif" font-size="8.6" font-weight="700" fill="#7A7684">Palacio Real</text>
   </g>
   <!-- Plaza Mayor -->
   <g>
-    <rect x="208" y="38" width="66" height="42" rx="4" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
-    <rect x="217" y="46" width="48" height="26" rx="2" fill="#F3F4F6"/>
-    <g fill="#C9CDD6"><circle cx="214" cy="45" r="1.4"/><circle cx="214" cy="58" r="1.4"/><circle cx="214" cy="71" r="1.4"/><circle cx="268" cy="45" r="1.4"/><circle cx="268" cy="58" r="1.4"/><circle cx="268" cy="71" r="1.4"/></g>
-    <text x="208" y="92" font-family="Onest,sans-serif" font-size="7" font-weight="700" fill="#555A66">Plaza Mayor</text>
+    <rect x="257" y="251" width="62" height="60" rx="5" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.5"/>
+    <rect x="269" y="263" width="38" height="36" rx="3" fill="#F4EFE1"/>
+    <g fill="#C9CDD6"><circle cx="262" cy="267" r="1.7"/><circle cx="262" cy="289" r="1.7"/><circle cx="314" cy="267" r="1.7"/><circle cx="314" cy="289" r="1.7"/></g>
+    <text x="253" y="329" font-family="Onest,sans-serif" font-size="8.8" font-weight="700" fill="#7A7684">Plaza Mayor</text>
   </g>
-  <!-- church -->
+  <!-- Mercado de San Miguel -->
   <g>
-    <rect x="26" y="196" width="24" height="28" rx="2" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
-    <rect x="35" y="185" width="7" height="14" rx="1.5" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.2"/>
-    <path d="M38.5 181v-6M35.8 178h5.4" stroke="#555A66" stroke-width="1.6"/>
+    <rect x="337" y="329" width="62" height="24" rx="3" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.5"/>
+    <g fill="#DDF7EC" stroke="#8FD9BE" stroke-width="1.1">
+      <path d="M339 329 q9-12 18 0z"/><path d="M357 329 q9-12 18 0z"/><path d="M375 329 q9-12 18 0z"/>
+    </g>
+    <text x="333" y="373" font-family="Onest,sans-serif" font-size="7.8" font-weight="700" fill="#7A7684">Mercado de San Miguel</text>
   </g>
-  <text x="18" y="238" font-family="Onest,sans-serif" font-size="6.4" font-weight="700" fill="#9AA0A8">Calle Mayor</text>
-  <!-- route to the cafe -->
-  <path d="M100 116 C 128 100, 156 96, 182 102" fill="none" stroke="#3B2BF5" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>
-  <!-- secondary place: coming soon -->
+  <!-- Puerta del Sol -->
+  <g>
+    <rect x="417" y="174" width="62" height="59" rx="12" fill="#FFF4D6"/>
+    <text x="404" y="160" font-family="Onest,sans-serif" font-size="8" font-weight="700" fill="#8A6D2F">Puerta del Sol</text>
+  </g>
+  <!-- street names -->
+  <text x="150" y="232" font-family="Onest,sans-serif" font-size="7.4" font-weight="700" fill="#9A9482" transform="rotate(7 150 232)">CALLE MAYOR</text>
+  <text x="150" y="84" font-family="Onest,sans-serif" font-size="7.4" font-weight="700" fill="#9A9482" transform="rotate(5 150 84)">GRAN VÍA</text>
+  <text x="446" y="330" font-family="Onest,sans-serif" font-size="7" font-weight="700" fill="#9A9482" transform="rotate(-38 446 330)">ALCALÁ</text>
+  <text x="300" y="508" font-family="Onest,sans-serif" font-size="7.2" font-weight="700" fill="#9A9482" transform="rotate(76 300 508)">TOLEDO</text>
+  <!-- dotted route through completed lessons -->
+  <path d="M168 245 H320 C 344 250, 360 266, 372 286" fill="none" stroke="#3B2BF5" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" opacity=".85"/>
+  <!-- completed: supermarket -->
+  <g>
+    <circle cx="168" cy="245" r="15" fill="#2FA36B" stroke="#fff" stroke-width="2.5"/>
+    <path d="M161 240h11l-1.6 8h-7.8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M163 240a2.6 2.6 0 0 1 5.2 0" fill="none" stroke="#fff" stroke-width="1.7"/>
+  </g>
+  <!-- completed: bakery -->
+  <g>
+    <circle cx="320" cy="245" r="15" fill="#E8A33D" stroke="#fff" stroke-width="2.5"/>
+    <path d="M313 248c0-5 3-8 7-8s7 3 7 8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M315 244l3 2M320 241v3M325 244l-3 2" stroke="#fff" stroke-width="1.3"/>
+  </g>
+  <!-- the student -->
+  <g>
+    <circle cx="372" cy="286" r="19" fill="#F3F4F6" stroke="#3B2BF5" stroke-width="3.5"/>
+    <circle cx="372" cy="280" r="6" fill="#0E0E12"/><path d="M360 300a12 12 0 0 1 24 0z" fill="#0E0E12"/>
+    <rect x="356" y="308" width="32" height="13" rx="3.5" fill="#3B2BF5"/>
+    <text x="372" y="317.4" text-anchor="middle" font-family="Onest,sans-serif" font-size="8.2" font-weight="700" fill="#fff" data-i18n="car.you">ВЫ</text>
+  </g>
   <g opacity=".95">
-    <circle cx="150" cy="74" r="11" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.4"/>
-    <rect x="145.5" y="71" width="9" height="7" rx="2" fill="none" stroke="#555A66" stroke-width="1.5"/>
-    <path d="M147.5 71v-2a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#555A66" stroke-width="1.5"/>
+    <circle cx="128" cy="332" r="9" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.6"/>
+    <path d="M124 336c0-3 2-5 4-5s4 2 4 5z" fill="none" stroke="#7A7684" stroke-width="1.4"/>
   </g>
-  <!-- cafe pin: Google-Maps style teardrop with a cup -->
-  <g>
-    <path d="M196 128c-9 0-16-7-16-16 0-10 16-26 16-26s16 16 16 26c0 9-7 16-16 16z" fill="#FF4438" stroke="#fff" stroke-width="2.4"/>
-    <path d="M189.5 106h9v5a4.5 4.5 0 0 1-4.5 4.5 4.5 4.5 0 0 1-4.5-4.5z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
-    <path d="M198.5 107h1.6a2.4 2.4 0 0 1 0 4.8h-1.6" fill="none" stroke="#fff" stroke-width="1.9"/>
-    <ellipse cx="196" cy="130" rx="7" ry="2.4" fill="rgba(14,14,18,.18)"/>
+  <g opacity=".95">
+    <circle cx="468" cy="430" r="9" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.6"/>
+    <rect x="464.5" y="426" width="7" height="7" rx="1.5" fill="none" stroke="#7A7684" stroke-width="1.4"/>
+    <path d="M466 426v-2h4v2" fill="none" stroke="#7A7684" stroke-width="1.4"/>
   </g>
-  <!-- you -->
+  <g opacity=".95">
+    <circle cx="238" cy="150" r="9" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.6"/>
+    <path d="M234 154v-5h8v5" fill="none" stroke="#7A7684" stroke-width="1.4"/>
+    <path d="M233 150h10" stroke="#7A7684" stroke-width="1.4"/>
+  </g>
+  <!-- selected: cafe -->
   <g>
-    <circle cx="100" cy="116" r="16" fill="#F3F4F6" stroke="#3B2BF5" stroke-width="3"/>
-    <circle cx="100" cy="111" r="5" fill="#0E0E12"/><path d="M90.5 128a9.5 9.5 0 0 1 19 0z" fill="#0E0E12"/>
-    <rect x="87" y="134" width="26" height="11" rx="3" fill="#3B2BF5"/>
-    <text x="100" y="142" text-anchor="middle" font-family="Onest,sans-serif" font-size="7.4" font-weight="700" fill="#fff" data-i18n="car.you">ВЫ</text>
+    <ellipse cx="460" cy="238" rx="11" ry="3.6" fill="rgba(14,14,18,.16)"/>
+    <path d="M460 238c-12 0-22-10-22-22 0-14 22-34 22-34s22 20 22 34c0 12-10 22-22 22z" fill="#FF4438" stroke="#fff" stroke-width="3"/>
+    <path d="M451 203h11v6a5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 451 209z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M462 204h2a3 3 0 0 1 0 6h-2" fill="none" stroke="#fff" stroke-width="2.1"/>
   </g>
 </svg>
-                  <div class="hs-chip count" data-i18n="car.places">40 мест</div>
-                  <div class="hs-chip go" data-i18n="car.go">Куда угодно →</div>
-                  <div class="hs-pinlabel"><span class="hs-pinlabel-dot"></span>Hey My Coffee - Sol</div>
-                </div>
-                <div class="hs-pad" style="flex:1;justify-content:center">
-                  <div class="hs-kicker" data-i18n="car.k3">Шаг 3 · Мадрид</div>
-                  <div class="hs-title" data-i18n="car.t3">Исследуйте настоящий город</div>
-                  <div class="hs-sub" data-i18n="car.sub3">Гуляйте, выбирайте место и учитесь там.</div>
-                </div>
-              </article>
-              <article class="hcar-slide" role="tabpanel" data-i18n-attr="aria-label:car.a4" aria-label="Учитесь на месте: Hey My Coffee - Sol в Мадриде">
-                <img class="hs-photo" src="/img/hey-my-coffee.jpg" width="600" height="344" alt="Hey My Coffee - Sol, Madrid" loading="lazy" decoding="async">
-                <div class="hs-pad" style="flex:1;justify-content:center">
-                  <div class="hs-kicker" data-i18n="car.k4">Мадрид · Миссия 1</div>
-                  <div class="hs-title">Hola, buenos días</div>
-                  <a class="hs-place" href="https://www.google.com/maps/place/?q=place_id:ChIJdSDiuRUpQg0Rqh1Gr-nFnJI" target="_blank" rel="noopener noreferrer">
-                    <span class="hs-place-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>Hey My Coffee - Sol</span>
-                    <span class="hs-rating"><b>4.8</b><span class="star">★</span> <span data-i18n="car.onGoogle">в Google</span></span>
-                  </a>
-                  <div class="hs-sub" data-i18n="car.sub4">Поздоровайтесь с баристой и закажите кофе.</div>
-                  <div class="hs-row"><span class="hs-xp">+50 XP</span><a class="hs-link hs-walk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hey+My+Coffee+-+Sol+Madrid&amp;destination_place_id=ChIJdSDiuRUpQg0Rqh1Gr-nFnJI" target="_blank" rel="noopener noreferrer"><span data-i18n="car.walk">Дойти · 3 мин</span></a></div>
-                </div>
-              </article>
+            <div class="hmap-badge" data-i18n="car.places">40 мест</div>
+            <div class="hmap-card">
+              <div class="hmap-card-top">
+                <span class="hmap-tag">MADRID · MISSION 1</span>
+                <span class="hmap-status"><b></b><span data-i18n="car.done">Пройдено</span></span>
+              </div>
+              <div class="hmap-title">Hola, buenos días</div>
+              <div class="hmap-place">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                <span>Hey My Coffee - Sol</span>
+                <span class="hmap-rating"><b>4.8</b><span class="star">★</span> <span data-i18n="car.onGoogle">в Google</span></span>
+              </div>
+              <div class="hmap-obj" data-i18n="car.obj">Поздоровайтесь с баристой и закажите кофе.</div>
+              <div class="hmap-meta"><span data-i18n="car.mins">6 мин</span><span>+50 XP</span></div>
             </div>
           </div>
         </div>
@@ -1264,6 +1217,9 @@
 "car.a2": "Your avatar",
 "car.a3": "Explore the real city",
 "car.a4": "Learn on location: Hey My Coffee - Sol in Madrid",
+"car.done": "Completed",
+"car.obj": "Greet the barista and order a coffee.",
+"car.mins": "6 min",
 "hero.you": "You",
 "hero.next": "Next: Bakery",
 "hero.h1": "Learn Spanish <em>one city at a time</em> — and watch yourself become fluent",
@@ -1606,53 +1562,6 @@
         }
       });
     });
-
-    // Hero carousel: auto-advances, yields to hover and keyboard, and stops for good
-    // once the visitor takes control. Reduced-motion visitors get a static map.
-    (function () {
-      const root = document.getElementById('heroCarousel');
-      if (!root) return;
-      const vp = root.querySelector('.hcar-viewport');
-      const track = root.querySelector('.hcar-track');
-      const slides = Array.from(root.querySelectorAll('.hcar-slide'));
-      const steps = Array.from(root.querySelectorAll('.hcar-step'));
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (calm) root.classList.add('hcar-static');
-      const q = new URLSearchParams(location.search);
-      let at = q.has('step') ? Math.min(3, Math.max(0, parseInt(q.get('step'), 10) || 0)) : 2;
-      let timer = null, resume = null;
-
-      function render() {
-        // offsetWidth, not getBoundingClientRect().width: inactive slides are scaled down,
-        // and the scaled width would make every step drift further off-centre.
-        const w = slides[0].offsetWidth || 300;
-        const gap = 16;
-        const pad = parseFloat(getComputedStyle(vp).paddingLeft) || 0;
-        track.style.transform = 'translateX(' + (vp.clientWidth / 2 - w / 2 - pad - at * (w + gap)) + 'px)';
-        slides.forEach((el, k) => el.classList.toggle('is-active', k === at));
-        steps.forEach((b, k) => b.setAttribute('aria-selected', k === at ? 'true' : 'false'));
-      }
-      function go(n) { at = (n + slides.length) % slides.length; render(); }
-      function start() { if (timer) return; timer = setInterval(() => go(at + 1), 4500); }
-      function pause() { if (timer) { clearInterval(timer); timer = null; } }
-      // Picking a step shouldn't kill the motion — it just defers it, so the
-      // carousel resumes once the visitor stops interacting.
-      function later() { if (resume) clearTimeout(resume); resume = setTimeout(start, 8000); }
-
-      steps.forEach((b) => b.addEventListener('click', () => { pause(); go(+b.dataset.go); later(); }));
-      root.addEventListener('pointerenter', pause);
-      root.addEventListener('pointerleave', start);
-      root.addEventListener('focusin', pause);
-      root.addEventListener('focusout', later);
-      // Re-measure once the layout settles: fonts and images change the slide box,
-      // and a stale measurement leaves the active card off-centre.
-      window.addEventListener('resize', render);
-      window.addEventListener('load', render);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
-      if (window.ResizeObserver) new ResizeObserver(render).observe(vp);
-      render();
-      if (!new URLSearchParams(location.search).has('noauto')) start();
-    })();
 
     // Header gets a hairline once the page scrolls.
     const header = document.querySelector('.site-header');
