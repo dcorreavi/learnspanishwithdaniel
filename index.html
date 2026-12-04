@@ -165,6 +165,8 @@
     .hmap-obj{font-size:10.5px;line-height:1.35;color:var(--muted);margin-top:6px}
     .hmap-meta{display:flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;font-size:10px;color:var(--muted)}
     .hmap-meta span{display:inline-flex;align-items:center;gap:4px;background:var(--grey);padding:4px 9px;border-radius:20px}
+    .hmap-open{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:9.5px;font-weight:600;color:#2FA36B}
+    .hmap-open svg{width:9px;height:9px;flex:none}
     @media (max-width:760px){
       .hero-visual.hmap{max-width:440px}
       .hmap-stage{aspect-ratio:3/4}
@@ -648,11 +650,23 @@
               <!-- landmark labels -->
               <g font-family="Onest,sans-serif" font-size="8.6" font-weight="700" fill="#6B6759">
                 <text x="25.099999999999994" y="204.5">Palacio Real</text>
-                <text x="282.9" y="350.3">Plaza Mayor</text>
-                <text x="227.7" y="364.1">Mercado de San Miguel</text>
+                <text x="296" y="316">Plaza Mayor</text>
+                <text x="236" y="362">Mercado de San Miguel</text>
                 <text x="423.1" y="287.9">Puerta del Sol</text>
               </g>
-              <!-- dotted route through completed lessons -->
+<g transform="translate(18 201)" stroke="#6B6759" stroke-width="1.1" fill="none" opacity=".85">
+                  <rect x="-4" y="-2.5" width="8" height="5.5" rx=".8"/><path d="M-4 -2.5v-2M4 -2.5v-2"/>
+                </g>
+                <g transform="translate(289 313)" stroke="#6B6759" stroke-width="1.1" fill="none" opacity=".85">
+                  <rect x="-4" y="-3" width="8" height="6" rx=".8"/><path d="M-2 -1h.01M0 -1h.01M2 -1h.01"/>
+                </g>
+                <g transform="translate(229 359)" stroke="#6B6759" stroke-width="1.1" fill="none" opacity=".85">
+                  <path d="M-4 2q1.3-3 2.7 0q1.3-3 2.6 0q1.3-3 2.7 0"/><path d="M-4 2v-1.5h8V2"/>
+                </g>
+                <g transform="translate(417 285)" stroke="#8A6D2F" stroke-width="1.1" fill="none" opacity=".9">
+                  <circle r="1.8"/><path d="M0 -4v-1M0 4v1M-4 0h-1M4 0h1M-2.8 -2.8l-.7-.7M2.8 2.8l.7.7M2.8 -2.8l.7-.7M-2.8 2.8l-.7.7"/>
+                </g>
+                              <!-- dotted route through completed lessons -->
               <path class="hmap-route" d="M208.0 298.1 C 272 268, 316.3 240.4, 336.3 248.4 C 352.3 250.4, 371.3 269.5, 381.3 275.5"
                     fill="none" stroke="#3B2BF5" stroke-width="3" stroke-linecap="round"/>
               <!-- completed: supermarket -->
@@ -702,6 +716,7 @@
               </div>
               <div class="hmap-obj" data-i18n="car.obj">Поздоровайтесь с баристой, закажите кофе и круассан — выбирая tú или usted.</div>
               <div class="hmap-meta"><span data-i18n="car.acts">10 заданий</span><span data-i18n="car.mins">50 мин</span></div>
+              <div class="hmap-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="car.open">Ежедневно 8:00–21:00</span></div>
             </div>
           </div>
         </div>
@@ -1193,6 +1208,7 @@
 "car.obj": "Greet the baker, order coffee and a croissant, and say goodbye — choosing tú or usted.",
 "car.mins": "50 min",
 "car.acts": "10 activities",
+"car.open": "Open daily 8:00–21:00",
 "hero.you": "You",
 "hero.next": "Next: Bakery",
 "hero.h1": "Learn Spanish <em>one city at a time</em> — and watch yourself become fluent",
