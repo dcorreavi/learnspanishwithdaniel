@@ -135,23 +135,35 @@
     .hmap-step.on i{background:var(--blue);border-color:var(--blue);color:#fff}
     .hmap-stage{position:relative;width:100%;aspect-ratio:520/560;border-radius:var(--radius);overflow:hidden;
       border:1px solid var(--line);background:#F1EBDD;box-shadow:0 12px 28px rgba(14,14,18,.10)}
-    .hmap-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .hmap-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .hmap-overlay{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+    .hmap-route{stroke-dasharray:2 8;animation:routeflow 2.6s linear infinite}
+    @keyframes routeflow{to{stroke-dashoffset:-20}}
+    .hmap-marker.is-done circle:first-child{filter:drop-shadow(0 2px 4px rgba(14,14,18,.18))}
+    .hmap-marker.is-next{filter:drop-shadow(0 4px 10px rgba(255,68,56,.28))}
+    .pin-pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}
+    @keyframes pulse{0%{opacity:.75;transform:scale(.6)}70%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
+    .hmap-avatar{animation:bob 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    @media (prefers-reduced-motion:reduce){.hmap-route,.pin-pulse,.hmap-avatar{animation:none}}
     .hmap-badge{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.96);border:1px solid var(--line);
       border-radius:9px;padding:6px 10px;font-weight:700;font-size:10px;color:var(--ink);box-shadow:0 2px 8px rgba(14,14,18,.08)}
-    .hmap-card{position:absolute;left:14px;bottom:14px;width:min(300px,72%);background:#fff;border-radius:18px;
-      padding:14px 15px;box-shadow:0 18px 40px rgba(14,14,18,.20);border:1px solid rgba(255,255,255,.7)}
+    .hmap-credit{position:absolute;right:10px;bottom:8px;font-size:8.5px;font-weight:600;color:#8A8676;
+      text-decoration:none;background:rgba(255,255,255,.72);padding:2px 5px;border-radius:4px}
+    .hmap-card{position:absolute;left:14px;bottom:14px;width:min(268px,68%);background:#fff;border-radius:15px;
+      padding:11px 13px;box-shadow:0 14px 30px rgba(14,14,18,.18);border:1px solid rgba(255,255,255,.7)}
     .hmap-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
     .hmap-tag{font-weight:700;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:#EEF0FF;
       padding:4px 7px;border-radius:6px}
     .hmap-status{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:9px;color:var(--muted)}
     .hmap-status b{width:6px;height:6px;border-radius:50%;background:#2FA36B;display:inline-block}
-    .hmap-title{font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+    .hmap-title{font-weight:700;font-size:16px;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
     .hmap-place{display:flex;align-items:center;gap:5px;margin-top:5px;font-weight:700;font-size:11.5px;color:var(--ink)}
     .hmap-place svg{width:10px;height:10px;color:var(--coral);flex:none}
     .hmap-rating{font-weight:600;font-size:10.5px;color:var(--muted);margin-left:auto}
     .hmap-rating .star{color:var(--yellow)}
-    .hmap-obj{font-size:11.5px;line-height:1.4;color:var(--muted);margin-top:7px}
-    .hmap-meta{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:10px;color:var(--muted)}
+    .hmap-obj{font-size:10.5px;line-height:1.35;color:var(--muted);margin-top:6px}
+    .hmap-meta{display:flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;font-size:10px;color:var(--muted)}
     .hmap-meta span{display:inline-flex;align-items:center;gap:4px;background:var(--grey);padding:4px 9px;border-radius:20px}
     @media (max-width:760px){
       .hero-visual.hmap{max-width:440px}
@@ -631,105 +643,65 @@
             <span class="hmap-step"><i>4</i><span data-i18n="car.s4">Урок</span></span>
           </div>
           <div class="hmap-stage">
-            <svg viewBox="0 0 520 560" role="img" aria-label="Карта Мадрида: аватар ученика на Калье Майор, пройденные уроки соединены пунктиром, выбранное место — Hey My Coffee - Sol у Пуэрта-дель-Соль">
-  <rect width="520" height="560" fill="#F4EFE1"/>
-  <rect x="-20" y="330" width="170" height="250" rx="16" fill="#DDF7EC"/>
-  <rect x="97" y="97" width="62" height="59" rx="7" fill="#E9E2CF"/><rect x="177" y="97" width="62" height="59" rx="7" fill="#E4E7EE"/><rect x="257" y="97" width="62" height="59" rx="7" fill="#EFE7DA"/><rect x="337" y="97" width="62" height="59" rx="7" fill="#E6E9DF"/><rect x="417" y="97" width="62" height="59" rx="7" fill="#E9E2CF"/><rect x="257" y="174" width="62" height="59" rx="7" fill="#E6E9DF"/><rect x="337" y="174" width="62" height="59" rx="7" fill="#E9E2CF"/><rect x="97" y="251" width="62" height="60" rx="7" fill="#EFE7DA"/><rect x="177" y="251" width="62" height="60" rx="7" fill="#E6E9DF"/><rect x="337" y="251" width="62" height="60" rx="7" fill="#E4E7EE"/><rect x="417" y="251" width="62" height="60" rx="7" fill="#EFE7DA"/><rect x="97" y="329" width="62" height="60" rx="7" fill="#E6E9DF"/><rect x="177" y="329" width="62" height="60" rx="7" fill="#E9E2CF"/><rect x="257" y="329" width="62" height="60" rx="7" fill="#E4E7EE"/><rect x="417" y="329" width="62" height="60" rx="7" fill="#E6E9DF"/><rect x="97" y="407" width="62" height="62" rx="7" fill="#E9E2CF"/><rect x="177" y="407" width="62" height="62" rx="7" fill="#E4E7EE"/><rect x="257" y="407" width="62" height="62" rx="7" fill="#EFE7DA"/><rect x="337" y="407" width="62" height="62" rx="7" fill="#E6E9DF"/><rect x="417" y="407" width="62" height="62" rx="7" fill="#E9E2CF"/>
-  <g fill="none" stroke="#FFFFFF" stroke-linecap="round"><path stroke-width="13" d="M0 88 H520"/><path stroke-width="13" d="M0 165 H520"/><path stroke-width="13" d="M0 242 H520"/><path stroke-width="13" d="M0 320 H520"/><path stroke-width="13" d="M0 398 H520"/><path stroke-width="13" d="M0 478 H520"/><path stroke-width="13" d="M88 0 V560"/><path stroke-width="13" d="M168 0 V560"/><path stroke-width="13" d="M248 0 V560"/><path stroke-width="13" d="M328 0 V560"/><path stroke-width="13" d="M408 0 V560"/><path stroke-width="13" d="M488 0 V560"/><path stroke-width="13" d="M96 250 L250 288 L404 300"/><path stroke-width="13" d="M96 96 L300 124 L470 140"/><path stroke-width="13" d="M404 300 L520 236"/><path stroke-width="13" d="M330 404 L312 482 L300 560"/></g>
-  <!-- Plaza de Oriente -->
-  <rect x="177" y="174" width="62" height="59" rx="9" fill="#DDF7EC"/>
-  <g fill="#9FDFC6"><circle cx="193" cy="190" r="5"/><circle cx="223" cy="202" r="4"/><circle cx="199" cy="224" r="4"/></g>
-  <!-- Palacio Real -->
-  <g>
-    <rect x="26" y="150" width="58" height="82" rx="4" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.5"/>
-    <rect x="26" y="138" width="14" height="94" rx="3" fill="#F3F4F6" stroke="#C9CDD6" stroke-width="1.5"/>
-    <rect x="70" y="138" width="14" height="94" rx="3" fill="#F3F4F6" stroke="#C9CDD6" stroke-width="1.5"/>
-    <path d="M80 138 V128 h12 v5 h-8 v5 z" fill="#FF4438"/>
-    <g fill="#E6E8EE"><rect x="36" y="166" width="7" height="9" rx="1.5"/><rect x="48" y="166" width="7" height="9" rx="1.5"/><rect x="60" y="166" width="7" height="9" rx="1.5"/></g>
-    <text x="18" y="252" font-family="Onest,sans-serif" font-size="8.6" font-weight="700" fill="#7A7684">Palacio Real</text>
-  </g>
-  <!-- Plaza Mayor -->
-  <g>
-    <rect x="257" y="251" width="62" height="60" rx="5" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.5"/>
-    <rect x="269" y="263" width="38" height="36" rx="3" fill="#F4EFE1"/>
-    <g fill="#C9CDD6"><circle cx="262" cy="267" r="1.7"/><circle cx="262" cy="289" r="1.7"/><circle cx="314" cy="267" r="1.7"/><circle cx="314" cy="289" r="1.7"/></g>
-    <text x="253" y="329" font-family="Onest,sans-serif" font-size="8.8" font-weight="700" fill="#7A7684">Plaza Mayor</text>
-  </g>
-  <!-- Mercado de San Miguel -->
-  <g>
-    <rect x="337" y="329" width="62" height="24" rx="3" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.5"/>
-    <g fill="#DDF7EC" stroke="#8FD9BE" stroke-width="1.1">
-      <path d="M339 329 q9-12 18 0z"/><path d="M357 329 q9-12 18 0z"/><path d="M375 329 q9-12 18 0z"/>
-    </g>
-    <text x="333" y="373" font-family="Onest,sans-serif" font-size="7.8" font-weight="700" fill="#7A7684">Mercado de San Miguel</text>
-  </g>
-  <!-- Puerta del Sol -->
-  <g>
-    <rect x="417" y="174" width="62" height="59" rx="12" fill="#FFF4D6"/>
-    <text x="404" y="160" font-family="Onest,sans-serif" font-size="8" font-weight="700" fill="#8A6D2F">Puerta del Sol</text>
-  </g>
-  <!-- street names -->
-  <text x="150" y="232" font-family="Onest,sans-serif" font-size="7.4" font-weight="700" fill="#9A9482" transform="rotate(7 150 232)">CALLE MAYOR</text>
-  <text x="150" y="84" font-family="Onest,sans-serif" font-size="7.4" font-weight="700" fill="#9A9482" transform="rotate(5 150 84)">GRAN VÍA</text>
-  <text x="446" y="330" font-family="Onest,sans-serif" font-size="7" font-weight="700" fill="#9A9482" transform="rotate(-38 446 330)">ALCALÁ</text>
-  <text x="300" y="508" font-family="Onest,sans-serif" font-size="7.2" font-weight="700" fill="#9A9482" transform="rotate(76 300 508)">TOLEDO</text>
-  <!-- dotted route through completed lessons -->
-  <path d="M168 245 H320 C 344 250, 360 266, 372 286" fill="none" stroke="#3B2BF5" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" opacity=".85"/>
-  <!-- completed: supermarket -->
-  <g>
-    <circle cx="168" cy="245" r="15" fill="#2FA36B" stroke="#fff" stroke-width="2.5"/>
-    <path d="M161 240h11l-1.6 8h-7.8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M163 240a2.6 2.6 0 0 1 5.2 0" fill="none" stroke="#fff" stroke-width="1.7"/>
-  </g>
-  <!-- completed: bakery -->
-  <g>
-    <circle cx="320" cy="245" r="15" fill="#E8A33D" stroke="#fff" stroke-width="2.5"/>
-    <path d="M313 248c0-5 3-8 7-8s7 3 7 8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M315 244l3 2M320 241v3M325 244l-3 2" stroke="#fff" stroke-width="1.3"/>
-  </g>
-  <!-- the student -->
-  <g>
-    <circle cx="372" cy="286" r="19" fill="#F3F4F6" stroke="#3B2BF5" stroke-width="3.5"/>
-    <circle cx="372" cy="280" r="6" fill="#0E0E12"/><path d="M360 300a12 12 0 0 1 24 0z" fill="#0E0E12"/>
-    <rect x="356" y="308" width="32" height="13" rx="3.5" fill="#3B2BF5"/>
-    <text x="372" y="317.4" text-anchor="middle" font-family="Onest,sans-serif" font-size="8.2" font-weight="700" fill="#fff" data-i18n="car.you">ВЫ</text>
-  </g>
-  <g opacity=".95">
-    <circle cx="128" cy="332" r="9" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.6"/>
-    <path d="M124 336c0-3 2-5 4-5s4 2 4 5z" fill="none" stroke="#7A7684" stroke-width="1.4"/>
-  </g>
-  <g opacity=".95">
-    <circle cx="468" cy="430" r="9" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.6"/>
-    <rect x="464.5" y="426" width="7" height="7" rx="1.5" fill="none" stroke="#7A7684" stroke-width="1.4"/>
-    <path d="M466 426v-2h4v2" fill="none" stroke="#7A7684" stroke-width="1.4"/>
-  </g>
-  <g opacity=".95">
-    <circle cx="238" cy="150" r="9" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.6"/>
-    <path d="M234 154v-5h8v5" fill="none" stroke="#7A7684" stroke-width="1.4"/>
-    <path d="M233 150h10" stroke="#7A7684" stroke-width="1.4"/>
-  </g>
-  <!-- selected: cafe -->
-  <g>
-    <ellipse cx="460" cy="238" rx="11" ry="3.6" fill="rgba(14,14,18,.16)"/>
-    <path d="M460 238c-12 0-22-10-22-22 0-14 22-34 22-34s22 20 22 34c0 12-10 22-22 22z" fill="#FF4438" stroke="#fff" stroke-width="3"/>
-    <path d="M451 203h11v6a5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 451 209z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
-    <path d="M462 204h2a3 3 0 0 1 0 6h-2" fill="none" stroke="#fff" stroke-width="2.1"/>
-  </g>
-</svg>
+            <img class="hmap-bg" src="/img/madrid-map.svg" width="520" height="560" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <svg class="hmap-overlay" viewBox="0 0 520 560" role="img" aria-label="Карта Мадрида: ваш аватар на Калье Майор, пройденные уроки соединены пунктиром, выбранное место — Hey My Coffee - Sol у Пуэрта-дель-Соль">
+              <!-- landmark labels -->
+              <g font-family="Onest,sans-serif" font-size="8.6" font-weight="700" fill="#6B6759">
+                <text x="25.099999999999994" y="204.5">Palacio Real</text>
+                <text x="282.9" y="350.3">Plaza Mayor</text>
+                <text x="227.7" y="364.1">Mercado de San Miguel</text>
+                <text x="423.1" y="287.9">Puerta del Sol</text>
+              </g>
+              <!-- dotted route through completed lessons -->
+              <path class="hmap-route" d="M208.0 298.1 C 272 268, 316.3 240.4, 336.3 248.4 C 352.3 250.4, 371.3 269.5, 381.3 275.5"
+                    fill="none" stroke="#3B2BF5" stroke-width="3" stroke-linecap="round"/>
+              <!-- completed: supermarket -->
+              <g class="hmap-marker is-done" transform="translate(208.0 298.1)">
+                <circle r="12" fill="#2FA36B" stroke="#fff" stroke-width="2.4"/>
+                <path d="M-5 -4h10l-1.4 7h-7.2z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M-3 -4a3 3 0 0 1 6 0" fill="none" stroke="#fff" stroke-width="1.6"/>
+              </g>
+              <!-- completed: bakery -->
+              <g class="hmap-marker is-done" transform="translate(336.3 248.4)">
+                <circle r="12" fill="#2FA36B" stroke="#fff" stroke-width="2.4"/>
+                <path d="M-5 3c0-4 2.4-6.5 5-6.5s5 2.5 5 6.5z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+              </g>
+              <!-- next: the cafe -->
+              <g class="hmap-marker is-next" transform="translate(455.2 224.5)">
+                <circle class="pin-pulse" r="17" fill="none" stroke="#FF4438" stroke-width="3"/>
+                <ellipse cy="14" rx="9" ry="3" fill="rgba(14,14,18,.18)"/>
+                <path d="M0 10c-10 0-18-8-18-18 0-12 18-28 18-28s18 16 18 28c0 10-8 18-18 18z" fill="#FF4438" stroke="#fff" stroke-width="2.6"/>
+                <path d="M-6 -14h9v5a4.5 4.5 0 0 1-4.5 4.5A4.5 4.5 0 0 1 -6 -9z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M3 -13h1.6a2.5 2.5 0 0 1 0 5H3" fill="none" stroke="#fff" stroke-width="1.8"/>
+              </g>
+              <g font-family="Onest,sans-serif">
+                <g transform="translate(238 180)"><circle r="9" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.6"/><rect x="-3.5" y="-2" width="7" height="6" rx="1.4" fill="none" stroke="#8A9099" stroke-width="1.4"/><path d="M-2 -2v-2a2 2 0 0 1 4 0v2" fill="none" stroke="#8A9099" stroke-width="1.4"/></g>
+                <g transform="translate(300 430)"><circle r="9" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.6"/><rect x="-3.5" y="-2" width="7" height="6" rx="1.4" fill="none" stroke="#8A9099" stroke-width="1.4"/><path d="M-2 -2v-2a2 2 0 0 1 4 0v2" fill="none" stroke="#8A9099" stroke-width="1.4"/></g>
+                <g transform="translate(430 400)"><circle r="9" fill="#FFFFFF" stroke="#C9CDD6" stroke-width="1.6"/><rect x="-3.5" y="-2" width="7" height="6" rx="1.4" fill="none" stroke="#8A9099" stroke-width="1.4"/><path d="M-2 -2v-2a2 2 0 0 1 4 0v2" fill="none" stroke="#8A9099" stroke-width="1.4"/></g>
+              </g>
+              <!-- the student -->
+              <g transform="translate(381.3 275.5)"><g class="hmap-avatar">
+                <circle r="16" fill="#F3F4F6" stroke="#3B2BF5" stroke-width="3.2"/>
+                <circle cy="-5" r="5" fill="#0E0E12"/><path d="M-10 10a10 10 0 0 1 20 0z" fill="#0E0E12"/>
+                <rect x="-14" y="17" width="28" height="12" rx="3.5" fill="#3B2BF5"/>
+                <text y="26" text-anchor="middle" font-family="Onest,sans-serif" font-size="7.6" font-weight="700" fill="#fff" data-i18n="car.you">ВЫ</text>
+              </g></g>
+            </svg>
             <div class="hmap-badge" data-i18n="car.places">40 мест</div>
+            <a class="hmap-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
             <div class="hmap-card">
               <div class="hmap-card-top">
-                <span class="hmap-tag">MADRID · MISSION 1</span>
+                <span class="hmap-tag">MADRID · 1</span>
                 <span class="hmap-status"><b></b><span data-i18n="car.done">Пройдено</span></span>
               </div>
               <div class="hmap-title">Hola, buenos días</div>
               <div class="hmap-place">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>
                 <span>Hey My Coffee - Sol</span>
-                <span class="hmap-rating"><b>4.8</b><span class="star">★</span> <span data-i18n="car.onGoogle">в Google</span></span>
+                <span class="hmap-rating"><b>4.8</b><span class="star">★</span></span>
               </div>
-              <div class="hmap-obj" data-i18n="car.obj">Поздоровайтесь с баристой и закажите кофе.</div>
-              <div class="hmap-meta"><span data-i18n="car.mins">6 мин</span><span>+50 XP</span></div>
+              <div class="hmap-obj" data-i18n="car.obj">Поздоровайтесь с баристой, закажите кофе и круассан — выбирая tú или usted.</div>
+              <div class="hmap-meta"><span data-i18n="car.acts">10 заданий</span><span data-i18n="car.mins">50 мин</span></div>
             </div>
           </div>
         </div>
@@ -1218,8 +1190,9 @@
 "car.a3": "Explore the real city",
 "car.a4": "Learn on location: Hey My Coffee - Sol in Madrid",
 "car.done": "Completed",
-"car.obj": "Greet the barista and order a coffee.",
-"car.mins": "6 min",
+"car.obj": "Greet the baker, order coffee and a croissant, and say goodbye — choosing tú or usted.",
+"car.mins": "50 min",
+"car.acts": "10 activities",
 "hero.you": "You",
 "hero.next": "Next: Bakery",
 "hero.h1": "Learn Spanish <em>one city at a time</em> — and watch yourself become fluent",
