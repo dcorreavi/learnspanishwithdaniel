@@ -151,6 +151,9 @@
     .hs-city .tick{margin-left:auto;font-weight:700;color:var(--mint)}
     .hs-upload{flex:1;margin-top:4px;border:2px dashed #C9CDD6;border-radius:16px;display:grid;place-items:center;color:var(--blue);font-size:30px;font-weight:600;background:var(--grey)}
     .hs-avatar{width:128px;height:128px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 20px rgba(14,14,18,.10)}
+    .hs-avatar-wrap{position:relative;display:inline-flex}
+    .hs-add{position:absolute;right:-4px;bottom:-4px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;
+      display:grid;place-items:center;font-size:23px;font-weight:600;line-height:1;border:3px solid #fff;box-shadow:0 6px 16px rgba(59,43,245,.30)}
     .hs-map{position:relative;flex:none;aspect-ratio:300/252}
     .hs-map svg{display:block;width:100%;height:100%}
     .hs-chip{position:absolute;font-weight:700;font-size:9px;padding:5px 8px;border-radius:8px;box-shadow:0 2px 6px rgba(14,14,18,.10)}
@@ -640,13 +643,12 @@
             <span class="hero-meta" data-i18n="hero.meta"><b>Бесплатно</b> · без карты</span>
           </div>
         </div>
-        <div class="hero-visual hcar" id="heroCarousel" role="group" data-i18n-attr="aria-label:hero.alt" aria-label="Карусель о том, как учат в Español Simple: выбрать город, загрузить фото, получить аватар, исследовать город и учиться на месте">
+        <div class="hero-visual hcar" id="heroCarousel" role="group" data-i18n-attr="aria-label:hero.alt" aria-label="Карусель о том, как учат в Español Simple: выбрать город, получить аватар, исследовать город и учиться на месте">
           <div class="hcar-steps" role="tablist" aria-label="Как это работает">
             <button class="hcar-step" role="tab" data-go="0" aria-selected="false"><i>1</i><span data-i18n="car.s1">Город</span></button>
-            <button class="hcar-step" role="tab" data-go="1" aria-selected="false"><i>2</i><span data-i18n="car.s2">Фото</span></button>
-            <button class="hcar-step" role="tab" data-go="2" aria-selected="false"><i>3</i><span data-i18n="car.s3">Аватар</span></button>
-            <button class="hcar-step" role="tab" data-go="3" aria-selected="true"><i>4</i><span data-i18n="car.s4">Карта</span></button>
-            <button class="hcar-step" role="tab" data-go="4" aria-selected="false"><i>5</i><span data-i18n="car.s5">Урок</span></button>
+            <button class="hcar-step" role="tab" data-go="1" aria-selected="false"><i>2</i><span data-i18n="car.s2">Аватар</span></button>
+            <button class="hcar-step" role="tab" data-go="2" aria-selected="true"><i>3</i><span data-i18n="car.s3">Карта</span></button>
+            <button class="hcar-step" role="tab" data-go="3" aria-selected="false"><i>4</i><span data-i18n="car.s4">Урок</span></button>
           </div>
           <div class="hcar-viewport">
             <div class="hcar-track">
@@ -655,29 +657,24 @@
                   <div class="hs-kicker" data-i18n="car.k1">Шаг 1</div>
                   <div class="hs-title" data-i18n="car.t1">Выберите город</div>
                   <div class="hs-city on"><span class="dot" style="background:#FF4438"></span><span data-i18n="car.c1">Мадрид</span><span class="tick">✓</span></div>
-                  <div class="hs-city"><span class="dot" style="background:#D9A441"></span><span data-i18n="car.c2">Ciudad de México</span></div>
+                  <div class="hs-city"><span class="dot" style="background:#F0B429"></span><span data-i18n="car.c2">Ciudad de México</span></div>
                   <div class="hs-city"><span class="dot" style="background:#7FA6C9"></span><span data-i18n="car.c3">Буэнос-Айрес</span></div>
                 </div>
               </article>
-              <article class="hcar-slide" role="tabpanel" data-i18n-attr="aria-label:car.a2" aria-label="Добавьте фото">
-                <div class="hs-pad" style="height:100%">
-                  <div class="hs-kicker" data-i18n="car.k2">Шаг 2</div>
-                  <div class="hs-title" data-i18n="car.t2">Добавьте фото</div>
-                  <div class="hs-upload">+</div>
-                  <div class="hs-sub" data-i18n="car.sub2">Хватит одного селфи — оно станет аватаром.</div>
-                </div>
-              </article>
-              <article class="hcar-slide" role="tabpanel" data-i18n-attr="aria-label:car.a3" aria-label="Познакомьтесь с аватаром">
+              <article class="hcar-slide" role="tabpanel" data-i18n-attr="aria-label:car.a2" aria-label="Ваш аватар">
                 <div class="hs-pad hs-center">
-                  <div class="hs-kicker" data-i18n="car.k3">Шаг 3</div>
-                  <div class="hs-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#F3F4F6"/><circle cx="50" cy="40" r="16" fill="#0E0E12"/><path d="M18 92a32 32 0 0 1 64 0z" fill="#0E0E12"/></svg></div>
-                  <div class="hs-title" style="margin-top:10px" data-i18n="car.t3">Вы на карте</div>
-                  <div class="hs-sub" data-i18n="car.sub3">Аватар путешествует по курсу вместе с вами.</div>
+                  <div class="hs-kicker" data-i18n="car.k2">Шаг 2</div>
+                  <div class="hs-avatar-wrap">
+                    <div class="hs-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#F3F4F6"/><circle cx="50" cy="40" r="16" fill="#0E0E12"/><path d="M18 92a32 32 0 0 1 64 0z" fill="#0E0E12"/></svg></div>
+                    <span class="hs-add" aria-hidden="true">+</span>
+                  </div>
+                  <div class="hs-title" style="margin-top:14px" data-i18n="car.t2">Ваш аватар</div>
+                  <div class="hs-sub" data-i18n="car.sub2">Загрузите селфи — и аватар встанет на карту.</div>
                 </div>
               </article>
-              <article class="hcar-slide is-active" role="tabpanel" data-i18n-attr="aria-label:car.a4" aria-label="Исследуйте настоящий город">
+              <article class="hcar-slide is-active" role="tabpanel" data-i18n-attr="aria-label:car.a3" aria-label="Исследуйте настоящий город">
                 <div class="hs-map">
-<svg viewBox="0 0 300 252" role="presentation" aria-hidden="true">
+                  <svg viewBox="0 0 300 252" role="presentation" aria-hidden="true">
   <rect width="300" height="252" fill="#F4F5F8"/>
   <!-- city blocks -->
   <g fill="#E6E8EE">
@@ -745,25 +742,25 @@
     <text x="100" y="150.6" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7.6" font-weight="800" fill="#fff" data-i18n="car.you">ВЫ</text>
   </g>
 </svg>
-<div class="hs-chip count" data-i18n="car.places">40 мест</div>
-<div class="hs-chip go" data-i18n="car.go">Куда угодно →</div>
-</div>
+                  <div class="hs-chip count" data-i18n="car.places">40 мест</div>
+                  <div class="hs-chip go" data-i18n="car.go">Куда угодно →</div>
+                </div>
                 <div class="hs-pad" style="flex:1;justify-content:center">
-                  <div class="hs-kicker" data-i18n="car.k4">Шаг 4 · Мадрид</div>
-                  <div class="hs-title" data-i18n="car.t4">Исследуйте настоящий город</div>
-                  <div class="hs-sub" data-i18n="car.sub4">Гуляйте, выбирайте место и учитесь там.</div>
+                  <div class="hs-kicker" data-i18n="car.k3">Шаг 3 · Мадрид</div>
+                  <div class="hs-title" data-i18n="car.t3">Исследуйте настоящий город</div>
+                  <div class="hs-sub" data-i18n="car.sub3">Гуляйте, выбирайте место и учитесь там.</div>
                 </div>
               </article>
-              <article class="hcar-slide" role="tabpanel" data-i18n-attr="aria-label:car.a5" aria-label="Учитесь на месте: Hey My Coffee - Sol в Мадриде">
+              <article class="hcar-slide" role="tabpanel" data-i18n-attr="aria-label:car.a4" aria-label="Учитесь на месте: Hey My Coffee - Sol в Мадриде">
                 <img class="hs-photo" src="/img/madrid-cafe.webp" width="1100" height="734" alt="" loading="lazy" decoding="async">
                 <div class="hs-pad" style="flex:1;justify-content:center">
-                  <div class="hs-kicker" data-i18n="car.k5">Мадрид · Миссия 1</div>
+                  <div class="hs-kicker" data-i18n="car.k4">Мадрид · Миссия 1</div>
                   <div class="hs-title">Hola, buenos días</div>
                   <a class="hs-place" href="https://www.google.com/maps/place/?q=place_id:ChIJdSDiuRUpQg0Rqh1Gr-nFnJI" target="_blank" rel="noopener noreferrer">
                     <span class="hs-place-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>Hey My Coffee - Sol</span>
                     <span class="hs-rating"><b>4.8</b><span class="star">★</span> <span data-i18n="car.onGoogle">в Google</span></span>
                   </a>
-                  <div class="hs-sub" data-i18n="car.sub5">Поздоровайтесь с баристой и закажите кофе.</div>
+                  <div class="hs-sub" data-i18n="car.sub4">Поздоровайтесь с баристой и закажите кофе.</div>
                   <div class="hs-row"><span class="hs-xp">+50 XP</span><a class="hs-link hs-walk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hey+My+Coffee+-+Sol+Madrid&amp;destination_place_id=ChIJdSDiuRUpQg0Rqh1Gr-nFnJI" target="_blank" rel="noopener noreferrer"><span data-i18n="car.walk">Дойти · 3 мин</span></a></div>
                 </div>
               </article>
@@ -1227,37 +1224,33 @@
 "nav.signup": "Start free",
 "nav.signupShort": "Start",
 "hero.tag": "<span>Learn.</span> <span>Practice.</span> <span>Speak.</span>",
+"car.onGoogle": "on Google",
 "car.s1": "City",
-"car.s2": "Photo",
-"car.s3": "Avatar",
-"car.s4": "Map",
-"car.s5": "Lesson",
+"car.s2": "Avatar",
+"car.s3": "Map",
+"car.s4": "Lesson",
 "car.k1": "Step 1",
 "car.k2": "Step 2",
-"car.k3": "Step 3",
-"car.k4": "Step 4 · Madrid",
-"car.k5": "Madrid · Mission 1",
+"car.k3": "Step 3 · Madrid",
+"car.k4": "Madrid · Mission 1",
 "car.t1": "Choose your city",
-"car.t2": "Add your photo",
-"car.t3": "You're on the map",
-"car.t4": "Explore the real city",
-"car.sub2": "A selfie is enough — it becomes your avatar.",
-"car.sub3": "Your avatar travels the course with you.",
-"car.sub4": "Wander, pick any place, learn there.",
-"car.sub5": "Greet the barista and order a coffee.",
+"car.t2": "Your avatar",
+"car.t3": "Explore the real city",
+"car.sub2": "Add a selfie and your avatar joins the map.",
+"car.sub3": "Wander, pick any place, learn there.",
+"car.sub4": "Greet the barista and order a coffee.",
 "car.c1": "Madrid",
 "car.c2": "Ciudad de México",
 "car.c3": "Buenos Aires",
 "car.places": "40 places",
 "car.go": "Go anywhere →",
 "car.onGoogle": "on Google",
-"car.you": "You",
 "car.walk": "Walk here · 3 min",
+"car.you": "You",
 "car.a1": "Choose your city",
-"car.a2": "Add your photo",
-"car.a3": "Meet your avatar",
-"car.a4": "Explore the real city",
-"car.a5": "Learn on location: Hey My Coffee - Sol in Madrid",
+"car.a2": "Your avatar",
+"car.a3": "Explore the real city",
+"car.a4": "Learn on location: Hey My Coffee - Sol in Madrid",
 "hero.you": "You",
 "hero.next": "Next: Bakery",
 "hero.h1": "Learn Spanish <em>one city at a time</em> — and watch yourself become fluent",
@@ -1613,7 +1606,7 @@
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (calm) root.classList.add('hcar-static');
       const q = new URLSearchParams(location.search);
-      let at = q.has('step') ? Math.min(4, Math.max(0, parseInt(q.get('step'), 10) || 0)) : 3;
+      let at = q.has('step') ? Math.min(3, Math.max(0, parseInt(q.get('step'), 10) || 0)) : 2;
       let timer = null, resume = null;
 
       function render() {
