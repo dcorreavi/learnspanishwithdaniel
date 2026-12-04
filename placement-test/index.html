@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><script>/* Language: a saved choice wins; otherwise Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh. */var EN=(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}document.documentElement.lang=l;return l==='en'})();</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6e3b4">
-<title>Тест уровня испанского за 10 минут | Español con Daniel</title>
+<title>Тест уровня испанского за 10 минут | Español Simple</title>
 <meta name="description" content="Грамматика, чтение, аудирование, письмо и речь — бесплатный тест уровня испанского за 10 минут с подробным разбором по каждому навыку.">
-<meta property="og:title" content="Тест уровня испанского за 10 минут — Español con Daniel">
+<meta property="og:title" content="Тест уровня испанского за 10 минут — Español Simple">
 <meta property="og:description" content="Грамматика, чтение, аудирование, письмо и речь: уровень по каждому навыку и разбор ошибок. Бесплатно.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://espanolsimple.online/placement-test/">
 <meta property="og:image" content="https://espanolsimple.online/social-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -143,7 +143,7 @@ dialog .close{float:right;margin:-8px -6px 0 0;padding:6px 10px;border-radius:8p
   </script>
   <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3812030;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript>
 <link rel="canonical" href="https://espanolsimple.online/placement-test/"></head><body>
-<div class="top"><a href="/" data-en="← Back to the site">← На сайт</a><div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div><span>español con Daniel</span></div>
+<div class="top"><a href="/" data-en="← Back to the site">← На сайт</a><div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div><span>Español Simple</span></div>
 <main id="app"></main>
 <dialog id="method"><button class="close" onclick="this.closest('dialog').close()" aria-label="Close">✕</button><div id="method-body"></div></dialog>
 <script>
@@ -397,7 +397,7 @@ function gate(){const L=savedLead();
     <form class="gate" id="gate" novalidate><input id="gname" type="text" autocomplete="given-name" maxlength="200" value="${esc(L.name||'')}" placeholder="${t('What’s your name?','Как тебя зовут?')}" aria-label="${t('Name','Имя')}" required>
       <input id="gmail" type="email" autocomplete="email" inputmode="email" value="${esc(L.email||'')}" placeholder="you@example.com" aria-label="Email" aria-describedby="gerr" required>
       <p class="err" id="gerr" role="alert" hidden></p><button class="btn" id="gsend">${t('Show my results','Показать мои результаты')}</button></form>
-    <p class="fine">${t('By pressing the button you agree to receive emails from Español con Daniel. You can unsubscribe at any time.','Нажимая кнопку, ты соглашаешься получать письма от Español con Daniel. Отписаться можно в любой момент.')}</p></div>`;
+    <p class="fine">${t('By pressing the button you agree to receive emails from Español Simple. You can unsubscribe at any time.','Нажимая кнопку, ты соглашаешься получать письма от Español Simple. Отписаться можно в любой момент.')}</p></div>`;
   $('#gate').onsubmit=e=>{e.preventDefault();const name=$('#gname').value.trim(),email=$('#gmail').value.trim(),err=x=>{$('#gerr').textContent=x;$('#gerr').hidden=false};
     if(!name){err(t('Please write your name.','Напиши, как тебя зовут.'));$('#gname').focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err(t('Check the address — it looks like there’s a typo.','Проверь адрес — похоже, в нём ошибка.'));$('#gmail').focus();return}
@@ -478,8 +478,8 @@ function openMethod(){$('#method-body').innerHTML=`<h2>${t('How the result is ca
   <p>${t('The thresholds are preliminary and not yet calibrated on learners. This is not an official exam: on the free call we’ll confirm your level together.','Пороги предварительные и ещё не откалиброваны на учениках. Это не официальный экзамен: на бесплатной встрече уточним уровень вместе.')}</p>`;$('#method').showModal()}
 
 intro();
-if(EN){document.title='Spanish level test in 10 minutes | Español con Daniel';document.querySelector('meta[name="description"]').content='Grammar, reading, listening, writing and speaking: a free 10-minute Spanish level test with a detailed report on every skill.';
-  document.querySelector('meta[property="og:title"]').content='Spanish level test in 10 minutes — Español con Daniel';document.querySelector('meta[property="og:description"]').content='Grammar, reading, listening, writing and speaking: a level for every skill and your mistakes explained. Free.';
+if(EN){document.title='Spanish level test in 10 minutes | Español Simple';document.querySelector('meta[name="description"]').content='Grammar, reading, listening, writing and speaking: a free 10-minute Spanish level test with a detailed report on every skill.';
+  document.querySelector('meta[property="og:title"]').content='Spanish level test in 10 minutes — Español Simple';document.querySelector('meta[property="og:description"]').content='Grammar, reading, listening, writing and speaking: a level for every skill and your mistakes explained. Free.';
   document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset.en})}
 document.querySelectorAll('[data-setlang]').forEach(b=>b.onclick=()=>{if((b.dataset.setlang==='en')===EN)return;try{localStorage.setItem('lang',b.dataset.setlang)}catch(e){}location.reload()});
 </script>

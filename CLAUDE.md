@@ -1,6 +1,6 @@
 # learnspanishwithdaniel website
 
-The public website for my business, Español con Daniel: Spanish lessons for Russian speakers. Live at https://espanolsimple.online.
+The public website for my business, Español Simple: Spanish lessons for Russian speakers. Live at https://espanolsimple.online.
 
 ## About me (the owner)
 

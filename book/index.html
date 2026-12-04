@@ -14,7 +14,7 @@ var EN=(function(){var l=new URLSearchParams(location.search).get('lang');
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex">
-<title>Бесплатная консультация · Español con Daniel</title>
+<title>Бесплатная консультация · Español Simple</title>
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -135,7 +135,7 @@ const goal=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('e
 const LOC=EN?'en-GB':'ru-RU';
 let tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(_){return 'UTC'}})();
 
-document.title=EN?'Free consultation · Español con Daniel':'Бесплатная консультация · Español con Daniel';
+document.title=EN?'Free consultation · Español Simple':'Бесплатная консультация · Español Simple';
 if(EMBED){document.documentElement.classList.add('embed');$('#close').setAttribute('aria-label',EN?'Close':'Закрыть');
   const closePanel=()=>parent.postMessage({type:'booking-close'},location.origin);
   $('#close').onclick=closePanel;
@@ -254,7 +254,7 @@ function bookView(){
 
 function calLinks(b){
   const g=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const title=EN?'Free consultation with Daniel (Español con Daniel)':'Бесплатная консультация с Даниэлем (Español con Daniel)';
+  const title=EN?'Free consultation with Daniel (Español Simple)':'Бесплатная консультация с Даниэлем (Español Simple)';
   return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:title,dates:g(b.starts_at)+'/'+g(b.ends_at),details:b.meet_url||'',location:b.meet_url||''});
 }
 function doneView(b,email){

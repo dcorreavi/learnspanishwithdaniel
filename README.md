@@ -1,6 +1,6 @@
 # espanolsimple.online
 
-The website for **Español con Daniel**, Spanish lessons for Russian speakers.
+The website for **Español Simple**, Spanish lessons for Russian speakers.
 
 - `index.html`: the landing page
 - `placement-game/`: Palabra, a short arcade game that places a learner at their Spanish level

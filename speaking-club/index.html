@@ -14,9 +14,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#FFFFFF">
-  <title data-i18n="meta.title">Разговорный клуб на испанском · Español con Daniel</title>
+  <title data-i18n="meta.title">Разговорный клуб на испанском · Español Simple</title>
   <meta name="description" data-i18n-attr="content:meta.desc" content="Бесплатный разговорный клуб на испанском: живая речь в небольшой группе, новая тема каждую неделю, онлайн. Ведёт Даниэль.">
-  <meta property="og:title" content="Разговорный клуб на испанском · Español con Daniel">
+  <meta property="og:title" content="Разговорный клуб на испанском · Español Simple">
   <meta property="og:description" content="Бесплатно, онлайн, небольшая группа. Новая тема каждую неделю.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://espanolsimple.online/speaking-club/">
@@ -354,7 +354,7 @@
   'use strict';
   /* ---------- English copy (Russian is in the HTML) ---------- */
   const I18N_EN={
-    'meta.title':'Spanish speaking club · Español con Daniel',
+    'meta.title':'Spanish speaking club · Español Simple',
     'meta.desc':'A free Spanish speaking club: real conversation in a small group, a new topic every week, online. Hosted by Daniel.',
     'skip':'Skip to content','nav.aria':'Main navigation','brand.aria':'Español Simple — home','nav.club':'Speaking club','nav.signin':'Sign in',
     'hero.eyebrow':'Free · online','hero.title':'Speaking club <em>in&nbsp;Spanish.</em>',
@@ -422,7 +422,7 @@
   const titleOf=x=>(EN?x.title_en||x.title_ru:x.title_ru||x.title_en)||T('Speaking club','Разговорный клуб');
   const aboutOf=x=>(EN?x.about_en||x.about_ru:x.about_ru||x.about_en)||T('Conversation in small groups on an everyday topic.','Разговор в небольших группах на жизненную тему.');
   const gcal=x=>{const g=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-    return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:T('Spanish speaking club (Español con Daniel)','Разговорный клуб на испанском (Español con Daniel)'),dates:g(x.starts_at)+'/'+g(x.ends_at),details:x.meet_url||'',location:x.meet_url||''})};
+    return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:T('Spanish speaking club (Español Simple)','Разговорный клуб на испанском (Español Simple)'),dates:g(x.starts_at)+'/'+g(x.ends_at),details:x.meet_url||'',location:x.meet_url||''})};
 
   /* Dates this browser has signed up for, so their button says "You're in". */
   const mine={get(){try{return JSON.parse(localStorage.getItem('club-joined')||'[]')}catch(_){return []}},
