@@ -126,30 +126,47 @@
     .call-tag .live{width:7px;height:7px;border-radius:50%;background:var(--mint)}
     .call-star{position:absolute;left:-1%;top:2%;width:9%;color:var(--coral);z-index:2}
 
-    /* ---- Mission hero visual ---- */
-    .msn{position:relative;max-width:560px;width:100%;justify-self:end;aspect-ratio:1/1.02}
-    .msn-back{position:absolute;left:11%;bottom:1%;width:80%;height:21%;border-radius:20px;background:#E9E1CF;box-shadow:0 18px 40px rgba(14,14,18,.10);transform:rotate(-2.5deg)}
-    .msn-back span{position:absolute;right:20px;bottom:14px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8F8468}
-    .msn-card{position:absolute;left:0;top:7%;width:93%;background:#FFFDF8;border-radius:26px;box-shadow:0 28px 60px rgba(14,14,18,.18);border:1px solid rgba(21,53,47,.07);overflow:hidden}
-    .msn-route{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#F3EFE2;font-size:11px;color:#6C6A5E}
-    .msn-you{display:flex;flex-direction:column;align-items:center;gap:1px;margin-right:2px}
-    .msn-avatar{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--coral,#E4593B);display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.14)}
-    .msn-avatar svg{width:15px;height:15px;color:#15352F}
-    .msn-you b{font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#6C6A5E}
-    .msn-node{display:flex;align-items:center;gap:5px;font-weight:700;color:#8A8672;white-space:nowrap}
-    .msn-node i{font-style:normal;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1.5px solid currentColor;font-size:10px;font-weight:800}
-    .msn-node.on{color:#15352F}
-    .msn-node.on i{background:#15352F;color:#fff;border-color:#15352F}
-    .msn-node.lock i{border-style:dashed}
-    .msn-line{flex:1;min-width:10px;height:1px;background:repeating-linear-gradient(90deg,#C9C3AE 0 4px,transparent 4px 8px)}
-    .msn-photo{display:block;width:100%;height:205px;object-fit:cover;object-position:50% 42%}
-    .msn-body{padding:14px 18px 18px}
-    .msn-place{margin:0 0 3px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#8A8672}
-    .msn-title{margin:0;font-size:22px;line-height:1.18;letter-spacing:-.4px;font-weight:800;color:#15352F}
-    .msn-foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px}
-    .msn-xp{font-size:12px;font-weight:800;background:#F3EFE2;color:#7A6A2E;padding:5px 11px;border-radius:100px}
-    .msn-next{font-size:12px;font-weight:700;color:#8A8672}
-    @media (max-width:760px){.msn{aspect-ratio:auto;max-width:440px}.msn-card{position:relative;top:0;width:100%}.msn-back{display:none}.msn-photo{height:195px}.msn-route{gap:6px;padding:11px 12px;font-size:10.5px}.msn-node{gap:4px}}
+    /* ---- Hero carousel ---- */
+    .hero-visual.hcar{position:relative;max-width:560px;width:100%;min-width:0;justify-self:end}
+    .hcar-steps{display:flex;justify-content:center;gap:2px;margin-bottom:12px;flex-wrap:wrap}
+    .hcar-step{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:4px 5px;border-radius:100px;
+      font-family:inherit;font-weight:800;font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:#B0A98F;cursor:pointer}
+    .hcar-step i{font-style:normal;width:17px;height:17px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:8.5px}
+    .hcar-step[aria-selected="true"]{color:#15352F}
+    .hcar-step[aria-selected="true"] i{background:#3B2BF5;border-color:#3B2BF5;color:#fff}
+    .hcar-viewport{overflow:hidden;margin:0 -28px;padding:6px 28px 24px}
+    .hcar-track{display:flex;gap:16px;will-change:transform;transition:transform .65s cubic-bezier(.22,.7,.2,1)}
+    .hcar-slide{flex:0 0 300px;height:424px;border-radius:26px;background:#FFFDF8;overflow:hidden;display:flex;flex-direction:column;
+      box-shadow:0 18px 40px rgba(14,14,18,.12);transform:scale(.9);opacity:.45;transition:transform .65s cubic-bezier(.22,.7,.2,1),opacity .65s}
+    .hcar-slide.is-active{transform:none;opacity:1;box-shadow:0 28px 60px rgba(14,14,18,.20)}
+    .hs-pad{padding:16px 17px;display:flex;flex-direction:column;gap:8px}
+    .hs-center{align-items:center;text-align:center;justify-content:center;flex:1}
+    .hs-kicker{font-weight:800;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#8A8672}
+    .hs-title{font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.5px;color:#15352F}
+    .hs-sub{font-size:11.5px;line-height:1.4;color:#6F7A6E}
+    .hs-city{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:12px;background:#F6F2E6;font-weight:800;font-size:12.5px;color:#6F6A55}
+    .hs-city.on{background:#15352F;color:#fff}
+    .hs-city .dot{width:9px;height:9px;border-radius:50%}
+    .hs-city .tick{margin-left:auto;font-weight:800}
+    .hs-upload{flex:1;margin-top:4px;border:2px dashed #C9BF9F;border-radius:16px;display:grid;place-items:center;color:#3B2BF5;font-size:30px;font-weight:700;background:#FBFAF4}
+    .hs-avatar{width:128px;height:128px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 12px 26px rgba(14,14,18,.16)}
+    .hs-map{position:relative;flex:none;aspect-ratio:300/252}
+    .hs-map svg{display:block;width:100%;height:100%}
+    .hs-chip{position:absolute;font-weight:800;font-size:8.5px;padding:5px 8px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.14)}
+    .hs-chip.count{right:8px;top:8px;background:rgba(255,255,255,.95);color:#15352F}
+    .hs-chip.go{left:8px;bottom:8px;background:#15352F;color:#fff}
+    .hs-photo{width:100%;height:172px;object-fit:cover;display:block}
+    .hs-row{display:flex;align-items:center;gap:8px;margin-top:2px}
+    .hs-xp{font-weight:800;font-size:10px;background:#F3EFE2;color:#7A6A2E;padding:4px 9px;border-radius:20px}
+    .hs-link{font-weight:800;font-size:10px;background:#3B2BF5;color:#fff;padding:5px 10px;border-radius:20px}
+    @media (prefers-reduced-motion:reduce){.hcar-track,.hcar-slide{transition:none}}
+    @media (max-width:760px){
+      .hero-visual.hcar{max-width:440px}
+      .hcar-viewport{margin:0 -16px;padding:4px 16px 18px}
+      .hcar-slide{flex-basis:272px;height:404px}
+      .hcar-step span{display:none}
+      .hs-map{height:232px}
+    }
     .widget{position:absolute;z-index:3;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 18px 40px rgba(14,14,18,.14)}
     .w-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.25}
     .w-title svg{flex:none;color:var(--blue)}
@@ -614,22 +631,129 @@
             <span class="hero-meta" data-i18n="hero.meta"><b>Бесплатно</b> · без карты</span>
           </div>
         </div>
-        <div class="hero-visual msn" role="img" data-i18n-attr="aria-label:hero.alt" aria-label="Карта курса: аватар ученика на первой миссии в Мадриде и карточка миссии «Hola, buenos días» в кафе">
-          <div class="msn-back" aria-hidden="true"><span>Ciudad de México</span></div>
-          <div class="msn-card">
-            <div class="msn-route" aria-hidden="true">
-              <span class="msn-you"><span class="msn-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span><b data-i18n="hero.you">Вы</b></span>
-              <span class="msn-node on"><i>1</i><b>Café</b></span>
-              <span class="msn-line"></span>
-              <span class="msn-node"><i>2</i><b>Bakery</b></span>
-              <span class="msn-line"></span>
-              <span class="msn-node lock"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></i><b>El Retiro</b></span>
-            </div>
-            <img class="msn-photo" src="/img/madrid-cafe.webp" width="1100" height="734" alt="" decoding="async" fetchpriority="high">
-            <div class="msn-body">
-              <p class="msn-place">Madrid · Mission 1</p>
-              <p class="msn-title">Hola, buenos días</p>
-              <div class="msn-foot"><span class="msn-xp">+50 XP</span><span class="msn-next" data-i18n="hero.next">Следующая: Bakery</span></div>
+        <div class="hero-visual hcar" id="heroCarousel" role="group" data-i18n-attr="aria-label:hero.alt" aria-label="Карусель о том, как учат в Español Simple: выбрать город, загрузить фото, получить аватар, исследовать город и учиться на месте">
+          <div class="hcar-steps" role="tablist" aria-label="Как это работает">
+            <button class="hcar-step" role="tab" data-go="0" aria-selected="false"><i>1</i><span>City</span></button>
+            <button class="hcar-step" role="tab" data-go="1" aria-selected="false"><i>2</i><span>Photo</span></button>
+            <button class="hcar-step" role="tab" data-go="2" aria-selected="false"><i>3</i><span>Avatar</span></button>
+            <button class="hcar-step" role="tab" data-go="3" aria-selected="true"><i>4</i><span>Explore</span></button>
+            <button class="hcar-step" role="tab" data-go="4" aria-selected="false"><i>5</i><span>Learn</span></button>
+          </div>
+          <div class="hcar-viewport">
+            <div class="hcar-track">
+              <article class="hcar-slide" role="tabpanel" aria-label="Choose your city">
+                <div class="hs-pad">
+                  <div class="hs-kicker">Step 1</div>
+                  <div class="hs-title">Choose your city</div>
+                  <div class="hs-city on"><span class="dot" style="background:#E4593B"></span>Madrid<span class="tick">✓</span></div>
+                  <div class="hs-city"><span class="dot" style="background:#D9A441"></span>Ciudad de México</div>
+                  <div class="hs-city"><span class="dot" style="background:#7FA6C9"></span>Buenos Aires</div>
+                </div>
+              </article>
+              <article class="hcar-slide" role="tabpanel" aria-label="Add your photo">
+                <div class="hs-pad" style="height:100%">
+                  <div class="hs-kicker">Step 2</div>
+                  <div class="hs-title">Add your photo</div>
+                  <div class="hs-upload">+</div>
+                  <div class="hs-sub">A selfie is enough — it becomes your avatar.</div>
+                </div>
+              </article>
+              <article class="hcar-slide" role="tabpanel" aria-label="Meet your avatar">
+                <div class="hs-pad hs-center">
+                  <div class="hs-kicker">Step 3</div>
+                  <div class="hs-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#EFE7D6"/><circle cx="50" cy="40" r="16" fill="#15352F"/><path d="M18 92a32 32 0 0 1 64 0z" fill="#15352F"/></svg></div>
+                  <div class="hs-title" style="margin-top:10px">You're on the map</div>
+                  <div class="hs-sub">Your avatar travels the course with you.</div>
+                </div>
+              </article>
+              <article class="hcar-slide is-active" role="tabpanel" aria-label="Explore the real city">
+                <div class="hs-map">
+<svg viewBox="0 0 300 252" role="presentation" aria-hidden="true">
+  <rect width="300" height="252" fill="#FBF7EC"/>
+  <!-- city blocks -->
+  <g fill="#DED2B4">
+    <rect x="64" y="56" width="50" height="48" rx="4"/><rect x="64" y="112" width="46" height="52" rx="4"/>
+    <rect x="64" y="172" width="46" height="52" rx="4"/><rect x="120" y="56" width="52" height="48" rx="4"/>
+    <rect x="120" y="162" width="52" height="62" rx="4"/><rect x="180" y="56" width="52" height="46" rx="4"/>
+    <rect x="180" y="140" width="52" height="84" rx="4"/><rect x="240" y="56" width="54" height="46" rx="4"/>
+    <rect x="240" y="110" width="54" height="52" rx="4"/><rect x="240" y="170" width="54" height="54" rx="4"/>
+    <rect x="6" y="176" width="48" height="48" rx="4"/>
+  </g>
+  <!-- park -->
+  <rect x="-4" y="-4" width="62" height="58" rx="6" fill="#CFE0C8"/>
+  <g fill="#A9C49E"><circle cx="12" cy="12" r="5.5"/><circle cx="30" cy="20" r="4.5"/><circle cx="14" cy="36" r="4.5"/><circle cx="38" cy="40" r="3.5"/></g>
+  <!-- Palacio Real -->
+  <g>
+    <rect x="72" y="14" width="48" height="26" rx="2" fill="#C9A87A" stroke="#A8895F" stroke-width="1"/>
+    <rect x="72" y="8" width="11" height="32" rx="2" fill="#BE9A6A"/>
+    <rect x="109" y="8" width="11" height="32" rx="2" fill="#BE9A6A"/>
+    <path d="M120 8V1h9v3.5h-6V8z" fill="#B8552F"/>
+    <text x="72" y="52" font-family="Manrope,sans-serif" font-size="6.8" font-weight="800" fill="#5E5440">Palacio Real</text>
+  </g>
+  <!-- Mercado de San Miguel -->
+  <g>
+    <rect x="114" y="124" width="70" height="24" rx="3" fill="#C7B087" stroke="#A9946B" stroke-width="1"/>
+    <g fill="#E7F0E2" stroke="#93A48B" stroke-width=".9">
+      <path d="M116 124q8-11 16 0z"/><path d="M132 124q8-11 16 0z"/><path d="M148 124q8-11 16 0z"/><path d="M164 124q8-11 16 0z"/>
+    </g>
+    <text x="114" y="160" font-family="Manrope,sans-serif" font-size="6.6" font-weight="800" fill="#5E5440">Mercado de San Miguel</text>
+  </g>
+  <!-- Plaza Mayor -->
+  <g>
+    <rect x="196" y="94" width="66" height="42" rx="3" fill="#D9C69B" stroke="#B8A277" stroke-width="1"/>
+    <rect x="206" y="102" width="46" height="26" rx="2" fill="#FBF7EC"/>
+    <g fill="#B8A277"><circle cx="203" cy="101" r="1.3"/><circle cx="203" cy="115" r="1.3"/><circle cx="203" cy="129" r="1.3"/><circle cx="255" cy="101" r="1.3"/><circle cx="255" cy="115" r="1.3"/><circle cx="255" cy="129" r="1.3"/></g>
+    <text x="196" y="88" font-family="Manrope,sans-serif" font-size="7.2" font-weight="800" fill="#5E5440">Plaza Mayor</text>
+  </g>
+  <!-- church -->
+  <g>
+    <rect x="28" y="192" width="26" height="30" rx="2" fill="#C9A87A" stroke="#A8895F" stroke-width="1"/>
+    <rect x="38" y="180" width="8" height="16" rx="1.5" fill="#BE9A6A"/>
+    <path d="M42 176v-6M39 173h6" stroke="#8C7B55" stroke-width="1.7"/>
+    <text x="6" y="238" font-family="Manrope,sans-serif" font-size="6.4" font-weight="800" fill="#8A7C5C">Calle Mayor</text>
+  </g>
+  <!-- route -->
+  <path d="M100 122 C 132 104, 160 106, 186 112" fill="none" stroke="#3B5BD9" stroke-width="2.6" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <!-- pin 1: available -->
+  <g>
+    <rect x="186" y="96" width="30" height="30" rx="10" fill="#E4593B" stroke="#fff" stroke-width="1.6"/>
+    <path d="M195 106h9v5a4.5 4.5 0 0 1-4.5 4.5A4.5 4.5 0 0 1 195 111z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M204 107h1.5a2.5 2.5 0 0 1 0 5H204" fill="none" stroke="#fff" stroke-width="1.8"/>
+    <circle cx="186" cy="96" r="8" fill="#fff"/><text x="186" y="99" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" font-weight="800" fill="#15352F">1</text>
+  </g>
+  <!-- pin 2: coming soon -->
+  <g>
+    <rect x="146" y="58" width="26" height="26" rx="9" fill="#4B6154" stroke="#fff" stroke-width="1.4"/>
+    <rect x="153" y="70" width="10" height="8" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/>
+    <path d="M155 70v-2.5a3 3 0 0 1 6 0V70" fill="none" stroke="#fff" stroke-width="1.6"/>
+    <circle cx="146" cy="58" r="7.5" fill="#fff"/><text x="146" y="61" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7.5" font-weight="800" fill="#15352F">2</text>
+  </g>
+  <!-- you -->
+  <g>
+    <circle cx="100" cy="122" r="17" fill="#EFE7D6" stroke="#3B2BF5" stroke-width="3.2"/>
+    <circle cx="100" cy="116" r="5.4" fill="#15352F"/><path d="M89 135a11 11 0 0 1 22 0z" fill="#15352F"/>
+    <rect x="86" y="142" width="28" height="12" rx="3" fill="#3B2BF5"/>
+    <text x="100" y="150.6" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7.6" font-weight="800" fill="#fff">YOU</text>
+  </g>
+</svg>
+<div class="hs-chip count">40 places</div>
+<div class="hs-chip go">Go anywhere →</div>
+</div>
+                <div class="hs-pad" style="flex:1;justify-content:center">
+                  <div class="hs-kicker">Step 4 · Madrid</div>
+                  <div class="hs-title">Explore the real city</div>
+                  <div class="hs-sub">Wander, pick any place, learn there.</div>
+                </div>
+              </article>
+              <article class="hcar-slide" role="tabpanel" aria-label="Learn by doing">
+                <img class="hs-photo" src="/img/madrid-cafe.webp" width="1100" height="734" alt="" loading="lazy" decoding="async">
+                <div class="hs-pad">
+                  <div class="hs-kicker">Madrid · Mission 1</div>
+                  <div class="hs-title">Hola, buenos días</div>
+                  <div class="hs-row"><span class="hs-xp">+50 XP</span><span class="hs-link">Walk here · 3 min</span></div>
+                  <div class="hs-sub">Greet the barista and order a coffee.</div>
+                </div>
+              </article>
             </div>
           </div>
         </div>
@@ -1432,6 +1556,49 @@
         }
       });
     });
+
+    // Hero carousel: auto-advances, yields to hover and keyboard, and stops for good
+    // once the visitor takes control. Reduced-motion visitors get a static map.
+    (function () {
+      const root = document.getElementById('heroCarousel');
+      if (!root) return;
+      const vp = root.querySelector('.hcar-viewport');
+      const track = root.querySelector('.hcar-track');
+      const slides = Array.from(root.querySelectorAll('.hcar-slide'));
+      const steps = Array.from(root.querySelectorAll('.hcar-step'));
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const q = new URLSearchParams(location.search);
+      let at = q.has('step') ? Math.min(4, Math.max(0, parseInt(q.get('step'), 10) || 0)) : 3;
+      let timer = null, stopped = false;
+
+      function render() {
+        // offsetWidth, not getBoundingClientRect().width: inactive slides are scaled down,
+        // and the scaled width would make every step drift further off-centre.
+        const w = slides[0].offsetWidth || 300;
+        const gap = 16;
+        const pad = parseFloat(getComputedStyle(vp).paddingLeft) || 0;
+        track.style.transform = 'translateX(' + (vp.clientWidth / 2 - w / 2 - pad - at * (w + gap)) + 'px)';
+        slides.forEach((el, k) => el.classList.toggle('is-active', k === at));
+        steps.forEach((b, k) => b.setAttribute('aria-selected', k === at ? 'true' : 'false'));
+      }
+      function go(n) { at = (n + slides.length) % slides.length; render(); }
+      function start() { if (calm || stopped || timer) return; timer = setInterval(() => go(at + 1), 4000); }
+      function pause() { if (timer) { clearInterval(timer); timer = null; } }
+
+      steps.forEach((b) => b.addEventListener('click', () => { stopped = true; pause(); go(+b.dataset.go); }));
+      root.addEventListener('pointerenter', pause);
+      root.addEventListener('pointerleave', start);
+      root.addEventListener('focusin', pause);
+      root.addEventListener('focusout', start);
+      // Re-measure once the layout settles: fonts and images change the slide box,
+      // and a stale measurement leaves the active card off-centre.
+      window.addEventListener('resize', render);
+      window.addEventListener('load', render);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+      if (window.ResizeObserver) new ResizeObserver(render).observe(vp);
+      render();
+      if (!new URLSearchParams(location.search).has('noauto')) start();
+    })();
 
     // Header gets a hairline once the page scrolls.
     const header = document.querySelector('.site-header');
