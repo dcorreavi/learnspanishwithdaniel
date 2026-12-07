@@ -15,6 +15,18 @@ var EN=(function(){var l=new URLSearchParams(location.search).get('lang');
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex">
 <title>Бесплатная консультация · Español Simple</title>
+<!-- Link preview (Threads, Telegram, WhatsApp…). Crawlers don't run JS, so the text is bilingual. -->
+<meta name="description" content="Бесплатная 20-минутная консультация с Даниэлем: цели, уровень и план обучения испанскому. Free 20-minute call with Daniel in English or Spanish.">
+<meta property="og:title" content="Бесплатная консультация с Даниэлем · Free consultation — Español Simple">
+<meta property="og:description" content="20 минут в Google Meet: обсудим цели, определим уровень и составим план. A free 20-minute video call in English or Spanish.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://espanolsimple.online/book/">
+<meta property="og:site_name" content="Español Simple">
+<meta property="og:image" content="https://espanolsimple.online/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="From beginner to confident Spanish speaker — Español Simple">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -213,7 +225,7 @@ async function picker(el,{label,onPick,onReady}){
 function bookView(){
   app.innerHTML=`<div class="eyebrow">${EN?'Free · 20 minutes · Google Meet':'Бесплатно · 20 минут · Google Meet'}</div>
     <h1>${EN?'Book a free consultation with Daniel':'Запишись на бесплатную консультацию с Даниэлем'}</h1>
-    <p class="lead">${EN?'We’ll talk about your goals, check your level and make a plan for what to learn next. In English or Russian, whichever you prefer.':'Поговорим о твоих целях, проверим уровень и составим план: что учить дальше. Можно по-русски.'}</p>
+    <p class="lead">${EN?'We’ll talk about your goals, check your level and make a plan for what to learn next. In English or Spanish, whichever you prefer.':'Поговорим о твоих целях, проверим уровень и составим план: что учить дальше. Можно по-русски.'}</p>
     <ul class="perks"><li>${EN?'No commitment':'Без обязательств'}</li><li>${EN?'Video call in your browser':'Видеозвонок в браузере'}</li><li>${EN?'Reschedule any time':'Можно перенести'}</li></ul>
     <section class="step" id="s1"><h2><i>1</i>${EN?'Pick a day and time':'Выбери день и время'}</h2><div id="pick"></div></section>
     <form class="step off" id="s2" novalidate><h2><i>2</i>${EN?'Your details':'Твои данные'}</h2>
