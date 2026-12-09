@@ -9,6 +9,7 @@ I'm not a programmer. Explain changes in plain language, and tell me in a senten
 ## What's here
 
 - `index.html`: the landing page. It includes the game teaser, the reviews and the booking links.
+- `level-test/index.html`: the page behind "Level test" in the landing page's menu. The visitor picks one of the three free tests: the full test, the Palabra word game or the speaking check.
 - `placement-game/index.html`: Palabra, the placement game. It ends with an email gate, then shows the player's level.
 - `book/index.html`: the booking page for the free 20-minute consultation (it replaces Calendly). The landing page opens it in a panel; the games link to it. It calls the `booking` Supabase function in the student-area repo (`~/dev/lms`), which reads Daniel's Google Calendar, creates the event with a Google Meet link and sends the emails. Links in the confirmation email (`?b=…&t=…`) open the same page to reschedule or cancel.
 - `speaking-club/index.html`: the weekly speaking club (a free group call on Jitsi Meet, Thursdays 19:00 Madrid time), built from Daniel's design. It lists the coming dates with places left, topic and level, signs people up (name + email) and handles the cancel link from the emails. The data comes from the same `booking` function as `/book/` (contract: `~/dev/lms/supabase/functions/booking/CLUB_API.md`); Daniel sets topics, levels and rules in the student area's editor.
