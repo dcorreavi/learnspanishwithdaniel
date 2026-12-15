@@ -9,6 +9,7 @@ I'm not a programmer. Explain changes in plain language, and tell me in a senten
 ## What's here
 
 - `index.html`: the landing page. It includes the game teaser, the reviews and the booking links.
+- `live-lessons/index.html`: the page for one-to-one lessons with Daniel, built on the landing page's design (same CSS, sections and EN/RU switch). Its main call to action is the free consultation (`/book/`, opened in a panel). The lesson pack prices on it must match the student area (`~/dev/lms/config.js`, `prices.oneToOne`): change both together. The landing page links to it from the footer.
 - `level-test/index.html`: the page behind "Level test" in the landing page's menu. The visitor picks one of the three free tests: the full test, the Palabra word game or the speaking check.
 - `placement-game/index.html`: Palabra, the placement game. It ends with an email gate, then shows the player's level.
 - `book/index.html`: the booking page for the free 20-minute consultation (it replaces Calendly). The landing page opens it in a panel; the games link to it. It calls the `booking` Supabase function in the student-area repo (`~/dev/lms`), which reads Daniel's Google Calendar, creates the event with a Google Meet link and sends the emails. Links in the confirmation email (`?b=…&t=…`) open the same page to reschedule or cancel.
