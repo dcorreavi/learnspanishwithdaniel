@@ -605,6 +605,23 @@
       .tour-stack .scr{min-height:0;box-shadow:0 18px 40px rgba(0,0,0,.4)}
       .tour-again-stack{display:flex;margin-left:0;margin-top:28px;position:relative;z-index:1}
     }
+    /* Phone and tablet menu: the header links (hidden below 1020px) open from a menu button. */
+    .nav-menu-btn{display:none;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--grey);color:var(--ink);align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:0}
+    .nav-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+    .nav-menu{border-top:1px solid var(--line);background:#fff;box-shadow:0 18px 30px rgba(14,14,18,.08)}
+    .nav-menu[hidden]{display:none}
+    .nav-menu-list{display:grid;padding:8px 0 20px}
+    .nav-menu-list a{display:flex;align-items:center;justify-content:space-between;padding:16px 4px;border-bottom:1px solid var(--line);font-size:18px;font-weight:500;text-decoration:none}
+    .nav-menu-list a::after{content:"→";color:var(--muted)}
+    .nav-menu-list a.nav-menu-hl{color:var(--blue);font-weight:600}
+    .nav-menu-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px}
+    .nav-menu-foot .lang-switch{display:none}
+    @media (min-width:1021px){.nav-menu{display:none!important}}
+    @media (max-width:1020px){.nav-menu-btn{display:inline-flex}}
+    @media (max-width:420px){.nav-end>.lang-switch{display:none}.nav-menu-foot .lang-switch{display:inline-flex}}
   </style>
 
   <!-- Top.Mail.Ru counter (VK Ads pixel 3812030) -->
@@ -648,8 +665,22 @@
         <div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div>
         <a class="btn btn-line nav-login" href="https://app.espanolsimple.online/?lang=ru" data-login data-i18n="nav.login">Войти</a>
         <a class="btn btn-blue nav-signup" href="/book/" data-booking data-cta="live-nav"><span class="lbl-full" data-i18n="nav.book">Бесплатная консультация</span><span class="lbl-short" data-i18n="nav.bookShort">Записаться</span></a>
+        <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" data-i18n-attr="aria-label:nav.menu" aria-label="Меню"><span></span><span></span><span></span></button>
       </div>
     </nav>
+    <div class="nav-menu" id="nav-menu" hidden>
+      <div class="container">
+        <nav class="nav-menu-list" data-i18n-attr="aria-label:nav.aria" aria-label="Основная навигация">
+          <a href="/" data-i18n="nav.course">Онлайн-курс</a>
+          <a href="/level-test/" data-i18n="nav.test">Тест уровня</a>
+          <a href="/speaking-club/?cta=live-menu" data-i18n="nav.club">Разговорный клуб</a>
+        </nav>
+        <div class="nav-menu-foot">
+          <div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div>
+          <a class="btn btn-line btn-sm" href="https://app.espanolsimple.online/?lang=ru" data-login data-i18n="nav.login">Войти</a>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main id="main">
@@ -1116,6 +1147,7 @@
 "nav.aria": "Main navigation",
 "brand.aria": "Home — Español Simple",
 "nav.course": "Online course",
+"nav.menu": "Menu",
 "nav.test": "Level test",
 "nav.club": "Speaking club",
 "nav.login": "Log in",
@@ -1431,6 +1463,18 @@
     } else {
       reveals.forEach((el) => el.classList.add('in'));
     }
+  </script>
+  <script>
+    /* Phone and tablet menu: the button opens the header links; a link click or Escape closes it. */
+    (() => {
+      const btn = document.querySelector('.nav-menu-btn'), menu = document.getElementById('nav-menu');
+      if (!btn || !menu) return;
+      const set = (open) => { btn.setAttribute('aria-expanded', String(open)); menu.hidden = !open; };
+      btn.addEventListener('click', () => set(menu.hidden));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+      window.addEventListener('resize', () => { if (window.innerWidth > 1020 && !menu.hidden) set(false); });
+    })();
   </script>
 </body>
 </html>
