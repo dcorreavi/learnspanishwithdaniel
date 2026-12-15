@@ -592,6 +592,19 @@
     .price-note a{color:var(--blue)}
     @media (max-width:1020px){.price-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto;gap:30px}}
     @media (max-width:640px){.price{padding:30px 22px 26px}.price-foot .btn{width:100%}}
+    /* Phones: the "How the lessons work" steps are stacked, each with its screen, so scrolling shows one step at a time. */
+    .tour-stack,.tour-again-stack{display:none}
+    @media (max-width:760px){
+      .tour-wrap .tour{display:none}
+      .tour-stack{display:grid;gap:40px;list-style:none;margin:0;padding:0;position:relative;z-index:1}
+      .ts-head{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;margin-bottom:16px}
+      .tour-stack .tour-n{background:var(--yellow);color:var(--ink);width:32px;height:32px;font-size:14px}
+      .tour-stack .tour-n{grid-row:auto}
+      .tour-stack .tour-title{margin:0;font-size:18px;font-weight:600;line-height:32px;color:#fff}
+      .tour-stack .tour-detail{display:block;color:#c4c6cf;font-size:15px;line-height:1.5}
+      .tour-stack .scr{min-height:0;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+      .tour-again-stack{display:flex;margin-left:0;margin-top:28px;position:relative;z-index:1}
+    }
   </style>
 
   <!-- Top.Mail.Ru counter (VK Ads pixel 3812030) -->
@@ -646,7 +659,7 @@
         <div>
           <p class="tagline" data-i18n="hero.tag"><span>Учитесь.</span> <span>Практикуйтесь.</span> <span>Говорите.</span></p>
           <h1 id="hero-title" data-i18n="hero.h1">Индивидуальные уроки испанского <em>с&nbsp;Даниэлем</em></h1>
-          <p class="hero-sub" data-i18n="hero.sub">Живые уроки по видеосвязи, один на один, вокруг вашей цели: переезд, работа или путешествия. Говорите в основном вы, а я направляю, исправляю и объясняю по-русски, когда нужно.</p>
+          <p class="hero-sub" data-i18n="hero.sub">Живые уроки один на один. Начинаем с вашего уровня и идём по понятной программе, составленной под ваши цели.</p>
           <div class="hero-actions">
             <a class="btn btn-coral" href="/book/" data-booking data-cta="live-hero"><span data-i18n="hero.btn">Записаться на бесплатную консультацию</span></a>
             <span class="hero-meta" data-i18n="hero.meta"><b>20 минут</b> · онлайн · бесплатно</span>
@@ -850,6 +863,74 @@
               </div>
             </div>
           </div>
+          <!-- Phones: the same four steps, one under the other, each with its screen (the tabbed tour above is hidden). -->
+          <ol class="tour-stack">
+            <li>
+              <div class="ts-head"><span class="tour-n">1</span><div><h4 class="tour-title" data-i18n="learn.s1">Ваш курс</h4><p class="tour-detail" data-i18n="learn.d1">Весь курс по уровням и разделам: видно, что пройдено, сколько осталось и что дальше.</p></div></div>
+            <div class="scr" aria-hidden="true">
+              <div class="scr-top"><b data-i18n="learn.c.t">Ваш курс</b><span class="scr-chip">A2</span></div>
+              <div class="scr-pct"><b>34%</b><span data-i18n="learn.c.p">курса пройдено</span></div>
+              <div class="scr-bar"><i style="width:34%"></i></div>
+              <ol class="units">
+                <li class="unit done"><span class="unit-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span>Unidad 1 · Conocer gente</span><span class="unit-r">100%</span></li>
+                <li class="unit done"><span class="unit-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span>Unidad 2 · En la cafetería</span><span class="unit-r">100%</span></li>
+                <li class="unit now"><span class="unit-ic">3</span><span>Unidad 3 · Mi rutina</span><span class="unit-r" data-i18n="learn.c.go">Продолжить</span></li>
+                <li class="unit later"><span class="unit-ic">4</span><span>Unidad 4 · Planes del finde</span><span class="unit-r">0%</span></li>
+                <li class="unit later"><span class="unit-ic">5</span><span>Unidad 5 · En el médico</span><span class="unit-r">0%</span></li>
+              </ol>
+            </div>
+            </li>
+            <li>
+              <div class="ts-head"><span class="tour-n">2</span><div><h4 class="tour-title" data-i18n="learn.s2">Живой урок</h4><p class="tour-detail" data-i18n="learn.d2">Урок по видеосвязи с Даниэлем: материалы на экране, а говорите в основном вы.</p></div></div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-main">
+                <div class="mock-top"><b data-i18n="les.m.title">Урок 12 · В аптеке</b><span class="mock-live" data-i18n="les.m.live">Живой урок</span></div>
+                <div class="mock-act">
+                  <span class="mock-hint" data-i18n="les.m.hint">Выберите фразу</span>
+                  <div class="mock-emoji">🤕</div>
+                  <div class="mock-q">¿Qué le pasa?</div>
+                  <div class="mock-opts">
+                    <span class="mock-opt ok">Me duele la cabeza<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+                    <span class="mock-opt">Tengo hambre</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-side">
+                <div class="mock-cam tutor"><span data-i18n="les.m.tutor">Даниэль</span></div>
+                <div class="mock-cam"><span data-i18n="les.m.you">Вы</span></div>
+                <div class="mock-nav">
+                  <b data-i18n="les.m.nav">Разделы</b>
+                  <span data-i18n="les.m.n1">Разминка</span>
+                  <span data-i18n="les.m.n2">Новые слова</span>
+                  <span class="on" data-i18n="les.m.n5">Практика</span>
+                  <span data-i18n="les.m.n6">Заметки</span>
+                </div>
+              </div>
+            </div>
+            </li>
+            <li>
+              <div class="ts-head"><span class="tour-n">3</span><div><h4 class="tour-title" data-i18n="learn.s3">Обратная связь</h4><p class="tour-detail" data-i18n="learn.d3">После урока Даниэль присылает исправления и советы: что получилось и что повторить.</p></div></div>
+            <div class="scr" aria-hidden="true">
+              <div class="scr-who"><i class="scr-ava"></i><span><span data-i18n="learn.f.t">Отзыв Даниэля</span><small data-i18n="learn.f.m">После урока 12</small></span></div>
+              <div class="scr-fix"><s>Yo sabo la respuesta.</s><b>Yo sé la respuesta.</b></div>
+              <div class="scr-fix"><s>Ayer voy al médico.</s><b>Ayer fui al médico.</b></div>
+              <div class="scr-note" data-i18n="learn.f.n">Отличное произношение! Повторите прошедшее время — оно будет в домашнем задании.</div>
+            </div>
+            </li>
+            <li>
+              <div class="ts-head"><span class="tour-n">4</span><div><h4 class="tour-title" data-i18n="learn.s4">Домашнее задание</h4><p class="tour-detail" data-i18n="learn.d4">Короткие задания, чтобы закрепить тему до следующего урока.</p></div></div>
+            <div class="scr" aria-hidden="true">
+              <div class="scr-top"><b data-i18n="learn.h.t">Домашнее задание</b><span data-i18n="learn.h.m">3 из 5</span></div>
+              <div class="scr-bar"><i style="width:60%"></i></div>
+              <span class="scr-q">¿Qué hiciste ayer?</span>
+              <span class="scr-opt ok">Fui al cine<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+              <span class="scr-opt">Voy al cine</span>
+              <span class="scr-opt">Iré al cine</span>
+              <span class="scr-btn scr-push" data-i18n="learn.h.b">Проверить</span>
+            </div>
+            </li>
+          </ol>
+          <p class="tour-again tour-again-stack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span data-i18n="learn.again">И снова — каждую неделю</span></p>
           <div class="learn-foot">
             <a class="btn btn-coral" href="/book/" data-booking data-cta="live-how"><span data-i18n="learn.bt">Записаться на бесплатную консультацию</span></a>
           </div>
@@ -932,8 +1013,8 @@
           <div class="about-photo" role="img" aria-label="Даниэль" data-i18n-attr="aria-label:why.photo"></div>
           <div>
             <h2 id="why-title" data-i18n="why.h2">Привет, я Даниэль</h2>
-            <p class="about-bio" data-i18n="why.p">Я выучил испанский так, как на нём на самом деле говорят — путешествуя. Колумбия, Коста-Рика, Сальвадор, Мексика, теперь Испания.</p>
-            <p class="about-bio" data-i18n="why.p2">Английский и русский я выучил так же: живя в языке, а не изучая его. Поэтому на уроках мы не зубрим правила, а говорим о том, что важно вам.</p>
+            <p class="about-bio" data-i18n="why.p">Испанский — мой родной язык. Я жил в Колумбии, Коста-Рике, Сальвадоре и Мексике, а теперь живу в Испании, поэтому хорошо знаю, чем отличается испанский в разных странах, и учу тому, который нужен именно вам.</p>
+            <p class="about-bio" data-i18n="why.p2">Английский и русский я выучил сам, живя в языке, поэтому знаю, каково это — начинать с нуля. На уроках мы не зубрим правила, а говорим о том, что важно вам.</p>
             <p class="about-bio" data-i18n="why.p3">Я помню, каково это — понимать, но не решаться сказать. На уроках с этим можно не спешить: ошибаться, переспрашивать и говорить медленно.</p>
             <p class="about-sub" data-i18n="why.lived">Где я жил</p>
             <ol class="route">
@@ -1042,7 +1123,7 @@
 "nav.bookShort": "Book",
 "hero.tag": "<span>Learn.</span> <span>Practice.</span> <span>Speak.</span>",
 "hero.h1": "One-to-one Spanish lessons <em>with Daniel</em>",
-"hero.sub": "Live video lessons, just you and me, built around your goal: moving abroad, work or travel. You do most of the talking; I guide, correct and explain in English or Russian when you need it.",
+"hero.sub": "Live one-to-one lessons. We start at your level and follow a clear program built around your goals.",
 "hero.btn": "Book a free consultation",
 "hero.meta": "<b>20 minutes</b> · online · free",
 "hero.alt": "A video lesson: a student and Daniel on a call, with grammar progress and speaking time beside them — the student speaks for 70% of the lesson",
@@ -1148,8 +1229,8 @@
 "pr.note": "One-time payment, no subscription. You pay for your pack in the student area after the consultation.",
 "why.h2": "Hi, I’m Daniel",
 "why.photo": "Daniel",
-"why.p": "I learned Spanish the way it's actually spoken — by travelling. Colombia, Costa Rica, El Salvador, Mexico, and now Spain.",
-"why.p2": "I learned English and Russian the same way: living in the language, not studying it. That’s why in our lessons we don’t drill rules — we talk about what matters to you.",
+"why.p": "Spanish is my native language. I’ve lived in Colombia, Costa Rica, El Salvador and Mexico, and now I live in Spain, so I know how Spanish differs from country to country, and I teach the Spanish you actually need.",
+"why.p2": "I learned English and Russian myself, by living in the language, so I know what it’s like to start from zero. In our lessons we don’t drill rules — we talk about what matters to you.",
 "why.p3": "I remember what it’s like to understand but not dare to speak. In our lessons there’s no rush: you can make mistakes, ask again and speak slowly.",
 "why.lived": "Where I’ve lived",
 "why.co": "Colombia",
