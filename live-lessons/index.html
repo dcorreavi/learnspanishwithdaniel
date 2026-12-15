@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <script>
+  /* Language: a saved choice wins; otherwise Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh, English for everyone else. */
+  (function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+    if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}
+    window.SITE_LANG=l;document.documentElement.lang=l;document.documentElement.classList.add('js');
+    if(l==='en'){document.documentElement.classList.add('i18n-wait');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},1500)}})();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta data-i18n-attr="content:meta.desc" name="description" content="Живые индивидуальные уроки испанского по видеосвязи с Даниэлем — вокруг вашей цели: переезд, работа или путешествия. Урок 50 минут, от $18. Преподаватель говорит по-русски. Бесплатная консультация — 20 минут.">
+  <meta property="og:title" content="Индивидуальные уроки испанского с Даниэлем — Español Simple">
+  <meta property="og:description" content="Живые уроки испанского один на один с Даниэлем. Начните с бесплатной 20-минутной консультации. One-to-one Spanish lessons with Daniel.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://espanolsimple.online/live-lessons/">
+  <meta property="og:image" content="https://espanolsimple.online/social-preview.jpg">
+  <meta property="og:image:alt" content="One-to-one Spanish lessons with Daniel — Español Simple">
+  <meta name="twitter:card" content="summary_large_image">
+  <title data-i18n="meta.title">Индивидуальные уроки испанского с Даниэлем — Español Simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!--
+    LIVE LESSONS PAGE (/live-lessons/): the landing page's design, focused on one-to-one lessons with Daniel.
+    The main call to action is the free consultation: every [data-booking] button opens our booking page (/book/) in a panel.
+    Tracking is the same as the landing page: a click fires gtag "calendar_click" + VK goal "booking_click";
+    the cta names start with "live-" and page_version is "live-lessons", so these clicks can be told apart.
+    Lesson pack prices must match the student area (lms/config.js, prices.oneToOne).
+  -->
+  <style>
+    :root{
+      --blue:#3B2BF5;
+      --blue-dark:#2A1DD6;
+      --coral:#FF4438;
+      --coral-dark:#E8352A;
+      --mint:#4BD3A0;
+      --mint-soft:#DDF7EC;
+      --yellow:#FFD43B;
+      --peach:#FFF4EC;
+      --grey:#F3F4F6;
+      --ink:#0E0E12;
+      --muted:#555A66;
+      --line:#E3E5EA;
+      --white:#FFFFFF;
+      --radius:24px;
+      --container:1120px;
+      --student-cam:url(data:image/webp;base64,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);
+      --daniel:url(data:image/webp;base64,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);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--white);color:var(--ink);font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+    h2{font-size:clamp(30px,3.7vw,46px);font-weight:500}
+    a{color:inherit}
+    img,svg{display:block;max-width:100%}
+    button{font:inherit;cursor:pointer}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .container{width:min(calc(100% - 40px),var(--container));margin-inline:auto}
+    .skip{position:absolute;z-index:100;top:-80px;left:16px;background:#fff;padding:10px 18px;border-radius:10px}
+    .skip:focus{top:12px}
+    .lead{color:var(--muted);font-size:18px;max-width:620px}
+    .hand{font-family:"Caveat",cursive;font-weight:600}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 34px;border-radius:100px;border:0;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;white-space:nowrap}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-coral{background:var(--coral);color:#fff;box-shadow:0 12px 28px rgba(255,68,56,.28)}
+    .btn-coral:hover{background:var(--coral-dark)}
+    .btn-blue{background:var(--blue);color:#fff;box-shadow:0 12px 28px rgba(59,43,245,.25)}
+    .btn-blue:hover{background:var(--blue-dark)}
+    .btn-outline{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+    .btn-sm{min-height:46px;padding:0 22px;font-size:15px}
+
+    /* Header */
+    .site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+    .site-header.is-scrolled{border-bottom-color:var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:17px;letter-spacing:-.01em}
+    .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:22px;transform:rotate(-6deg)}
+    .brand b{font-weight:700}
+    .nav-links{display:flex;gap:22px;font-size:15px}
+    .nav-links a{text-decoration:none;color:var(--muted);white-space:nowrap}
+    .nav-links a:hover{color:var(--ink)}
+    .nav-end{display:flex;align-items:center;gap:12px}
+    .nav-end .btn{min-height:44px;padding:0 20px;font-size:15px;box-shadow:none}
+    .btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+    .btn-line:hover{background:var(--grey)}
+    .lang-switch{display:inline-flex;padding:3px;border-radius:100px;background:var(--grey)}
+    .lang-switch button{min-width:38px;min-height:32px;padding:0 8px;border:0;border-radius:100px;background:none;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+    .lang-switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+    /* Hero */
+    .hero{padding:56px 0 88px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+    .tagline{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 18px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+    .tagline span:nth-child(2){color:var(--blue)}
+    .tagline span:nth-child(3){color:var(--coral)}
+    .hero h1{font-size:clamp(34px,4.1vw,50px);font-weight:600;letter-spacing:-.03em;margin-bottom:34px;text-wrap:balance}
+    .hero h1 em{font-style:normal;color:var(--blue)}
+    .hero-sub{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#3a3c44;max-width:500px;margin:0 0 36px;text-wrap:pretty}
+    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+    .hero-meta{font-size:14px;color:var(--muted)}
+    .hero-meta b{color:var(--ink);font-weight:600}
+
+    /* Hero picture: a video lesson. The student fills the big frame, Daniel is in the small window,
+       and two lesson widgets (grammar progress, speaking time) float over the corners. */
+    .call{position:relative;aspect-ratio:1/.9;max-width:580px;width:100%;justify-self:end}
+    .call-frame{position:absolute;overflow:hidden;background:#EAE7FF;box-shadow:0 24px 50px rgba(14,14,18,.14)}
+    .call-frame img{display:block;width:100%;height:100%;object-fit:cover}
+    .call-learner{left:5%;right:9%;top:9%;bottom:13%;border-radius:28px}
+    .call-learner img{object-position:50% 0%}
+    .call-tutor{right:0;top:0;width:28%;aspect-ratio:4/5;border-radius:20px;border:4px solid #fff;z-index:2}
+    .call-tag{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:100px;background:rgba(14,14,18,.5);color:#fff;font-size:13px;font-weight:500;line-height:1.2;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+    .call-learner .call-tag{left:16px;top:16px}
+    .call-tutor .call-tag{left:8px;bottom:8px;font-size:12px;padding:4px 9px}
+    .call-tag .live{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+    .call-star{position:absolute;left:-1%;top:2%;width:9%;color:var(--coral);z-index:2}
+
+    /* ---- Hero map ---- */
+    .hero-visual.hmap{position:relative;max-width:560px;width:100%;min-width:0;justify-self:end}
+    .hmap-steps{display:flex;justify-content:center;gap:6px 10px;margin-bottom:14px;flex-wrap:wrap}
+    .hmap-step{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;letter-spacing:.01em;color:#8A9099}
+    .hmap-step i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:11px}
+    .hmap-step.on{color:var(--ink)}
+    .hmap-step.on i{background:var(--blue);border-color:var(--blue);color:#fff}
+    .hmap-stage{position:relative;width:100%;aspect-ratio:520/560;border-radius:var(--radius);overflow:hidden;
+      border:1px solid var(--line);background:#F7E3CF;box-shadow:0 12px 28px rgba(14,14,18,.10)}
+    .hmap-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .hmap-overlay{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+    .hmap-route{stroke-dasharray:2 8;animation:routeflow 2.6s linear infinite}
+    .hmap-route-next{opacity:.75}
+    .hmap-lm text{font-size:10.5px;letter-spacing:.04em;fill:#3A2E26;stroke:#fff;stroke-width:3.4px;stroke-linejoin:round;paint-order:stroke}
+    @keyframes routeflow{to{stroke-dashoffset:-20}}
+    .hmap-marker.is-done circle:first-child{filter:drop-shadow(0 2px 4px rgba(14,14,18,.18))}
+    .hmap-marker.is-next{filter:drop-shadow(0 4px 10px rgba(255,68,56,.28))}
+    .pin-pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}
+    @keyframes pulse{0%{opacity:.75;transform:scale(.6)}70%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
+    .hmap-avatar{animation:bob 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    @media (prefers-reduced-motion:reduce){.hmap-route,.pin-pulse,.hmap-avatar{animation:none}}
+    .hmap-badge{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.96);border:1px solid var(--line);
+      border-radius:10px;padding:6px 11px;font-weight:700;font-size:12px;color:var(--ink);box-shadow:0 2px 8px rgba(14,14,18,.08)}
+    .hmap-card{position:absolute;left:14px;bottom:14px;width:min(350px,70%);background:#fff;border-radius:16px;
+      padding:11px 14px 12px;box-shadow:0 14px 30px rgba(14,14,18,.18);border-top:4px solid var(--coral)}
+    .hmap-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+    .hmap-tag{font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:#EEF0FF;
+      padding:4px 8px;border-radius:6px}
+    .hmap-status{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12px;color:var(--coral)}
+    .hmap-status b{width:7px;height:7px;border-radius:50%;background:var(--coral);display:inline-block}
+    .hmap-title{font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+    .hmap-place{display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:700;font-size:13.5px;color:var(--ink)}
+    .hmap-place svg{width:13px;height:13px;color:var(--coral);flex:none}
+    .hmap-rating{font-weight:600;font-size:12.5px;color:var(--muted);margin-left:auto}
+    .hmap-rating .star{color:var(--yellow)}
+    .hmap-obj{font-size:12.5px;line-height:1.38;color:var(--muted);margin-top:5px}
+    .hmap-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font-weight:700;font-size:12px;color:var(--muted)}
+    .hmap-meta>span:not(.hmap-open){display:inline-flex;align-items:center;gap:4px;background:var(--grey);padding:4px 9px;border-radius:20px}
+    .hmap-open{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#2FA36B}
+    .hmap-open svg{width:12px;height:12px;flex:none}
+    @media (max-width:760px){
+      .hero-visual.hmap{max-width:440px}
+      .hmap-steps{display:none}
+      .hmap-lm text{font-size:13.5px}
+      .hmap-card{position:relative;left:auto;bottom:auto;width:auto;margin-top:12px;box-shadow:0 8px 20px rgba(14,14,18,.10);border:1px solid var(--line);border-top:4px solid var(--coral)}
+    }
+    .widget{position:absolute;z-index:3;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 18px 40px rgba(14,14,18,.14)}
+    .w-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.25}
+    .w-title svg{flex:none;color:var(--blue)}
+    .w-grammar{left:0;bottom:2%;width:39%}
+    .gauge{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:10px}
+    .gauge b{font-size:46px;line-height:.9;font-weight:700;letter-spacing:-.04em}
+    .gauge svg{width:54%;max-width:110px}
+    .w-speak{right:0;bottom:0;width:46%}
+    .sp-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+    .sp-track{flex:1;display:flex}
+    .sp-bar{display:flex;align-items:center;min-width:max-content;height:30px;padding:0 10px;border-radius:9px;font-size:13px;font-weight:600}
+    .sp-you{background:var(--coral);color:#fff}
+    .sp-tutor{background:var(--grey);color:var(--muted)}
+    .sp-pct{flex:none;width:38px;text-align:right;font-size:13px;font-weight:600;color:var(--muted)}
+
+    /* Generic section */
+    .section{padding:110px 0}
+    .section-grey{background:var(--grey)}
+    .section-head{display:grid;gap:18px;margin-bottom:56px}
+    .section-head.center{text-align:center;justify-items:center}
+
+    /* Audiences */
+    .who-panel{background:#fff;border-radius:6px;padding:72px 64px;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;position:relative;overflow:hidden}
+    .who-panel h2{margin-bottom:20px}
+    .who-panel .lead{font-size:17px}
+    .who-deco{position:absolute;left:-60px;bottom:-70px;width:280px;color:var(--mint-soft)}
+    .who-list{display:grid;gap:40px;position:relative}
+    .who-item{display:grid;grid-template-columns:72px 1fr;gap:26px;align-items:start}
+    .icon-tile{display:grid;place-items:center;width:72px;height:72px;border-radius:14px;border:1.5px solid var(--line);color:var(--blue);background:#fff}
+    .who-item h3{font-size:19px;font-weight:500;letter-spacing:-.01em;margin:4px 0 10px}
+    .who-item p{color:#3a3c44;font-size:16px}
+    .who-item p a{color:var(--blue);font-weight:600;text-underline-offset:3px}
+
+    /* About Daniel: photo, short bio, where he has lived, companies he has written courses for. */
+    .about{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:64px;align-items:center}
+    .about-photo{aspect-ratio:4/5;border-radius:var(--radius);background:var(--daniel) center 30%/cover;background-color:var(--grey)}
+    .about h2{margin-bottom:20px}
+    .about-bio{font-size:18px;line-height:1.55;color:#3a3c44;max-width:60ch}
+    .about-bio b{color:var(--ink);font-weight:600}
+    .about-bio + .about-bio{margin-top:12px}
+    .about-sub{margin:32px 0 12px;font-size:15px;font-weight:600;color:var(--muted)}
+    .route{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px}
+    .route li{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:100px;background:var(--grey);font-size:15px;font-weight:500}
+    .route li:not(:last-child)::after{content:"";position:absolute;right:-21px;top:50%;width:16px;height:2px;border-radius:2px;background:#c9ccd4}
+    .route li.now{background:var(--blue);color:#fff}
+    .route li.now small{font-size:12px;font-weight:600;opacity:.85}
+    .logos{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:22px 44px}
+    .logos li{display:flex;align-items:center}
+    .logos img{display:block;width:auto;max-width:100%}
+    .logo-skyeng{height:27px}
+    .logo-tripleten{height:29px}
+    .logo-fliptalk{height:46px}
+
+    /* Program */
+    /* Program as one path: A1 -> A2 -> B1 -> B2, one name and one real-life outcome per stop. */
+    .path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+    .path::before{content:"";position:absolute;top:27px;left:28px;right:calc((100% - 72px)/4 - 28px);height:3px;border-radius:3px;background:rgba(59,43,245,.22)}
+    .stop{position:relative;display:grid;align-content:start;gap:8px}
+    .stop-code{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:18px;letter-spacing:-.01em;margin-bottom:14px;box-shadow:0 0 0 6px var(--grey)}
+    .stop h3{font-size:22px;font-weight:600;line-height:1.2;text-wrap:balance}
+    .stop p{font-size:16px;line-height:1.45;color:#4a4d57;max-width:24ch}
+
+    /* How a lesson works */
+    .lesson{position:relative;background:#141417;color:#fff;border-radius:32px;padding:84px 64px 64px;overflow:hidden}
+    .lesson::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(59,43,245,.45),transparent 70%);pointer-events:none}
+    .lesson-tag{position:absolute;top:30px;right:56px;background:var(--yellow);color:var(--ink);font-weight:700;text-transform:uppercase;font-size:clamp(18px,2.3vw,28px);letter-spacing:.01em;padding:8px 34px 8px 22px;transform:rotate(-3deg);clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
+    .lesson h2{font-size:clamp(38px,5.6vw,74px);font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:.95;max-width:780px;margin-bottom:48px}
+    /* "How learning works on the platform": a dark block with the tour below. */
+    .learn h2{font-size:clamp(32px,4.2vw,56px);max-width:860px}
+    /* "Choose your format": two cards side by side, each with its own tour (steps under the screen). */
+    .learn-foot .fine-print{color:var(--muted);max-width:none;font-size:14px}
+    .learn-foot.learn-foot{justify-content:flex-start;gap:16px 26px}
+    .learn-foot .fine-print a{color:var(--ink);font-weight:600}
+    .learn-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .learn-steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:24px;background:#fff;
+      border:1px solid var(--line);border-radius:18px}
+    .learn-steps h3{font-size:18px;letter-spacing:-.02em;margin:2px 0 6px}
+    .learn-steps p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
+    .ls-n{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;
+      display:grid;place-items:center;flex:none}
+    @media (max-width:760px){.learn-steps{grid-template-columns:1fr}}
+    .fmt-switch{display:inline-flex;gap:4px;padding:6px;margin-bottom:28px;border-radius:100px;background:var(--grey)}
+    .fmt-switch button{border:0;border-radius:100px;padding:14px 28px;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+    .fmt-switch button:hover{color:var(--ink)}
+    .fmt-switch button[aria-selected="true"]{background:var(--ink);color:#fff}
+    .fmt-switch button#fmt-tab-course[aria-selected="true"]{background:var(--blue)}
+    .fmt-switch button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+    .fcard{display:flex;flex-direction:column;padding:92px 64px 56px}
+    .fcard[hidden]{display:none}
+    .fcard-course{background:var(--blue)}
+    .fcard-course::after{background:radial-gradient(circle,rgba(255,68,56,.45),transparent 70%)}
+    .fcard .lesson-tag{left:28px;right:auto;top:30px;font-size:15px;padding:7px 28px 7px 16px}
+    .fcard h3{position:relative;z-index:1;font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin-bottom:12px}
+    .fcard-lead{position:relative;z-index:1;color:#c4c6cf;font-size:17px;max-width:560px;margin-bottom:40px}
+    .fcard .learn-foot{margin-top:auto;padding-top:32px}
+    .fcard-course .fcard-lead,.fcard-course .tour-step,.fcard-course .tour-detail{color:rgba(255,255,255,.82)}
+    .fcard-course .tour-step:hover,.fcard-course .tour-step[aria-selected="true"]{color:#fff}
+    .fcard-course .tour-step[aria-selected="true"]{background:rgba(255,255,255,.14)}
+    .fcard-course .tour-n{background:rgba(255,255,255,.16)}
+    .fcard-course .btn-blue{background:#fff;color:var(--blue);box-shadow:none}
+    .fcard-course .btn-blue:hover{background:#EAE7FF}
+    .fine-print{font-size:13.5px;color:rgba(255,255,255,.8);max-width:260px}
+    .lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .lvl{display:grid;place-items:center;height:34px;border-radius:10px;background:var(--grey);color:#9a9ea9;font-weight:700;font-size:13px}
+    .lvl.done{background:var(--mint);color:#fff}
+    .lvl.now{background:var(--blue);color:#fff}
+    .scr-ava.ai{display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--coral));font-size:17px;font-style:normal}
+    .chat{max-width:86%;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--grey);font-size:14.5px;font-weight:500}
+    .chat.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--blue);color:#fff}
+    .added{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px dashed #B9B3FF;background:#F4F3FF;color:var(--blue);font-weight:600}
+    .added::before{content:"+";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;line-height:1}
+    .scr-txt{font-size:15px;color:#3a3c44}
+    .scr-lab{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+    .slots{display:flex;flex-wrap:wrap;gap:8px}
+    .slots span{padding:9px 14px;border-radius:100px;border:1.5px solid #E7E8EC;font-weight:600;font-size:14px}
+    .slots .on{border-color:var(--blue);background:var(--blue);color:#fff}
+    .ev{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1.5px solid #ECEDF0}
+    .ev.on{border-color:var(--mint);background:var(--mint-soft)}
+    .ev b{font-weight:600}
+    .ev small{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+    .ev-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:48px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px #ECEDF0;line-height:1}
+    .ev-d b{font-size:18px;font-weight:700}
+    .ev-d small{font-size:10px;font-weight:700;letter-spacing:.04em}
+    .paid{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:100px;background:#FFF6D6;color:#7a5d00;font-size:12px;font-weight:700}
+    /* Tour: steps on the left (click, or they advance on their own), the matching student-area screen on the right. */
+    .tour{position:relative;z-index:1;display:grid;grid-template-columns:minmax(280px,.8fr) 1.2fr;gap:56px;align-items:center}
+    .tour-steps{display:grid;gap:6px}
+    .tour-step{position:relative;display:grid;grid-template-columns:36px 1fr;gap:4px 16px;align-items:start;width:100%;padding:16px 18px;border:0;border-radius:18px;background:transparent;color:#a9acb6;font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:background .25s,color .25s}
+    .tour-step:hover{color:#fff}
+    .tour-step:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+    .tour-step[aria-selected="true"]{background:rgba(255,255,255,.08);color:#fff}
+    .tour-n{grid-row:1 / span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);font-weight:700;font-size:15px;transition:background .25s,color .25s}
+    .tour-step[aria-selected="true"] .tour-n{background:var(--yellow);color:var(--ink)}
+    .tour-title{font-size:19px;font-weight:600;line-height:36px}
+    .tour-detail{display:none;font-size:15.5px;line-height:1.5;color:#c4c6cf;padding-bottom:4px}
+    .tour-step[aria-selected="true"] .tour-detail{display:block}
+    .tour-timer{position:absolute;left:18px;right:18px;bottom:0;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;display:none}
+    .tour-timer i{display:block;height:100%;width:0;background:var(--yellow)}
+    .tour.auto .tour-step[aria-selected="true"] .tour-timer{display:block}
+    .tour.auto .tour-step[aria-selected="true"] .tour-timer i{animation:tourfill 6s linear forwards;animation-play-state:paused}
+    .tour.auto.running:not(.hold) .tour-step[aria-selected="true"] .tour-timer i{animation-play-state:running}
+    @keyframes tourfill{to{width:100%}}
+    .tour-again{display:flex;align-items:center;gap:8px;margin:14px 0 0 18px;font-size:14px;font-weight:600;color:var(--yellow)}
+    .tour-stage{display:grid}
+    .tour-panel{grid-area:1 / 1;display:flex;align-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+    .tour-panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}
+    .tour-panel>*{width:100%}
+    /* the screens */
+    .scr{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 70px rgba(0,0,0,.45);font-size:14px;line-height:1.4;min-height:400px}
+    .scr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--muted)}
+    .scr-top b{font-size:18px;color:var(--ink)}
+    .scr-chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:100px;background:var(--blue);color:#fff;font-size:13px;font-weight:700}
+    .scr-ava{flex:none;width:36px;height:36px;border-radius:50%;background:var(--daniel) center 25%/cover}
+    .scr-who{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink)}
+    .scr-who small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+    .scr-bar{height:8px;border-radius:8px;background:#ECEBFF;overflow:hidden}
+    .scr-bar i{display:block;height:100%;border-radius:8px;background:var(--blue)}
+    .scr-pct{display:flex;align-items:baseline;gap:10px}
+    .scr-pct b{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--blue)}
+    .scr-pct span{font-size:14px;color:var(--muted)}
+    .units{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+    .unit{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1.5px solid #ECEDF0;font-size:14px;font-weight:600}
+    .unit-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--grey);color:var(--muted);font-size:12px;font-weight:700}
+    .unit.done .unit-ic{background:var(--mint);color:#fff}
+    .unit.done{color:#4a4d57}
+    .unit.now{border-color:var(--blue);background:#F4F3FF}
+    .unit.now .unit-ic{background:var(--blue);color:#fff}
+    .unit-r{font-size:13px;color:var(--muted);font-weight:600}
+    .unit.now .unit-r{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:100px;background:var(--blue);color:#fff}
+    .unit.later{color:#9a9ea9}
+    .scr-fix{display:grid;gap:5px;padding:14px 16px;border-radius:14px;background:var(--grey);font-size:16px}
+    .scr-fix s{color:#C8473F;text-decoration-thickness:2px}
+    .scr-fix b{color:#0f6b47;font-weight:600}
+    .scr-note{padding:12px 14px;border-radius:14px;background:#FFF6D6;font-size:14.5px;font-weight:500}
+    .scr-q{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-top:4px}
+    .scr-opt{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-radius:100px;border:1.5px solid #E7E8EC;font-weight:600;font-size:15px}
+    .scr-opt.ok{border-color:var(--mint);background:var(--mint-soft);color:#0f6b47}
+    .scr-push{margin-top:auto}
+    .scr-btn{align-self:flex-start;display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:100px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
+    /* live-lesson screen (the old "sample lesson" picture) */
+    .mock{background:#fff;color:var(--ink);border-radius:22px;padding:12px;display:grid;grid-template-columns:1fr 150px;gap:12px;box-shadow:0 30px 70px rgba(0,0,0,.45);min-height:400px}
+    .mock-main{background:var(--grey);border-radius:14px;padding:18px 18px 16px;font-size:13.5px;line-height:1.5;display:flex;flex-direction:column}
+    .mock-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px}
+    .mock-top b{color:var(--ink);font-size:13px}
+    .mock-live{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--coral)}
+    .mock-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+    .mock-act{flex:1;display:grid;justify-items:center;align-content:center;gap:14px;text-align:center;padding:4px 0 2px}
+    .mock-hint{font-size:13px;color:var(--muted)}
+    .mock-emoji{display:grid;place-items:center;width:112px;height:112px;border-radius:24px;background:#fff;font-size:62px;line-height:1;box-shadow:0 10px 24px rgba(14,14,18,.08)}
+    .mock-q{font-size:20px;font-weight:700;letter-spacing:-.01em}
+    .mock-opts{display:grid;gap:9px;width:100%;max-width:300px}
+    .mock-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:100px;padding:10px 16px;font-weight:600;font-size:15px}
+    .mock-opt.ok{border-color:var(--mint);background:var(--mint-soft);color:#0f6b47}
+    .mock-side{display:flex;flex-direction:column;gap:10px}
+    .mock-cam{position:relative;aspect-ratio:4/3.4;border-radius:12px;background:var(--student-cam) center 30%/cover}
+    .mock-cam.tutor{background:var(--daniel) center 25%/cover}
+    .mock-cam span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px}
+    .mock-cam::after{content:"";position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(75,211,160,.35)}
+    .mock-nav{background:var(--grey);border-radius:12px;padding:12px;font-size:12.5px;display:grid;gap:7px;color:var(--muted)}
+    .mock-nav b{color:var(--ink);font-size:13px;margin-bottom:2px}
+    .mock-nav .on{color:var(--blue);font-weight:600}
+    .learn-foot{position:relative;z-index:1;margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+    /* Self-study: a small separate block under the dark one, so the dark block has one button. */
+
+
+
+    /* Consultation */
+    .badge{align-self:center;display:inline-flex;align-items:center;gap:8px;background:var(--mint-soft);color:#13784F;font-size:14px;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:14px}
+    .steps{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:14px}
+    .steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;border:1.5px solid var(--ink);border-radius:100px;padding:8px 18px 8px 8px;font-size:15px;line-height:1.3}
+    .steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grey);font-weight:600}
+    .fine{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
+    .consult{margin-top:56px;background:#fff;border-radius:var(--radius);padding:34px 38px;display:grid;grid-template-columns:1fr 1.3fr auto;gap:26px 40px;align-items:center}
+    .consult-kicker{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:6px}
+    .consult h3{font-size:clamp(24px,2.4vw,30px);font-weight:600;margin-bottom:14px}
+    .consult .badge{margin:0}
+    .consult .steps{margin:0}
+    .consult-cta{display:flex;flex-direction:column;align-items:center}
+    .consult-cta .fine{max-width:240px}
+    .closing-wrap{padding-bottom:96px}
+    #reviews .review{background:var(--grey)}
+
+
+    /* Reviews */
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+    .review{background:#fff;border-radius:var(--radius);padding:30px 28px 32px}
+    .person{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+    .person img{width:62px;height:62px;border-radius:50%;object-fit:cover}
+    .person b{display:block;font-weight:600}
+    .person span{color:#8a8f9b;font-size:15px}
+    .review h3{font-size:17px;font-weight:700;line-height:1.4;letter-spacing:0;margin-bottom:16px}
+    .review p{font-size:16px;color:#2d2f36}
+    .review details{margin-top:14px}
+    .review summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;list-style:none}
+    .review summary::-webkit-details-marker{display:none}
+    .review summary::after{content:" →"}
+    .review details[open] summary::after{content:" ↑"}
+    .review details p{margin-top:12px;color:var(--muted);font-size:15px}
+    .stars{color:#FFB800;letter-spacing:2px;margin-bottom:10px;font-size:15px}
+
+    /* FAQ */
+    .faq{max-width:960px;margin-inline:auto;display:grid;gap:4px}
+    .faq details{background:var(--grey)}
+    .faq details:first-child{border-radius:14px 14px 0 0}
+    .faq details:last-child{border-radius:0 0 14px 14px}
+    .faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 22px 24px 30px;cursor:pointer;font-weight:500;font-size:18px;list-style:none}
+    .faq summary::-webkit-details-marker{display:none}
+    .plus{flex:none;position:relative;width:40px;height:40px;border-radius:50%;background:var(--blue);transition:transform .25s ease}
+    .plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2px;background:#fff;transform:translate(-50%,-50%)}
+    .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+    .faq details[open] .plus{transform:rotate(45deg)}
+    .faq details p{padding:0 90px 26px 30px;color:var(--muted)}
+
+    /* Closing */
+    .closing{background:var(--blue);color:#fff;border-radius:32px;padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+    .closing h2{font-size:clamp(34px,4.6vw,58px);font-weight:600;margin-bottom:18px;position:relative;z-index:1}
+    .closing p{max-width:560px;margin:0 auto 36px;opacity:.9;font-size:18px;position:relative;z-index:1}
+    .closing p strong{color:#fff}
+    .closing .btn{position:relative;z-index:1}
+    .closing .note-line{margin-top:18px;font-size:14px;opacity:.75;position:relative;z-index:1}
+    .closing .c1{position:absolute;left:-60px;bottom:-90px;width:260px;color:var(--coral)}
+    .closing .c2{position:absolute;right:-50px;top:-60px;width:220px;color:var(--mint)}
+    .closing .c3{position:absolute;right:12%;bottom:18%;width:44px;color:var(--yellow)}
+    .closing .c4{position:absolute;left:7%;top:12%;width:36px;color:#fff;opacity:.85}
+
+    /* Footer */
+    .footer{background:#121214;color:#b4b7c0;padding:56px 0 40px;margin-top:110px}
+    .footer-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid #2c2d33}
+    .footer .brand{color:#fff}
+    .footer-links{display:flex;gap:26px;flex-wrap:wrap}
+    .footer-links a{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#55575f}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:14px}
+
+    .mobile-cta{display:none}
+
+    /* Reveal on scroll */
+    .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+    .js .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.btn{transition:none}html{scroll-behavior:auto}}
+
+    html.i18n-wait body{visibility:hidden}
+
+    @media (max-width:1020px){
+      .path{grid-template-columns:1fr;gap:26px;max-width:620px}
+      .path::before{top:28px;bottom:28px;left:27px;right:auto;width:3px;height:auto}
+      .stop{grid-template-columns:56px 1fr;column-gap:20px;row-gap:4px;align-items:center}
+      .stop-code{grid-row:1 / span 2;margin:0}
+      .stop h3{align-self:end}
+      .stop p{align-self:start;max-width:none}
+      .lesson{padding:84px 40px 48px}
+      .tour{grid-template-columns:1fr;gap:28px}
+      .tour-stage{order:-1;max-width:600px}
+      .tour-steps{max-width:600px}
+      .nav-links{display:none}
+      .hero-grid{grid-template-columns:1fr;gap:56px}
+      .hero-visual{justify-self:center;max-width:460px}
+      .who-panel{grid-template-columns:1fr;padding:52px 36px;gap:40px}
+      .about{grid-template-columns:1fr;gap:36px;max-width:620px}
+      .about-photo{max-width:300px}
+      .consult{grid-template-columns:1fr;max-width:620px}
+      .reviews{grid-template-columns:1fr;max-width:620px;margin-inline:auto}
+    }
+    .lbl-short{display:none}
+    @media (max-width:420px){
+      /* Only one button fits next to the language switch: keep the signup button, shortened. */
+      .nav-login{display:none!important}
+      .lbl-full{display:none}
+      .lbl-short{display:inline}
+      .nav-end .btn{padding:0 14px;font-size:14px}
+      .nav{gap:10px}
+    }
+    @media (max-width:640px){
+      .fmt-switch{display:flex;width:100%}
+      .fmt-switch button{flex:1;padding:12px 8px;font-size:14.5px}
+      body{font-size:16px}
+      .container{width:calc(100% - 32px)}
+      .nav{height:66px}
+      .nav-end{gap:8px}
+      .nav-end .btn{width:auto;min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap}
+      .brand{font-size:15px}
+      .hero{padding:30px 0 64px}
+      .hero h1{margin-bottom:28px}
+      .btn{width:100%;padding:0 22px;white-space:normal;text-align:center}
+      .hero-actions{gap:12px}
+      .call{aspect-ratio:1/1}
+      .call-learner{left:0;right:6%;top:8%;bottom:20%;border-radius:22px}
+      .call-tutor{width:30%;border-radius:16px;border-width:3px}
+      .widget{padding:11px 12px;border-radius:16px}
+      .w-title{font-size:12.5px;gap:6px}.w-title svg{width:15px;height:15px}
+      .w-grammar{width:42%;bottom:0}
+      .gauge b{font-size:32px}
+      .w-speak{width:54%}
+      .sp-row{margin-top:7px;gap:6px}.sp-bar{height:24px;font-size:11.5px;padding:0 7px;border-radius:7px}.sp-pct{width:30px;font-size:11.5px}
+      .section{padding:76px 0}
+      .section-head{margin-bottom:36px}
+      .who-panel{padding:40px 22px}
+      .who-item{grid-template-columns:56px 1fr;gap:18px}
+      .icon-tile{width:56px;height:56px}
+      .about-photo{max-width:220px}
+      .about-bio{font-size:16.5px}
+      .consult{padding:28px 20px;margin-top:44px}
+      .consult-cta .btn{width:100%}
+      .closing-wrap{padding-bottom:76px}
+      .logos{gap:16px 20px}
+      .logo-skyeng{height:19px}
+      .logo-tripleten{height:21px}
+      .logo-fliptalk{height:34px}
+      .route{gap:8px}
+      .route li:not(:last-child)::after{display:none}
+      .lesson{padding:76px 20px 36px;border-radius:24px}
+      .lesson-tag{top:20px;right:18px}
+      .lesson h2{margin-bottom:32px}
+      .learn-foot .btn{width:100%}
+      .tour-step{padding:13px 14px;grid-template-columns:32px 1fr;gap:2px 12px}
+      .tour-n{width:32px;height:32px;font-size:14px}
+      .tour-title{font-size:17px;line-height:32px}
+      .tour-detail{font-size:14.5px}
+      .tour-timer{left:14px;right:14px}
+      .tour-again{margin-left:14px}
+      .scr{padding:16px;min-height:330px;gap:10px;font-size:13px}
+      .scr-pct b{font-size:36px}
+      .unit{padding:8px 10px;gap:10px;font-size:13px}
+      .unit:nth-child(n+5){display:none}
+      .scr-q{font-size:17px}
+      .scr-fix{font-size:14.5px;padding:12px}
+      .scr-opt{font-size:13.5px;padding:9px 14px}
+      .mock{grid-template-columns:1fr 96px;padding:8px;gap:8px;min-height:330px}
+      .mock-main{padding:14px 12px;font-size:12px}
+      .mock-emoji{width:80px;height:80px;font-size:44px;border-radius:18px}
+      .mock-q{font-size:16px}
+      .mock-opt{font-size:12.5px;padding:8px 12px}
+      .mock-nav{padding:9px;font-size:11px;gap:5px}
+      .mock-live{font-size:0;gap:0}
+      .stop-code{width:48px;height:48px;font-size:16px}
+      .stop{grid-template-columns:48px 1fr;column-gap:16px}
+      .path::before{left:23px;top:24px;bottom:24px}
+      .stop h3{font-size:19px}
+      .stop p{font-size:15px}
+      .faq summary{font-size:16px;padding:20px 16px 20px 20px}
+      .faq details p{padding:0 20px 22px}
+      .closing{padding:64px 22px 56px;border-radius:24px}
+      .closing .c1{width:150px;left:-70px;bottom:-80px}
+      .closing .c2{width:120px;right:-50px;top:-60px}
+      .closing .c3{right:8%;bottom:6%;width:30px}
+      .closing .c4{left:6%;top:5%;width:26px}
+      .footer{margin-top:76px;padding-bottom:100px}
+      .mobile-cta{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;transform:translateY(140%);transition:transform .25s ease}
+      .mobile-cta.is-on{transform:none}
+    }
+    /* Booking panel: the /book/ page over the landing page */
+    .booking-panel{width:min(760px,100vw);height:min(920px,100dvh);max-width:100vw;max-height:100dvh;padding:0;border:0;border-radius:28px;background:#fff;box-shadow:0 40px 90px rgba(14,14,18,.35);overflow:hidden}
+    .booking-panel::backdrop{background:rgba(14,14,18,.55)}
+    .booking-panel iframe{display:block;width:100%;height:100%;border:0}
+    html.booking-open{overflow:hidden}
+    @media (max-width:760px){.booking-panel{width:100vw;height:100dvh;border-radius:0}}
+
+    /* ---- Live lessons page (/live-lessons/) ---- */
+    .hero-visual.call .call-tutor{background:var(--daniel) center 25%/cover}
+    .tour-wrap .fcard{padding-top:64px}
+    .tour-wrap .fcard h3{margin-bottom:12px}
+    .tour-wrap .fcard .lesson-tag{position:relative;top:auto;left:auto;align-self:flex-start;margin-bottom:22px;z-index:1}
+    /* Lesson packs: three cards; the biggest pack is the highlighted one. */
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+    .price{position:relative;background:#fff;border-radius:var(--radius);padding:34px 32px 30px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1.5px var(--line)}
+    .price.top{box-shadow:inset 0 0 0 3px var(--blue)}
+    .price-flag{position:absolute;top:-14px;left:28px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:700;padding:5px 12px;border-radius:100px}
+    .price h3{font-size:22px;font-weight:600}
+    .price-sub{color:var(--muted);font-size:15px}
+    .price-amt{display:flex;align-items:baseline;gap:10px;margin:18px 0 2px}
+    .price-amt b{font-size:clamp(46px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--blue)}
+    .price-each{font-size:16px;font-weight:600}
+    .price-save{align-self:flex-start;margin-top:10px;background:var(--mint-soft);color:#17734f;font-size:13px;font-weight:700;padding:4px 11px;border-radius:100px}
+    .price-incl{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15px;color:#3a3c44}
+    .price-incl li{display:flex;gap:10px;align-items:flex-start}
+    .price-incl li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+    .price-foot{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:44px;text-align:center}
+    .price-note{color:var(--muted);font-size:14.5px;max-width:560px}
+    .price-note a{color:var(--blue)}
+    @media (max-width:1020px){.price-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto;gap:30px}}
+    @media (max-width:640px){.price{padding:30px 22px 26px}.price-foot .btn{width:100%}}
+  </style>
+
+  <!-- Top.Mail.Ru counter (VK Ads pixel 3812030) -->
+  <script type="text/javascript">
+  var _tmr = window._tmr || (window._tmr = []);
+  _tmr.push({id: "3812030", type: "pageView", start: (new Date()).getTime()});
+  (function (d, w, id) {
+    if (d.getElementById(id)) return;
+    var ts = d.createElement("script"); ts.type = "text/javascript"; ts.async = true; ts.id = id;
+    ts.src = "https://top-fwz1.mail.ru/js/code.js";
+    var f = function () {var s = d.getElementsByTagName("script")[0]; s.parentNode.insertBefore(ts, s);};
+    if (w.opera == "[object Opera]") { d.addEventListener("DOMContentLoaded", f, false); } else { f(); }
+  })(document, window, "tmr-code");
+  </script>
+  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3812030;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript>
+<link rel="canonical" href="https://espanolsimple.online/live-lessons/"></head>
+<body>
+  <!-- Reusable decorative shapes -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="blob" d="M45.3,-58.6C57.6,-47.8,66,-33,70.1,-16.6C74.2,-0.2,74,17.8,66.3,31.9C58.6,46,43.4,56.2,26.9,63.2C10.4,70.2,-7.5,74,-24.4,69.6C-41.3,65.2,-57.2,52.6,-66.1,36.5C-75,20.4,-76.9,0.8,-71.6,-15.9C-66.3,-32.6,-53.8,-46.4,-39.3,-56.8C-24.8,-67.2,-12.4,-74.2,2.2,-76.8C16.8,-79.4,33,-69.4,45.3,-58.6Z"/>
+      <path id="blob2" d="M38.9,-51.5C51.9,-44.6,64.6,-34.4,69.8,-20.9C75,-7.4,72.7,9.4,65.6,23.3C58.5,37.2,46.6,48.2,33,56.1C19.4,64,4.1,68.8,-12.2,68.2C-28.5,67.6,-45.8,61.6,-56.9,49.5C-68,37.4,-72.9,19.2,-71.4,2.2C-69.9,-14.8,-62,-30.6,-50.3,-38.1C-38.6,-45.6,-23.1,-44.8,-8.9,-46.5C5.3,-48.2,25.9,-58.4,38.9,-51.5Z"/>
+      <path id="star" d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/>
+      <path id="drop" d="M50 4C72 4 94 22 94 50S72 96 50 96 6 78 6 50 28 4 50 4Z"/>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="skip">Перейти к содержанию</a>
+  <header class="site-header" id="top">
+    <nav class="nav container" data-i18n-attr="aria-label:nav.aria" aria-label="Основная навигация">
+      <a class="brand" href="/" data-i18n-attr="aria-label:brand.aria" aria-label="На главную — Español Simple">
+        <span class="brand-mark" aria-hidden="true">¡</span>
+        <span><b>Español</b> Simple</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" data-i18n="nav.course">Онлайн-курс</a>
+        <a href="/level-test/" data-i18n="nav.test">Тест уровня</a>
+        <a href="/speaking-club/?cta=live-nav" data-i18n="nav.club">Разговорный клуб</a>
+      </div>
+      <div class="nav-end">
+        <div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div>
+        <a class="btn btn-line nav-login" href="https://app.espanolsimple.online/?lang=ru" data-login data-i18n="nav.login">Войти</a>
+        <a class="btn btn-blue nav-signup" href="/book/" data-booking data-cta="live-nav"><span class="lbl-full" data-i18n="nav.book">Бесплатная консультация</span><span class="lbl-short" data-i18n="nav.bookShort">Записаться</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO: a video lesson with Daniel -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="tagline" data-i18n="hero.tag"><span>Учитесь.</span> <span>Практикуйтесь.</span> <span>Говорите.</span></p>
+          <h1 id="hero-title" data-i18n="hero.h1">Индивидуальные уроки испанского <em>с&nbsp;Даниэлем</em></h1>
+          <p class="hero-sub" data-i18n="hero.sub">Живые уроки по видеосвязи, один на один, вокруг вашей цели: переезд, работа или путешествия. Говорите в основном вы, а я направляю, исправляю и объясняю по-русски, когда нужно.</p>
+          <div class="hero-actions">
+            <a class="btn btn-coral" href="/book/" data-booking data-cta="live-hero"><span data-i18n="hero.btn">Записаться на бесплатную консультацию</span></a>
+            <span class="hero-meta" data-i18n="hero.meta"><b>20 минут</b> · онлайн · бесплатно</span>
+          </div>
+        </div>
+        <div class="hero-visual call" role="img" data-i18n-attr="aria-label:hero.alt" aria-label="Онлайн-урок: ученица и Даниэль на видеосвязи; рядом прогресс по грамматике и время говорения — ученица говорит 70% урока">
+          <svg class="call-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star" fill="currentColor"/></svg>
+          <div class="call-frame call-learner" aria-hidden="true">
+            <img src="/img/live-student.webp" width="640" height="516" alt="" decoding="async">
+            <span class="call-tag" data-i18n="hero.learner">Ученица</span>
+          </div>
+          <div class="call-frame call-tutor" aria-hidden="true">
+            <span class="call-tag"><i class="live"></i><span data-i18n="hero.tutor">Даниэль</span></span>
+          </div>
+          <div class="widget w-grammar" aria-hidden="true">
+            <div class="w-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 6.5-1.5 10 .8V20c-3.5-2.3-7-2.3-10-.8z"/><path d="M22 5c-3-1.5-6.5-1.5-10 .8V20c3.5-2.3 7-2.3 10-.8z"/></svg><span data-i18n="hero.w1">Грамматика</span></div>
+            <div class="gauge"><b>72</b><svg viewBox="0 0 120 66"><path d="M12 58a48 48 0 0 1 96 0" fill="none" stroke="#EAE7FF" stroke-width="16" stroke-linecap="round"/><path d="M12 58a48 48 0 0 1 96 0" fill="none" stroke="#3B2BF5" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100"/></svg></div>
+          </div>
+          <div class="widget w-speak" aria-hidden="true">
+            <div class="w-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="hero.w2">Время говорения</span></div>
+            <div class="sp-row"><div class="sp-track"><span class="sp-bar sp-you" style="width:70%" data-i18n="hero.w2a">Вы</span></div><span class="sp-pct">70%</span></div>
+            <div class="sp-row"><div class="sp-track"><span class="sp-bar sp-tutor" style="width:30%" data-i18n="hero.w2b">Даниэль</span></div><span class="sp-pct">30%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO IT'S FOR -->
+    <section class="section section-grey" id="who" aria-labelledby="who-title">
+      <div class="container">
+        <div class="who-panel reveal">
+          <svg class="who-deco" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#blob" fill="currentColor"/></svg>
+          <div style="position:relative">
+            <h2 id="who-title" data-i18n="who.h2">Знакомо?</h2>
+            <p class="lead" data-i18n="who.p">С этим ко мне приходят чаще всего — и вот как с этим справляются индивидуальные уроки.</p>
+          </div>
+          <div class="who-list">
+            <div class="who-item">
+              <div class="icon-tile" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg></div>
+              <div><h3 data-i18n="who.c1">Переехали, и испанский нужен уже сейчас</h3><p data-i18n="who.c1p">Начинаем с ваших ситуаций: врач, арендодатель, банк, документы. На уроке разбираем то, что понадобится вам на этой неделе.</p></div>
+            </div>
+            <div class="who-item">
+              <div class="icon-tile" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div>
+              <div><h3 data-i18n="who.c2">Знаете грамматику, но замираете, когда нужно говорить</h3><p data-i18n="who.c2p">На уроке говорите в основном вы. Ошибки разбираем спокойно, без «стоп, переделай», — и страх постепенно уходит.</p></div>
+            </div>
+            <div class="who-item">
+              <div class="icon-tile" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 10v4"/></svg></div>
+              <div><h3 data-i18n="who.c3">Носители говорят слишком быстро</h3><p data-i18n="who.c3p">Вы каждую неделю разговариваете с носителем в естественном темпе и учитесь понимать, переспрашивать и отвечать.</p></div>
+            </div>
+            <div class="who-item">
+              <div class="icon-tile" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+              <div><h3 data-i18n="who.c4">Сами заниматься не получается</h3><p data-i18n="who.c4p">Урок стоит в календаре, преподаватель помнит, где вы остановились, и готовит следующий шаг. Так вы двигаетесь каждую неделю.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <h2 id="reviews-title" data-i18n="rev.h2">Что меняется, когда начинаешь говорить</h2>
+          <p class="lead" data-i18n="rev.p">Три истории учеников, которые начинали с нуля и теперь справляются в реальной жизни.</p>
+        </div>
+        <div class="reviews">
+          <article class="review reveal">
+            <div class="person"><img src="/avatars/lidiia.jpg" width="62" height="62" alt="" decoding="async"><div><b data-i18n="rev1.n">Лидия</b><span data-i18n="rev1.c">Санкт-Петербург</span></div></div>
+            <div class="stars" data-i18n-attr="aria-label:rev.stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            <h3 data-i18n="rev1.h">Однозначно рекомендую платформу тем, кто хочет научиться общаться!</h3>
+            <p data-i18n="rev1.q">Переехала в Бильбао практически с нулевым испанским. Сейчас спокойно схожу в поликлинику, объяснюсь в супермаркете и поддержу разговор.</p>
+            <details><summary data-i18n="rev.more">Читать полностью</summary>
+              <p data-i18n="rev1.p1">Мне очень понравилось заниматься на платформе. Я переехала жить в Испанию, в Бильбао, практически с нулевым уровнем испанского. Благодаря занятиям сейчас я спокойно могу сходить в поликлинику, объясниться в супермаркете, зайти в небольшие местные магазинчики и поддержать разговор. Для меня это очень ощутимый результат и, главное, большая уверенность в повседневной жизни.</p>
+              <p data-i18n="rev1.p2">Отдельно хочу отметить сам подход к обучению. Уроки хорошо адаптированы под мой темп: мы не переходим к новой теме, пока не закрепили предыдущую. При этом повторения органично встроены в общение, и ты даже не замечаешь, как снова и снова используешь изученные слова и конструкции.</p>
+            </details>
+          </article>
+          <article class="review reveal">
+            <div class="person"><img src="/avatars/vanya.jpg" width="62" height="62" alt="" decoding="async"><div><b data-i18n="rev2.n">Ваня</b><span data-i18n="rev2.c">Валенсия</span></div></div>
+            <div class="stars" data-i18n-attr="aria-label:rev.stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            <h3 data-i18n="rev2.h">Перестал бояться, что скажу неправильно.</h3>
+            <p data-i18n="rev2.q">Испанский лицей, грамматика, правила — теорию знал хорошо. А в разговоре всё равно замолкал.</p>
+            <details><summary data-i18n="rev.more">Читать полностью</summary>
+              <p data-i18n="rev2.p2">На платформе занимались не по учебнику, а разговором. Ошибки разбирали спокойно, без «стоп, переделай» — и постепенно я перестал бояться, что скажу неправильно.</p>
+              <p data-i18n="rev2.p3">Сейчас говорю увереннее и, главное, без внутреннего ступора. Барьер не исчез полностью, но он больше не мешает говорить.</p>
+            </details>
+          </article>
+          <article class="review reveal">
+            <div class="person"><img src="/avatars/elena.jpg" width="62" height="62" alt="" decoding="async"><div><b data-i18n="rev3.n">Елена</b><span data-i18n="rev3.c">Москва</span></div></div>
+            <div class="stars" data-i18n-attr="aria-label:rev.stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            <h3 data-i18n="rev3.h">Всё ещё волнуюсь, но уже говорю — и это большой шаг.</h3>
+            <p data-i18n="rev3.q">Я очень стеснялась и нервничала: казалось, что скажу что-то не так и это будет слышно. Перед первым уроком думала, что не хватит слов даже на знакомство.</p>
+            <details><summary data-i18n="rev.more">Читать полностью</summary>
+              <p data-i18n="rev3.p2">На платформе это напряжение исчезло сразу — можно было ошибаться, переспрашивать и говорить медленно. Постепенно я перестала бояться, что выгляжу глупо, и начала говорить сама, а не ждать подсказки.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW THE LESSONS WORK: steps on the left (they advance on their own, or click), the matching screen on the right. The screens are mock-ups. -->
+    <section class="section" id="lesson" aria-labelledby="lesson-title" style="padding-top:0">
+      <div class="container tour-wrap">
+        <div class="section-head reveal">
+          <h2 id="lesson-title" data-i18n="les.h2">Как проходят уроки</h2>
+          <p class="lead" data-i18n="les.p">50 минут по видеосвязи, один на один. Программа подстраивается под вашу цель, а между уроками есть всё, чтобы пройденное не забылось.</p>
+        </div>
+        <article class="lesson learn fcard reveal" aria-labelledby="fmt-teacher">
+          <span class="lesson-tag" data-i18n="les.tag">Подходит и тем, кто начинает с нуля</span>
+          <h3 id="fmt-teacher" data-i18n="fmt.t.h">Индивидуальные уроки с преподавателем</h3>
+          <p class="fcard-lead" data-i18n="fmt.t.p">Живые уроки с Даниэлем в удобное вам время, и всё внимание — вам.</p>
+          <div class="tour">
+            <div>
+              <div class="tour-steps" role="tablist" aria-orientation="vertical" aria-labelledby="fmt-teacher">
+              <button class="tour-step" type="button" role="tab" id="tour-tab-1" aria-controls="tour-panel-1" aria-selected="true" tabindex="0">
+                <span class="tour-n">1</span>
+                <span class="tour-title" data-i18n="learn.s1">Ваш курс</span>
+                <span class="tour-detail" data-i18n="learn.d1">Весь курс по уровням и разделам: видно, что пройдено, сколько осталось и что дальше.</span>
+                <span class="tour-timer" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="tour-step" type="button" role="tab" id="tour-tab-2" aria-controls="tour-panel-2" aria-selected="false" tabindex="-1">
+                <span class="tour-n">2</span>
+                <span class="tour-title" data-i18n="learn.s2">Живой урок</span>
+                <span class="tour-detail" data-i18n="learn.d2">Урок по видеосвязи с Даниэлем: материалы на экране, а говорите в основном вы.</span>
+                <span class="tour-timer" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="tour-step" type="button" role="tab" id="tour-tab-3" aria-controls="tour-panel-3" aria-selected="false" tabindex="-1">
+                <span class="tour-n">3</span>
+                <span class="tour-title" data-i18n="learn.s3">Обратная связь</span>
+                <span class="tour-detail" data-i18n="learn.d3">После урока Даниэль присылает исправления и советы: что получилось и что повторить.</span>
+                <span class="tour-timer" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="tour-step" type="button" role="tab" id="tour-tab-4" aria-controls="tour-panel-4" aria-selected="false" tabindex="-1">
+                <span class="tour-n">4</span>
+                <span class="tour-title" data-i18n="learn.s4">Домашнее задание</span>
+                <span class="tour-detail" data-i18n="learn.d4">Короткие задания, чтобы закрепить тему до следующего урока.</span>
+                <span class="tour-timer" aria-hidden="true"><i></i></span>
+              </button>
+              </div>
+              <p class="tour-again"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span data-i18n="learn.again">И снова — каждую неделю</span></p>
+            </div>
+            <div class="tour-stage">
+              <div class="tour-panel on" role="tabpanel" id="tour-panel-1" aria-labelledby="tour-tab-1">
+                <div class="scr" aria-hidden="true">
+                  <div class="scr-top"><b data-i18n="learn.c.t">Ваш курс</b><span class="scr-chip">A2</span></div>
+                  <div class="scr-pct"><b>34%</b><span data-i18n="learn.c.p">курса пройдено</span></div>
+                  <div class="scr-bar"><i style="width:34%"></i></div>
+                  <ol class="units">
+                    <li class="unit done"><span class="unit-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span>Unidad 1 · Conocer gente</span><span class="unit-r">100%</span></li>
+                    <li class="unit done"><span class="unit-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span>Unidad 2 · En la cafetería</span><span class="unit-r">100%</span></li>
+                    <li class="unit now"><span class="unit-ic">3</span><span>Unidad 3 · Mi rutina</span><span class="unit-r" data-i18n="learn.c.go">Продолжить</span></li>
+                    <li class="unit later"><span class="unit-ic">4</span><span>Unidad 4 · Planes del finde</span><span class="unit-r">0%</span></li>
+                    <li class="unit later"><span class="unit-ic">5</span><span>Unidad 5 · En el médico</span><span class="unit-r">0%</span></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="tour-panel" role="tabpanel" id="tour-panel-2" aria-labelledby="tour-tab-2">
+                <div class="mock" aria-hidden="true">
+                  <div class="mock-main">
+                    <div class="mock-top"><b data-i18n="les.m.title">Урок 12 · В аптеке</b><span class="mock-live" data-i18n="les.m.live">Живой урок</span></div>
+                    <div class="mock-act">
+                      <span class="mock-hint" data-i18n="les.m.hint">Выберите фразу</span>
+                      <div class="mock-emoji">🤕</div>
+                      <div class="mock-q">¿Qué le pasa?</div>
+                      <div class="mock-opts">
+                        <span class="mock-opt ok">Me duele la cabeza<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+                        <span class="mock-opt">Tengo hambre</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mock-side">
+                    <div class="mock-cam tutor"><span data-i18n="les.m.tutor">Даниэль</span></div>
+                    <div class="mock-cam"><span data-i18n="les.m.you">Вы</span></div>
+                    <div class="mock-nav">
+                      <b data-i18n="les.m.nav">Разделы</b>
+                      <span data-i18n="les.m.n1">Разминка</span>
+                      <span data-i18n="les.m.n2">Новые слова</span>
+                      <span class="on" data-i18n="les.m.n5">Практика</span>
+                      <span data-i18n="les.m.n6">Заметки</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tour-panel" role="tabpanel" id="tour-panel-3" aria-labelledby="tour-tab-3">
+                <div class="scr" aria-hidden="true">
+                  <div class="scr-who"><i class="scr-ava"></i><span><span data-i18n="learn.f.t">Отзыв Даниэля</span><small data-i18n="learn.f.m">После урока 12</small></span></div>
+                  <div class="scr-fix"><s>Yo sabo la respuesta.</s><b>Yo sé la respuesta.</b></div>
+                  <div class="scr-fix"><s>Ayer voy al médico.</s><b>Ayer fui al médico.</b></div>
+                  <div class="scr-note" data-i18n="learn.f.n">Отличное произношение! Повторите прошедшее время — оно будет в домашнем задании.</div>
+                </div>
+              </div>
+              <div class="tour-panel" role="tabpanel" id="tour-panel-4" aria-labelledby="tour-tab-4">
+                <div class="scr" aria-hidden="true">
+                  <div class="scr-top"><b data-i18n="learn.h.t">Домашнее задание</b><span data-i18n="learn.h.m">3 из 5</span></div>
+                  <div class="scr-bar"><i style="width:60%"></i></div>
+                  <span class="scr-q">¿Qué hiciste ayer?</span>
+                  <span class="scr-opt ok">Fui al cine<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+                  <span class="scr-opt">Voy al cine</span>
+                  <span class="scr-opt">Iré al cine</span>
+                  <span class="scr-btn scr-push" data-i18n="learn.h.b">Проверить</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="learn-foot">
+            <a class="btn btn-coral" href="/book/" data-booking data-cta="live-how"><span data-i18n="learn.bt">Записаться на бесплатную консультацию</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section class="section section-grey" id="program" aria-labelledby="program-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="program-title" data-i18n="prog.h2">От первых слов до свободного испанского</h2>
+          <p class="lead" data-i18n="prog.p">Четыре уровня по программе Español Simple. Начинаем с вашего уровня — его определим на консультации, — а темп выбираете вы: один, два или три урока в неделю.</p>
+        </div>
+        <ol class="path reveal">
+          <li class="stop"><span class="stop-code">A1</span><h3 data-i18n="prog.a1h">Первые шаги</h3><p data-i18n="prog.a1">Рассказать о себе и справиться в кафе</p></li>
+          <li class="stop"><span class="stop-code">A2</span><h3 data-i18n="prog.a2h">Разговор на каждый день</h3><p data-i18n="prog.a2">Сходить к врачу или в банк</p></li>
+          <li class="stop"><span class="stop-code">B1</span><h3 data-i18n="prog.b1h">Уверенный разговор</h3><p data-i18n="prog.b1">Смотреть сериалы на испанском с субтитрами</p></li>
+          <li class="stop"><span class="stop-code">B2</span><h3 data-i18n="prog.b2h">Свободный испанский</h3><p data-i18n="prog.b2">Пройти собеседование на испанском</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- LESSON PACKS: prices match the student area (lms/config.js, prices.oneToOne). Change both together. -->
+    <section class="section" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <h2 id="prices-title" data-i18n="pr.h2">Пакеты уроков</h2>
+          <p class="lead" data-i18n="pr.p">Каждый урок — 50 минут один на один с Даниэлем. Чем больше пакет, тем дешевле каждый урок.</p>
+        </div>
+        <div class="price-grid reveal">
+          <article class="price">
+            <h3 data-i18n="pr.n4">4 урока</h3>
+            <p class="price-sub" data-i18n="pr.s4">Попробовать формат</p>
+            <div class="price-amt"><b>$100</b></div>
+            <p class="price-each" data-i18n="pr.e4">$25 за урок</p>
+            <ul class="price-incl">
+              <li data-i18n="pr.i1">Живые уроки по видеосвязи</li>
+              <li data-i18n="pr.i2">Все материалы курса</li>
+              <li data-i18n="pr.i3">Запись на удобное время в кабинете</li>
+            </ul>
+          </article>
+          <article class="price">
+            <h3 data-i18n="pr.n8">8 уроков</h3>
+            <p class="price-sub" data-i18n="pr.s8">Около двух месяцев по уроку в неделю</p>
+            <div class="price-amt"><b>$160</b></div>
+            <p class="price-each" data-i18n="pr.e8">$20 за урок</p>
+            <span class="price-save" data-i18n="pr.v8">Экономия $40</span>
+            <ul class="price-incl">
+              <li data-i18n="pr.i1">Живые уроки по видеосвязи</li>
+              <li data-i18n="pr.i2">Все материалы курса</li>
+              <li data-i18n="pr.i3">Запись на удобное время в кабинете</li>
+            </ul>
+          </article>
+          <article class="price top">
+            <span class="price-flag" data-i18n="pr.best">Выгоднее всего</span>
+            <h3 data-i18n="pr.n16">16 уроков</h3>
+            <p class="price-sub" data-i18n="pr.s16">Для заметного результата</p>
+            <div class="price-amt"><b>$288</b></div>
+            <p class="price-each" data-i18n="pr.e16">$18 за урок</p>
+            <span class="price-save" data-i18n="pr.v16">Экономия $112</span>
+            <ul class="price-incl">
+              <li data-i18n="pr.i1">Живые уроки по видеосвязи</li>
+              <li data-i18n="pr.i2">Все материалы курса</li>
+              <li data-i18n="pr.i3">Запись на удобное время в кабинете</li>
+            </ul>
+          </article>
+        </div>
+        <div class="price-foot reveal">
+          <a class="btn btn-coral" href="/book/" data-booking data-cta="live-prices"><span data-i18n="pr.btn">Сначала — бесплатная консультация</span></a>
+          <p class="price-note" data-i18n="pr.note">Разовая оплата, без подписки. Пакет оплачивается в кабинете ученика после консультации.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DANIEL + FREE CONSULTATION -->
+    <section class="section section-grey" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="about reveal">
+          <div class="about-photo" role="img" aria-label="Даниэль" data-i18n-attr="aria-label:why.photo"></div>
+          <div>
+            <h2 id="why-title" data-i18n="why.h2">Привет, я Даниэль</h2>
+            <p class="about-bio" data-i18n="why.p">Я выучил испанский так, как на нём на самом деле говорят — путешествуя. Колумбия, Коста-Рика, Сальвадор, Мексика, теперь Испания.</p>
+            <p class="about-bio" data-i18n="why.p2">Английский и русский я выучил так же: живя в языке, а не изучая его. Поэтому на уроках мы не зубрим правила, а говорим о том, что важно вам.</p>
+            <p class="about-bio" data-i18n="why.p3">Я помню, каково это — понимать, но не решаться сказать. На уроках с этим можно не спешить: ошибаться, переспрашивать и говорить медленно.</p>
+            <p class="about-sub" data-i18n="why.lived">Где я жил</p>
+            <ol class="route">
+              <li data-i18n="why.co">Колумбия</li>
+              <li data-i18n="why.cr">Коста-Рика</li>
+              <li data-i18n="why.sv">Сальвадор</li>
+              <li data-i18n="why.mx">Мексика</li>
+              <li class="now"><span data-i18n="why.es">Испания</span><small data-i18n="why.now">сейчас</small></li>
+            </ol>
+            <p class="about-sub" data-i18n="why.wrote">Больше 10 лет преподавания · более 5 000 студентов · разработчик учебных программ для</p>
+            <ul class="logos">
+              <li><img class="logo-skyeng" src="/logos/skyeng.png" width="762" height="120" alt="Skyeng" loading="lazy" decoding="async"></li>
+              <li><img class="logo-tripleten" src="/logos/tripleten.png" width="526" height="120" alt="TripleTen" loading="lazy" decoding="async"></li>
+              <li><img class="logo-fliptalk" src="/logos/fliptalk.png" width="237" height="120" alt="FlipTalk" loading="lazy" decoding="async"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="consult reveal" id="booking">
+          <div class="consult-head">
+            <p class="consult-kicker" data-i18n="con.h2">С чего начать?</p>
+            <h3 data-i18n="con.h3">Бесплатная консультация</h3>
+            <span class="badge" data-i18n="con.badge">20 минут · онлайн</span>
+          </div>
+          <ol class="steps">
+            <li><b>1</b><span data-i18n="con.s1">Знакомимся и обсуждаем ваши цели</span></li>
+            <li><b>2</b><span data-i18n="con.s2">Определяем ваш уровень</span></li>
+            <li><b>3</b><span data-i18n="con.s3">Составляем план уроков</span></li>
+          </ol>
+          <div class="consult-cta">
+            <a class="btn btn-coral" href="/book/" data-booking data-cta="live-consult"><span data-i18n="con.btn">Записаться на встречу</span></a>
+            <p class="fine" data-i18n="con.fine">Это не экзамен. Если удобнее, весь разговор пройдёт по-русски.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal" style="max-width:960px;margin-inline:auto;margin-bottom:44px">
+          <h2 id="faq-title" data-i18n="faq.h2">Ответы на популярные вопросы</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary><span data-i18n="faq.q1">Я совсем не говорю по-испански. Можно прийти?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a1">Да. Первые уроки можно вести почти полностью по-русски, а испанского становится больше с каждым занятием.</p></details>
+          <details><summary><span data-i18n="faq.q2">Консультация действительно бесплатная?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a2">Да. Двадцать минут с Даниэлем: знакомимся, определяем уровень и обсуждаем цель. Платить не нужно, и ни к чему не обязывает.</p></details>
+          <details><summary><span data-i18n="faq.q3">Сколько стоят уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a3">От $18 до $25 за 50-минутный урок, в зависимости от пакета: 4 урока — $100, 8 уроков — $160, 16 уроков — $288. Оплата разовая, без подписки.</p></details>
+          <details><summary><span data-i18n="faq.q4">Как часто нужно заниматься?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a4">Как вам удобно. Чаще всего ученики занимаются один–три раза в неделю. Время выбираете сами в кабинете ученика.</p></details>
+          <details><summary><span data-i18n="faq.q5">Где проходят уроки?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a5">Онлайн, по видеосвязи в Google Meet, — из любой страны. Ссылка на урок приходит на почту. Нужны компьютер или телефон и наушники.</p></details>
+          <details><summary><span data-i18n="faq.q6">Можно перенести урок?</span><span class="plus" aria-hidden="true"></span></summary><p data-i18n="faq.a6">Да, в кабинете ученика. Если предупредить заранее, урок вернётся в пакет; срок указан в письме с подтверждением.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing-wrap" aria-labelledby="end-title">
+      <div class="container">
+        <div class="closing reveal">
+          <svg class="c1" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#blob" fill="currentColor"/></svg>
+          <svg class="c2" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#blob2" fill="currentColor"/></svg>
+          <svg class="c3" viewBox="0 0 100 100" aria-hidden="true"><use href="#star" fill="currentColor"/></svg>
+          <svg class="c4" viewBox="0 0 100 100" aria-hidden="true"><use href="#star" fill="currentColor"/></svg>
+          <h2 id="end-title" data-i18n="end.h2">Начните с бесплатной консультации</h2>
+          <p data-i18n="end.p">Двадцать минут, чтобы познакомиться, определить ваш уровень и понять, подходят ли вам индивидуальные уроки.</p>
+          <a class="btn btn-coral" href="/book/" data-booking data-cta="live-footer"><span data-i18n="end.btn">Записаться на консультацию</span></a>
+          <div class="note-line" data-i18n="end.note">Бесплатно · онлайн · можно по-русски</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" style="margin-top:0">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#main" data-i18n-attr="aria-label:foot.top" aria-label="Вернуться наверх"><span class="brand-mark" aria-hidden="true">¡</span><span><b>Español</b> Simple</span></a>
+        <div class="footer-links">
+          <a href="/" data-i18n="foot.course">Онлайн-курс</a>
+          <a href="/placement-test/" data-i18n="foot.test">Тест уровня</a>
+          <a href="/placement-game/" data-i18n="foot.game">Игра на слова</a>
+          <a href="/speaking/" data-i18n="foot.speak">Проверка речи</a>
+          <a href="/speaking-club/?cta=live-footer" data-i18n="foot.club">Разговорный клуб</a>
+          <a href="/privacy/" data-i18n="foot.privacy">Конфиденциальность</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="foot.small">Учитесь. Практикуйтесь. Говорите. · Онлайн-курс или уроки с преподавателем</span>
+        <span>© 2026 Español Simple</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta"><a class="btn btn-coral" href="/book/" data-booking data-cta="live-mobile-sticky"><span data-i18n="cta.mobile">Бесплатная консультация</span></a></div>
+  <script>
+    'use strict';
+    // English text for every element tagged data-i18n / data-i18n-attr. The Russian stays in the HTML.
+    const I18N_EN = {
+"meta.title": "One-to-one Spanish lessons with Daniel — Español Simple",
+"meta.desc": "Live one-to-one Spanish lessons by video with Daniel, built around your goal: moving abroad, work or travel. 50-minute lessons from $18. Free 20-minute consultation.",
+"skip": "Skip to content",
+"nav.aria": "Main navigation",
+"brand.aria": "Home — Español Simple",
+"nav.course": "Online course",
+"nav.test": "Level test",
+"nav.club": "Speaking club",
+"nav.login": "Log in",
+"nav.book": "Free consultation",
+"nav.bookShort": "Book",
+"hero.tag": "<span>Learn.</span> <span>Practice.</span> <span>Speak.</span>",
+"hero.h1": "One-to-one Spanish lessons <em>with Daniel</em>",
+"hero.sub": "Live video lessons, just you and me, built around your goal: moving abroad, work or travel. You do most of the talking; I guide, correct and explain in English or Russian when you need it.",
+"hero.btn": "Book a free consultation",
+"hero.meta": "<b>20 minutes</b> · online · free",
+"hero.alt": "A video lesson: a student and Daniel on a call, with grammar progress and speaking time beside them — the student speaks for 70% of the lesson",
+"hero.learner": "Student",
+"hero.tutor": "Daniel",
+"hero.w1": "Grammar",
+"hero.w2": "Speaking time",
+"hero.w2a": "You",
+"hero.w2b": "Daniel",
+"who.h2": "Sound familiar?",
+"who.p": "These are the things people bring to me most often — and how one-to-one lessons answer them.",
+"who.c1": "You’ve moved and need Spanish now",
+"who.c1p": "We start with your situations: the doctor, the landlord, the bank, the paperwork. Each lesson covers what you’ll need this week.",
+"who.c2": "You know the grammar but freeze when you have to speak",
+"who.c2p": "In the lesson, you do most of the talking. We go over mistakes calmly, without “stop, do it again” — and the fear slowly goes.",
+"who.c3": "Native speakers talk too fast",
+"who.c3p": "Every week you talk with a native speaker at natural speed, and learn to follow, ask again and answer.",
+"who.c4": "Studying on your own isn’t working",
+"who.c4p": "The lesson is in your calendar, your teacher remembers where you left off and plans the next step. So you move forward every week.",
+"rev.h2": "What changes when you start speaking",
+"rev.p": "Three students who began from zero and now handle real life in Spanish.",
+"rev.stars": "Rated 5 out of 5",
+"rev.more": "Read more",
+"rev1.n": "Lidia",
+"rev1.c": "Saint Petersburg",
+"rev1.h": "I definitely recommend the platform to anyone who wants to really communicate!",
+"rev1.q": "I moved to Bilbao with almost zero Spanish. Now I can calmly go to the clinic, explain myself at the supermarket and keep up a conversation.",
+"rev1.p1": "I really enjoyed studying on the platform. I moved to Spain, to Bilbao, with almost no Spanish. Thanks to the lessons, I can now go to the clinic, explain myself at the supermarket, pop into small local shops and keep up a conversation. For me that’s a very real result and, above all, much more confidence in everyday life.",
+"rev1.p2": "I also want to mention the teaching approach. The lessons are well adapted to my pace: we don’t move on to a new topic until the previous one has stuck. And review is woven naturally into conversation, so you don’t even notice how you keep using the words and structures you’ve learned.",
+"rev2.n": "Vanya",
+"rev2.c": "Valencia",
+"rev2.h": "I stopped being afraid of saying something wrong.",
+"rev2.q": "A Spanish lyceum, grammar, rules — I knew the theory well. But in conversation I still went quiet.",
+"rev2.p2": "On the platform we didn’t work from a textbook but through conversation. We went over mistakes calmly, without “stop, do it again” — and little by little I stopped being afraid of saying something wrong.",
+"rev2.p3": "Now I speak more confidently and, most importantly, without freezing up inside. The barrier hasn’t completely gone, but it no longer stops me from speaking.",
+"rev3.n": "Elena",
+"rev3.c": "Moscow",
+"rev3.h": "I still get nervous, but now I speak — and that’s a big step.",
+"rev3.q": "I was very shy and nervous: I thought I’d say something wrong and it would show. Before the first lesson I thought I wouldn’t even have enough words to introduce myself.",
+"rev3.p2": "The platform eased that tension right from the start — it was fine to make mistakes, ask again and speak slowly. Gradually I stopped worrying about looking silly and started speaking on my own instead of waiting for a hint.",
+"les.h2": "How the lessons work",
+"les.p": "50 minutes by video, one to one. The program adapts to your goal, and between lessons you have everything you need so nothing gets forgotten.",
+"les.tag": "Works for complete beginners too",
+"fmt.t.h": "One-to-one lessons with a teacher",
+"fmt.t.p": "Live lessons with Daniel at times that suit you, with all the attention on you.",
+"learn.s1": "Your course",
+"learn.d1": "Your whole course, level by level and unit by unit: you see what’s done, how much is left and what’s next.",
+"learn.s2": "Live lesson",
+"learn.d2": "A video lesson with Daniel: the materials are on screen, and you do most of the talking.",
+"learn.s3": "Feedback",
+"learn.d3": "After the lesson, Daniel sends corrections and tips: what went well and what to review.",
+"learn.s4": "Homework",
+"learn.d4": "Short exercises to lock in the topic before the next lesson.",
+"learn.again": "And again, every week",
+"learn.c.t": "Your course",
+"learn.c.p": "of the course complete",
+"learn.c.go": "Continue",
+"les.m.title": "Lesson 12 · At the pharmacy",
+"les.m.live": "Live",
+"les.m.hint": "Pick the phrase",
+"les.m.tutor": "Daniel",
+"les.m.you": "You",
+"les.m.nav": "Sections",
+"les.m.n1": "Warm-up",
+"les.m.n2": "New words",
+"les.m.n5": "Practice",
+"les.m.n6": "Notes",
+"learn.f.t": "Daniel’s feedback",
+"learn.f.m": "After lesson 12",
+"learn.f.n": "Great pronunciation! Review the past tense — it’s in your homework.",
+"learn.h.t": "Homework",
+"learn.h.m": "3 of 5",
+"learn.h.b": "Check",
+"learn.bt": "Book a free consultation",
+"prog.h2": "From your first words to fluent Spanish",
+"prog.p": "Four levels, following the Español Simple program. We start at your level — we’ll find it in the consultation — and you set the pace: one, two or three lessons a week.",
+"prog.a1h": "First steps",
+"prog.a1": "Talk about yourself and get by in a café",
+"prog.a2h": "Everyday conversations",
+"prog.a2": "Handle the doctor or the bank",
+"prog.b1h": "Confident conversation",
+"prog.b1": "Watch Spanish series with subtitles",
+"prog.b2h": "Fluent Spanish",
+"prog.b2": "Do a job interview in Spanish",
+"pr.h2": "Lesson packs",
+"pr.p": "Every lesson is 50 minutes, one to one with Daniel. The bigger the pack, the less each lesson costs.",
+"pr.n4": "4 lessons",
+"pr.s4": "Try the format",
+"pr.e4": "$25 per lesson",
+"pr.n8": "8 lessons",
+"pr.s8": "About two months at one lesson a week",
+"pr.e8": "$20 per lesson",
+"pr.v8": "Save $40",
+"pr.n16": "16 lessons",
+"pr.s16": "For results you can feel",
+"pr.e16": "$18 per lesson",
+"pr.v16": "Save $112",
+"pr.best": "Best value",
+"pr.i1": "Live video lessons",
+"pr.i2": "All the course materials",
+"pr.i3": "Book times that suit you in the student area",
+"pr.btn": "Start with a free consultation",
+"pr.note": "One-time payment, no subscription. You pay for your pack in the student area after the consultation.",
+"why.h2": "Hi, I’m Daniel",
+"why.photo": "Daniel",
+"why.p": "I learned Spanish the way it's actually spoken — by travelling. Colombia, Costa Rica, El Salvador, Mexico, and now Spain.",
+"why.p2": "I learned English and Russian the same way: living in the language, not studying it. That’s why in our lessons we don’t drill rules — we talk about what matters to you.",
+"why.p3": "I remember what it’s like to understand but not dare to speak. In our lessons there’s no rush: you can make mistakes, ask again and speak slowly.",
+"why.lived": "Where I’ve lived",
+"why.co": "Colombia",
+"why.cr": "Costa Rica",
+"why.sv": "El Salvador",
+"why.mx": "Mexico",
+"why.es": "Spain",
+"why.now": "now",
+"why.wrote": "10+ years teaching · 5,000+ students · curriculum developer for",
+"con.h2": "Where to start?",
+"con.h3": "Free consultation",
+"con.badge": "20 minutes · online",
+"con.s1": "We get to know each other and talk about your goals",
+"con.s2": "We find your level",
+"con.s3": "We plan your lessons",
+"con.btn": "Book a free chat",
+"con.fine": "It’s not an exam. If you prefer, we can talk entirely in English.",
+"faq.h2": "Answers to common questions",
+"faq.q1": "I don’t speak any Spanish at all. Can I still join?",
+"faq.a1": "Yes. The first lessons can be almost entirely in English or Russian, and there’s more Spanish in every lesson.",
+"faq.q2": "Is the consultation really free?",
+"faq.a2": "Yes. Twenty minutes with Daniel: we get to know each other, check your level and talk about your goal. Nothing to pay, and no commitment.",
+"faq.q3": "How much do the lessons cost?",
+"faq.a3": "$18 to $25 per 50-minute lesson, depending on the pack: 4 lessons for $100, 8 lessons for $160, 16 lessons for $288. One-time payment, no subscription.",
+"faq.q4": "How often should I have lessons?",
+"faq.a4": "Whatever suits you. Most students have one to three lessons a week. You pick the times yourself in the student area.",
+"faq.q5": "Where do the lessons take place?",
+"faq.a5": "Online, by video on Google Meet, from any country. The link comes by email. All you need is a computer or phone and headphones.",
+"faq.q6": "Can I move a lesson?",
+"faq.a6": "Yes, in the student area. If you let us know in time, the lesson goes back to your pack; the deadline is in your confirmation email.",
+"end.h2": "Start with a free consultation",
+"end.p": "Twenty minutes to get to know each other, find your level and see whether one-to-one lessons are right for you.",
+"end.btn": "Book a consultation",
+"end.note": "Free · online · in English or Russian",
+"foot.top": "Back to top",
+"foot.course": "Online course",
+"foot.test": "Level test",
+"foot.game": "Vocabulary game",
+"foot.speak": "Speaking check",
+"foot.club": "Speaking club",
+"foot.privacy": "Privacy",
+"foot.small": "Learn. Practice. Speak. · Online course or lessons with a teacher",
+"cta.mobile": "Free consultation"
+    };
+    (function () {
+      const RU = new Map();
+      const els = [...document.querySelectorAll('[data-i18n]')];
+      const attrEls = [...document.querySelectorAll('[data-i18n-attr]')];
+      els.forEach((el) => RU.set(el, el.innerHTML));
+      attrEls.forEach((el) => el.dataset.i18nAttr.split(';').forEach((pair) => {
+        const [name] = pair.split(':'); RU.set(el.tagName + name + pair + attrEls.indexOf(el), el.getAttribute(name));
+      }));
+      function apply(lang) {
+        els.forEach((el) => { const v = lang === 'en' ? I18N_EN[el.dataset.i18n] : RU.get(el); if (v != null) el.innerHTML = v; });
+        attrEls.forEach((el) => el.dataset.i18nAttr.split(';').forEach((pair) => {
+          const [name, key] = pair.split(':');
+          const v = lang === 'en' ? I18N_EN[key] : RU.get(el.tagName + name + pair + attrEls.indexOf(el)); if (v != null) el.setAttribute(name, v);
+        }));
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-setlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setlang === lang)));
+        window.SITE_LANG = lang;
+        /* The student area is on another domain, so it can't read the saved choice: pass it in the link. */
+        document.querySelectorAll('[data-login]').forEach((a) => { a.href = 'https://app.espanolsimple.online/?lang=' + lang; });
+        document.querySelectorAll('[data-signup]').forEach((a) => { a.href = 'https://app.espanolsimple.online/?lang=' + lang + '&signup=1'; });
+        /* A sign-up link inside a study-track card also says which track was picked, so the student area can preselect it. */
+        document.querySelectorAll('[data-signup-track]').forEach((a) => { a.href = 'https://app.espanolsimple.online/?lang=' + lang + '&signup=1&track=' + encodeURIComponent(a.dataset.signupTrack); });
+      }
+      apply(window.SITE_LANG === 'ru' ? 'ru' : 'en');
+      document.documentElement.classList.remove('i18n-wait');
+      document.querySelectorAll('[data-setlang]').forEach((b) => b.addEventListener('click', () => {
+        try { localStorage.setItem('lang', b.dataset.setlang); } catch (e) {}
+        apply(b.dataset.setlang);
+      }));
+    })();
+  </script>
+  <script>
+    /* "How learning works" tour: steps advance every 6 s while the block is on screen; hovering or focusing pauses;
+       clicking a step shows it and stops the automatic changes. No automatic changes for reduced-motion users. */
+    (() => {
+      document.querySelectorAll('.tour').forEach((tour) => {
+      const tabs = [...tour.querySelectorAll('[role="tab"]')];
+      const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+      let current = 0;
+      const show = (i, focus) => {
+        current = (i + tabs.length) % tabs.length;
+        tabs.forEach((t, k) => { const on = k === current; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].classList.toggle('on', on); });
+        // restart the timer bar on the newly selected step
+        const bar = tabs[current].querySelector('.tour-timer i');
+        if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+        if (focus) tabs[current].focus();
+      };
+      const stopAuto = () => tour.classList.remove('auto');
+      tabs.forEach((t, k) => {
+        t.addEventListener('click', () => { stopAuto(); show(k); });
+        t.querySelector('.tour-timer i').addEventListener('animationend', () => { if (tour.classList.contains('auto')) show(current + 1); });
+      });
+      tour.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        if (e.key in keys) { e.preventDefault(); stopAuto(); show(current + keys[e.key], true); }
+        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); stopAuto(); show(e.key === 'Home' ? 0 : tabs.length - 1, true); }
+      });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // this tour only
+      tour.classList.add('auto');
+      tour.addEventListener('mouseenter', () => tour.classList.add('hold'));
+      tour.addEventListener('mouseleave', () => tour.classList.remove('hold'));
+      tour.addEventListener('focusin', () => tour.classList.add('hold'));
+      tour.addEventListener('focusout', () => tour.classList.remove('hold'));
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => entries.forEach((e) => tour.classList.toggle('running', e.isIntersecting)), { threshold: 0.35 }).observe(tour);
+      } else tour.classList.add('running');
+      });
+    })();
+  </script>
+  <script>
+    'use strict';
+    // Our booking page. Campaign tags from the page URL and the button's position go with it,
+    // so each booking records where it came from.
+    const BOOKING_URL = '/book/';
+    const campaignParameters = new URLSearchParams(window.location.search);
+    const bookingHref = (cta, embed) => {
+      const u = new URL(BOOKING_URL, window.location.href);
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+        if (campaignParameters.has(key)) u.searchParams.set(key, campaignParameters.get(key));
+      }
+      if (cta) u.searchParams.set('cta', cta);
+      u.searchParams.set('lang', window.SITE_LANG === 'en' ? 'en' : 'ru');
+      if (embed) u.searchParams.set('embed', '1');
+      return u.pathname + u.search;
+    };
+    // The booking page opens in a full-screen panel, so visitors never leave the landing page.
+    let bookingPanel = null;
+    const openBooking = (cta) => {
+      if (!bookingPanel) {
+        bookingPanel = document.createElement('dialog');
+        bookingPanel.className = 'booking-panel';
+        bookingPanel.addEventListener('close', () => { bookingPanel.querySelector('iframe').src = 'about:blank'; document.documentElement.classList.remove('booking-open'); });
+        bookingPanel.addEventListener('click', (e) => { if (e.target === bookingPanel) bookingPanel.close(); });
+        bookingPanel.innerHTML = '<iframe title="Booking"></iframe>';
+        document.body.appendChild(bookingPanel);
+        window.addEventListener('message', (e) => { if (e.origin === window.location.origin && e.data && e.data.type === 'booking-close') bookingPanel.close(); });
+      }
+      bookingPanel.querySelector('iframe').title = window.SITE_LANG === 'en' ? 'Book a free consultation' : 'Запись на бесплатную консультацию';
+      bookingPanel.querySelector('iframe').src = bookingHref(cta, true);
+      document.documentElement.classList.add('booking-open');
+      bookingPanel.showModal();
+    };
+    document.querySelectorAll('[data-booking]').forEach((link) => {
+      link.href = bookingHref(link.dataset.cta, false);
+      link.addEventListener('click', (e) => {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'calendar_click', { position: link.dataset.cta, language: window.SITE_LANG, page_version: 'live-lessons' });
+        }
+        // Same VK Ads pixel and goal as the main page.
+        if (window._tmr) {
+          window._tmr.push({ id: '3812030', type: 'reachGoal', goal: 'booking_click' });
+        }
+        // A normal click opens the panel; Ctrl/⌘-click or a middle click still opens the page in a new tab.
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || typeof HTMLDialogElement !== 'function') return;
+        e.preventDefault();
+        openBooking(link.dataset.cta);
+      });
+    });
+
+    // Signup CTAs get their own conversion event. Create a "signup_click" goal in
+    // VK Ads (and keep it in sync with the gtag event name below) or the event is dropped.
+    document.querySelectorAll('[data-signup],[data-signup-track]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const position = link.dataset.signupTrack || link.dataset.cta || 'header';
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'signup_click', { position, language: window.SITE_LANG, page_version: 'live-lessons' });
+        }
+        if (window._tmr) {
+          window._tmr.push({ id: '3812030', type: 'reachGoal', goal: 'signup_click' });
+        }
+      });
+    });
+
+    // Header gets a hairline once the page scrolls.
+    const header = document.querySelector('.site-header');
+    // Mobile sticky CTA appears once the hero button is out of view.
+    const stickyCta = document.querySelector('.mobile-cta');
+    const heroCta = document.querySelector('.hero-actions');
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+      if (stickyCta && heroCta) stickyCta.classList.toggle('is-on', heroCta.getBoundingClientRect().bottom < 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    // Fade blocks in as they scroll into view.
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>
