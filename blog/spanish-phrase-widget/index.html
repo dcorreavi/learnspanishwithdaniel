@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>
+/* Language: ?lang= wins, then a saved choice, then Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh. */
+(function(){var l=new URLSearchParams(location.search).get('lang');
+  if(l!=='ru'&&l!=='en'){try{l=localStorage.getItem('lang')}catch(e){}}
+  if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}
+  document.documentElement.lang=l;document.title=l==='en'?'Make a Spanish phrase-of-the-day widget (prompt) · Español Simple':'Виджет «Испанская фраза дня» (готовый промпт) · Español Simple'})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Make a Spanish phrase-of-the-day widget (prompt) · Español Simple</title>
+<meta name="description" content="A prompt you can personalise to build a Spanish phrase-of-the-day widget for your phone's home screen with Claude, and how to add it in a minute.">
+<meta property="og:title" content="Make a Spanish phrase-of-the-day widget">
+<meta property="og:description" content="Copy the prompt, paste it into Claude, add the widget to your home screen. A new real-life Spanish phrase every day.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://espanolsimple.online/blog/spanish-phrase-widget/">
+<meta property="og:image" content="https://espanolsimple.online/social-preview.jpg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- BLOG POST: the prompt behind the "Spanish phrase-of-the-day widget" reel (Dec 2026).
+     The reel's pinned comment links here. Both languages are in the page; the one that doesn't match <html lang> is hidden.
+     If you change the prompt, change it in both languages. -->
+<style>
+:root{--blue:#3B2BF5;--ink:#0E0E12;--muted:#555A66;--line:#E3E5EA;--grey:#F3F4F6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=en] .ru,html[lang=ru] .en{display:none}
+a{color:var(--blue)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 20px 72px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:17px}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:22px;transform:rotate(-6deg)}
+.lang-switch{display:inline-flex;padding:3px;border-radius:100px;background:var(--grey)}
+.lang-switch a{min-width:38px;padding:6px 8px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-decoration:none;text-align:center}
+html[lang=en] .lang-switch [hreflang=en],html[lang=ru] .lang-switch [hreflang=ru]{background:var(--ink);color:#fff}
+.crumb{margin:0 0 10px;font-size:14px;color:var(--muted)}.crumb a{color:var(--muted)}
+h1{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.12;letter-spacing:-.02em}
+.lede{margin:14px 0 0;font-size:19px;color:#2a2c33}
+.upd{margin:10px 0 0;color:var(--muted);font-size:15px}
+h2{margin:40px 0 10px;font-size:22px;letter-spacing:-.01em}
+p,li{color:#2a2c33}
+ol,ul{padding-left:22px}li{margin:6px 0}
+figure{margin:28px auto 0;max-width:340px}
+figure img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 12px 30px rgba(14,14,18,.14)}
+figcaption{margin-top:10px;text-align:center;font-size:14px;color:var(--muted)}
+.prompt{position:relative;margin:14px 0 0;border:1px solid var(--line);border-radius:18px;background:var(--grey)}
+.prompt pre{margin:0;padding:20px 20px 22px;white-space:pre-wrap;word-wrap:break-word;font:15px/1.6 "Onest",system-ui,sans-serif;color:var(--ink)}
+.copy{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:12px 20px;border:0;border-radius:100px;background:var(--blue);color:#fff;font:600 16px "Onest",system-ui,sans-serif;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+.note{margin-top:14px;font-size:15px;color:var(--muted)}
+.cta{margin-top:44px;padding:24px;border-radius:20px;background:var(--ink);color:#fff}
+.cta p{color:#d9dbe3;margin:6px 0 16px}
+.cta a.btn{display:inline-block;padding:12px 20px;border-radius:100px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none}
+.back{margin-top:44px;font-size:15px}
+.need{margin:22px 0 0;padding:14px 18px;border-radius:14px;background:#FFF6E5;border:1px solid #F3DDB0;font-size:16px;color:#3a2f12}
+.pick{display:grid;gap:12px;margin:14px 0 0}
+.pick label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.pick select,.pick input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:16px "Onest",system-ui,sans-serif;color:var(--ink)}
+.prompt b{font-weight:600;color:var(--blue)}
+@media(min-width:640px){.pick{grid-template-columns:1fr 1fr}.pick .wide{grid-column:1/-1}}
+</style>
+<link rel="canonical" href="https://espanolsimple.online/blog/spanish-phrase-widget/"></head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">¡</span><span><b>Español</b> Simple</span></a>
+    <div class="lang-switch" role="group" aria-label="Язык / Language"><a href="?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a><a href="?lang=ru" hreflang="ru" lang="ru" onclick="try{localStorage.setItem('lang','ru')}catch(e){}">RU</a></div>
+  </header>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <main class="en" lang="en">
+    <p class="crumb"><a href="/blog/">Blog</a></p>
+    <h1>Make your own Spanish phrase-of-the-day widget</h1>
+    <p class="lede">One real-life Spanish phrase on your home screen every day, with the meaning, how to say it and what people might answer. Here's the prompt I made for it. Set your level and goal, copy it, paste it into Claude, and you're done.</p>
+    <p class="upd">Daniel · 15 December 2026</p>
+
+    <figure>
+      <img src="widget.jpg" width="500" height="735" alt="The widget on an iPhone home screen: ¿Me pone un café, por favor? (Could I get a coffee, please?) with the pronunciation, a likely reply and the next phrases">
+      <figcaption>Day 1: ordering a coffee in Spain.</figcaption>
+    </figure>
+
+    <p class="need"><b>What you need:</b> a paid Claude subscription (widgets aren't on the free plan) and the latest Claude app on your phone.</p>
+
+    <h2>1. Make it yours</h2>
+    <p>Pick your level, your goal and the Spanish you want. The prompt below updates as you choose.</p>
+    <div class="pick" data-lang="en">
+      <label>My level<select data-k="level">
+        <option>complete beginner (A1)</option><option selected>beginner (A2)</option><option>intermediate (B1)</option><option>upper intermediate (B2)</option><option>advanced (C1)</option></select></label>
+      <label>The Spanish I want<select data-k="variety">
+        <option selected>Spain Spanish</option><option>Mexican Spanish</option><option>Colombian Spanish</option><option>Argentinian Spanish</option><option>general Latin American Spanish</option></select></label>
+      <label class="wide">My goal<select data-k="goal">
+        <option selected>travelling and getting around on holiday</option><option>moving to and living in a Spanish-speaking country</option><option>speaking Spanish at work</option><option>chatting with friends, family or a partner</option><option>understanding films, series and music</option></select></label>
+      <label class="wide">Or write your own goal (optional)<input data-k="own" type="text" maxlength="160" placeholder="e.g. ordering food and making friends in Madrid"></label>
+    </div>
+
+    <h2>2. Copy the prompt</h2>
+    <div class="prompt"><pre id="prompt-en">Make me a home screen widget called "Spanish Phrase a Day" that teaches me one real-life Spanish phrase every day.
+
+About me:
+- My level: <b data-v="level">beginner (A2)</b>.
+- My goal: <b data-v="goal">travelling and getting around on holiday</b>.
+- The Spanish I want: <b data-v="variety">Spain Spanish</b>.
+
+What the widget does:
+- Each day it shows one phrase picked for my goal and level, with the English meaning and a simple pronunciation guide.
+- It adds a "You might hear back" line with a reply people often give, and its meaning.
+- A button hides or shows the meaning, so I can test myself.
+- It shows the next few phrases coming up, with their day numbers.
+- Design: the phrase sits in a cobalt-blue box like a Spanish street-name plaque, on a dark background. Make small, medium and large sizes.
+- Tapping the widget opens a lesson page with a one-line culture tip, a quick multiple-choice quiz, an "I've learned this" button, my day streak and a list of the phrases I've learned so far.
+- It moves to a new phrase at midnight and works offline with no settings.</pre></div>
+    <button class="copy" type="button" data-copy="prompt-en" data-done="Copied ✓">Copy the prompt</button>
+
+    <h2>3. Add it to your phone</h2>
+    <ol>
+      <li>Open the Claude app, start a new chat and paste the prompt.</li>
+      <li>Claude builds the widget and shows you a preview. Ask for any changes you like: colours, topics, how hard the phrases are.</li>
+      <li>Touch and hold your home screen, tap <b>Edit</b>, then <b>Add Widget</b>.</li>
+      <li>Search for <b>Claude</b>, choose the <b>Widgets</b> widget and pick a size.</li>
+      <li>Touch and hold the new widget, tap <b>Edit Widget</b> and choose <b>Spanish Phrase a Day</b>.</li>
+    </ol>
+    <p class="note">If you don't see "Widgets" in the list, update the Claude app first.</p>
+
+    <div class="cta">
+      <b>Want to know your Spanish level?</b>
+      <p>Play Palabra, the free level game.</p>
+      <a class="btn" href="/placement-game/">Find my level</a>
+    </div>
+    <p class="back"><a href="/">← Back to the site</a></p>
+  </main>
+
+  <!-- ===================== RUSSIAN ===================== -->
+  <main class="ru" lang="ru">
+    <p class="crumb"><a href="/blog/">Блог</a></p>
+    <h1>Виджет «Испанская фраза дня» на экран телефона</h1>
+    <p class="lede">Каждый день — одна живая фраза на испанском прямо на экране «Домой»: перевод, произношение и что вам могут ответить. Вот промпт, который я для этого сделал. Выберите уровень и цель, скопируйте, вставьте в Claude — и готово.</p>
+    <p class="upd">Даниэль · 15 декабря 2026</p>
+
+    <figure>
+      <img src="widget.jpg" width="500" height="735" alt="Виджет на экране iPhone: ¿Me pone un café, por favor? (Можно мне кофе?) с произношением, возможным ответом и следующими фразами">
+      <figcaption>День 1: заказываем кофе в Испании.</figcaption>
+    </figure>
+
+    <p class="need"><b>Что понадобится:</b> платная подписка Claude (на бесплатном тарифе виджетов нет) и свежая версия приложения Claude на телефоне.</p>
+
+    <h2>1. Настройте под себя</h2>
+    <p>Выберите уровень, цель и какой испанский вам нужен. Промпт ниже меняется сам.</p>
+    <div class="pick" data-lang="ru">
+      <label>Мой уровень<select data-k="level">
+        <option>с нуля (A1)</option><option selected>начальный (A2)</option><option>средний (B1)</option><option>выше среднего (B2)</option><option>продвинутый (C1)</option></select></label>
+      <label>Какой испанский<select data-k="variety">
+        <option selected>как в Испании</option><option>как в Мексике</option><option>как в Колумбии</option><option>как в Аргентине</option><option>общий латиноамериканский</option></select></label>
+      <label class="wide">Моя цель<select data-k="goal">
+        <option selected>путешествовать и ориентироваться в отпуске</option><option>переехать и жить в испаноязычной стране</option><option>говорить по-испански на работе</option><option>общаться с друзьями, семьёй или партнёром</option><option>понимать фильмы, сериалы и музыку</option></select></label>
+      <label class="wide">Или напишите свою цель (по желанию)<input data-k="own" type="text" maxlength="160" placeholder="например: заказывать еду и заводить друзей в Мадриде"></label>
+    </div>
+
+    <h2>2. Скопируйте промпт</h2>
+    <div class="prompt"><pre id="prompt-ru">Сделай виджет для экрана «Домой» под названием «Испанская фраза дня», который каждый день учит меня одной живой фразе на испанском.
+
+Обо мне:
+- Мой уровень: <b data-v="level">начальный (A2)</b>.
+- Моя цель: <b data-v="goal">путешествовать и ориентироваться в отпуске</b>.
+- Какой испанский мне нужен: <b data-v="variety">как в Испании</b>.
+
+Что делает виджет:
+- Каждый день показывает одну фразу под мою цель и уровень, с переводом на русский и простой подсказкой, как её произносить.
+- Добавляет строку «Вам могут ответить» с частым ответом и его переводом.
+- Кнопка скрывает и показывает перевод, чтобы я мог проверить себя.
+- Показывает несколько следующих фраз с номерами дней.
+- Дизайн: фраза в ярко-синей табличке, как испанская табличка с названием улицы, на тёмном фоне. Сделай маленький, средний и большой размеры.
+- Когда я нажимаю на виджет, открывается страница урока: короткий культурный совет, быстрый тест с вариантами ответа, кнопка «Я это выучил», мой стрик по дням и список выученных фраз.
+- Новая фраза появляется в полночь, всё работает без интернета и без настроек.</pre></div>
+    <button class="copy" type="button" data-copy="prompt-ru" data-done="Скопировано ✓">Скопировать промпт</button>
+
+    <h2>3. Добавьте виджет на телефон</h2>
+    <ol>
+      <li>Откройте приложение Claude, начните новый чат и вставьте промпт.</li>
+      <li>Claude соберёт виджет и покажет превью. Попросите изменить что угодно: цвета, темы, сложность фраз.</li>
+      <li>Нажмите и удерживайте экран «Домой», нажмите <b>Изменить</b>, затем <b>Добавить виджет</b>.</li>
+      <li>Найдите <b>Claude</b>, выберите виджет <b>Widgets</b> и размер.</li>
+      <li>Нажмите и удерживайте новый виджет, нажмите <b>Изменить виджет</b> и выберите <b>Spanish Phrase a Day</b>.</li>
+    </ol>
+    <p class="note">Если в списке нет «Widgets», сначала обновите приложение Claude.</p>
+
+    <div class="cta">
+      <b>Хотите узнать свой уровень испанского?</b>
+      <p>Сыграйте в Palabra — бесплатную игру на определение уровня.</p>
+      <a class="btn" href="/placement-game/">Узнать уровень</a>
+    </div>
+    <p class="back"><a href="/">← Вернуться на сайт</a></p>
+  </main>
+</div>
+<script>
+/* Personalise the prompt: each select/input fills the matching <b data-v> in the same language's prompt. */
+document.querySelectorAll('.pick').forEach(function(box){
+  var pre=document.getElementById('prompt-'+box.dataset.lang);
+  function upd(){
+    var v={};box.querySelectorAll('[data-k]').forEach(function(el){v[el.dataset.k]=el.value.trim()});
+    if(v.own)v.goal=v.own;
+    pre.querySelectorAll('[data-v]').forEach(function(b){b.textContent=v[b.dataset.v]});
+  }
+  box.addEventListener('input',upd);box.addEventListener('change',upd);upd();
+});
+document.querySelectorAll('.copy').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).textContent;
+    function done(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=label},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+    function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+  });
+});
+</script>
+</body>
+</html>
