@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>
+/* Language: ?lang= wins, then a saved choice, then Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh. */
+(function(){var l=new URLSearchParams(location.search).get('lang');
+  if(l!=='ru'&&l!=='en'){try{l=localStorage.getItem('lang')}catch(e){}}
+  if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}
+  document.documentElement.lang=l;document.title=l==='en'?'Blog · Español Simple':'Блог · Español Simple'})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Blog · Español Simple</title>
+<meta name="description" content="Free tools, prompts and tips for learning real Spanish, from Daniel at Español Simple.">
+<meta property="og:title" content="Blog · Español Simple">
+<meta property="og:description" content="Free tools, prompts and tips for learning real Spanish.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://espanolsimple.online/blog/">
+<meta property="og:image" content="https://espanolsimple.online/social-preview.jpg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- BLOG INDEX: newest post first. Add each new post here in both languages, and to sitemap.xml. -->
+<style>
+:root{--blue:#3B2BF5;--ink:#0E0E12;--muted:#555A66;--line:#E3E5EA;--grey:#F3F4F6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=en] .ru,html[lang=ru] .en{display:none}
+a{color:var(--blue)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 20px 72px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:17px}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:22px;transform:rotate(-6deg)}
+.lang-switch{display:inline-flex;padding:3px;border-radius:100px;background:var(--grey)}
+.lang-switch a{min-width:38px;padding:6px 8px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-decoration:none;text-align:center}
+html[lang=en] .lang-switch [hreflang=en],html[lang=ru] .lang-switch [hreflang=ru]{background:var(--ink);color:#fff}
+.crumb{margin:0 0 10px;font-size:14px;color:var(--muted)}.crumb a{color:var(--muted)}
+h1{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.12;letter-spacing:-.02em}
+.lede{margin:14px 0 0;font-size:19px;color:#2a2c33}
+.upd{margin:10px 0 0;color:var(--muted);font-size:15px}
+h2{margin:40px 0 10px;font-size:22px;letter-spacing:-.01em}
+p,li{color:#2a2c33}
+ol,ul{padding-left:22px}li{margin:6px 0}
+figure{margin:28px auto 0;max-width:340px}
+figure img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 12px 30px rgba(14,14,18,.14)}
+figcaption{margin-top:10px;text-align:center;font-size:14px;color:var(--muted)}
+.prompt{position:relative;margin:14px 0 0;border:1px solid var(--line);border-radius:18px;background:var(--grey)}
+.prompt pre{margin:0;padding:20px 20px 22px;white-space:pre-wrap;word-wrap:break-word;font:15px/1.6 "Onest",system-ui,sans-serif;color:var(--ink)}
+.copy{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:12px 20px;border:0;border-radius:100px;background:var(--blue);color:#fff;font:600 16px "Onest",system-ui,sans-serif;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+.note{margin-top:14px;font-size:15px;color:var(--muted)}
+.cta{margin-top:44px;padding:24px;border-radius:20px;background:var(--ink);color:#fff}
+.cta p{color:#d9dbe3;margin:6px 0 16px}
+.cta a.btn{display:inline-block;padding:12px 20px;border-radius:100px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none}
+.back{margin-top:44px;font-size:15px}
+.post{display:block;margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink)}
+.post:hover{border-color:var(--blue)}
+.post h2{margin:0 0 6px;font-size:21px}
+.post p{margin:0;color:var(--muted);font-size:16px}
+.post .date{margin-top:10px;font-size:14px}
+</style>
+<link rel="canonical" href="https://espanolsimple.online/blog/"></head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">¡</span><span><b>Español</b> Simple</span></a>
+    <div class="lang-switch" role="group" aria-label="Язык / Language"><a href="?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a><a href="?lang=ru" hreflang="ru" lang="ru" onclick="try{localStorage.setItem('lang','ru')}catch(e){}">RU</a></div>
+  </header>
+
+  <main class="en" lang="en">
+    <h1>Blog</h1>
+    <p class="lede">Free tools, prompts and tips for learning real Spanish.</p>
+    <a class="post" href="/blog/spanish-phrase-widget/">
+      <h2>Make your own Spanish phrase-of-the-day widget</h2>
+      <p>The exact prompt to build it with Claude, and how to add it to your home screen in a minute.</p>
+      <p class="date">15 December 2026</p>
+    </a>
+    <p class="back"><a href="/">← Back to the site</a></p>
+  </main>
+
+  <main class="ru" lang="ru">
+    <h1>Блог</h1>
+    <p class="lede">Бесплатные инструменты, промпты и советы, чтобы учить живой испанский.</p>
+    <a class="post" href="/blog/spanish-phrase-widget/">
+      <h2>Виджет «Испанская фраза дня» на экран телефона</h2>
+      <p>Готовый промпт для Claude и как за минуту добавить виджет на экран «Домой».</p>
+      <p class="date">15 декабря 2026</p>
+    </a>
+    <p class="back"><a href="/">← Вернуться на сайт</a></p>
+  </main>
+</div>
+</body>
+</html>
