@@ -77,7 +77,7 @@ figcaption{margin-top:10px;text-align:center;font-size:14px;color:var(--muted)}
   <main class="en" lang="en">
     <p class="crumb"><a href="/blog/">Blog</a></p>
     <h1>Make your own Spanish phrase-of-the-day widget</h1>
-    <p class="lede">One real-life Spanish phrase on your home screen every day, with the meaning, how to say it and what people might answer. Here's the prompt I made for it. Set your level and goal, copy it, paste it into Claude, and you're done.</p>
+    <p class="lede">One real-life Spanish phrase on your home screen every day, plus a two-minute lesson to listen, write and say it. Here's the prompt I made for it. Set your level and goal, copy it, paste it into Claude, and you're done.</p>
     <p class="upd">Daniel · 15 December 2026</p>
 
     <figure>
@@ -113,7 +113,12 @@ What the widget does:
 - A button hides or shows the meaning, so I can test myself.
 - It shows the next few phrases coming up, with their day numbers.
 - Design: the phrase sits in a cobalt-blue box like a Spanish street-name plaque, on a dark background. Make small, medium and large sizes.
-- Tapping the widget opens a lesson page with a one-line culture tip, a quick multiple-choice quiz, an "I've learned this" button, my day streak and a list of the phrases I've learned so far.
+- Tapping the widget opens a short lesson page for today's phrase with four steps:
+  1. Listen: play the phrase out loud (normal speed and slow) with the device's Spanish voice, plus a one-line culture tip.
+  2. Write: I type the phrase from memory after hearing it, and the app checks it, forgiving missing accents but pointing them out.
+  3. Say: I record myself saying it, the app listens with speech recognition and tells me which words it understood, and I can play back my recording next to the model.
+  4. Check: a quick multiple-choice question on what the phrase means.
+- Finishing all four steps marks the phrase as learned. Show my day streak and a list of the phrases I've learned so far.
 - It moves to a new phrase at midnight and works offline with no settings.</pre></div>
     <button class="copy" type="button" data-copy="prompt-en" data-done="Copied ✓">Copy the prompt</button>
 
@@ -139,7 +144,7 @@ What the widget does:
   <main class="ru" lang="ru">
     <p class="crumb"><a href="/blog/">Блог</a></p>
     <h1>Виджет «Испанская фраза дня» на экран телефона</h1>
-    <p class="lede">Каждый день — одна живая фраза на испанском прямо на экране «Домой»: перевод, произношение и что вам могут ответить. Вот промпт, который я для этого сделал. Выберите уровень и цель, скопируйте, вставьте в Claude — и готово.</p>
+    <p class="lede">Каждый день — одна живая фраза на испанском прямо на экране «Домой» и урок на две минуты: слушаем, пишем и говорим. Вот промпт, который я для этого сделал. Выберите уровень и цель, скопируйте, вставьте в Claude — и готово.</p>
     <p class="upd">Даниэль · 15 декабря 2026</p>
 
     <figure>
@@ -175,7 +180,12 @@ What the widget does:
 - Кнопка скрывает и показывает перевод, чтобы я мог проверить себя.
 - Показывает несколько следующих фраз с номерами дней.
 - Дизайн: фраза в ярко-синей табличке, как испанская табличка с названием улицы, на тёмном фоне. Сделай маленький, средний и большой размеры.
-- Когда я нажимаю на виджет, открывается страница урока: короткий культурный совет, быстрый тест с вариантами ответа, кнопка «Я это выучил», мой стрик по дням и список выученных фраз.
+- Когда я нажимаю на виджет, открывается короткий урок по фразе дня из четырёх шагов:
+  1. Слушать: фраза звучит вслух (обычно и медленно) испанским голосом устройства, плюс короткий культурный совет.
+  2. Писать: после прослушивания я пишу фразу по памяти, приложение проверяет её, прощает пропущенные ударения, но показывает их.
+  3. Говорить: я записываю, как произношу фразу, приложение распознаёт речь и показывает, какие слова поняло, и я могу сравнить свою запись с образцом.
+  4. Проверка: быстрый вопрос с вариантами ответа о значении фразы.
+- После всех четырёх шагов фраза отмечается как выученная. Покажи мой стрик по дням и список выученных фраз.
 - Новая фраза появляется в полночь, всё работает без интернета и без настроек.</pre></div>
     <button class="copy" type="button" data-copy="prompt-ru" data-done="Скопировано ✓">Скопировать промпт</button>
 
