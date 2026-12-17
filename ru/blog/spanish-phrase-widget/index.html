@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>
+/* Language. This page is Russian; the English version is /blog/spanish-phrase-widget/.
+   ?lang=en or a saved choice of English sends the reader there. Otherwise Russian is saved, so the rest of the site opens in Russian too. */
+(function(){var q=new URLSearchParams(location.search).get('lang'),s;try{s=localStorage.getItem('lang')}catch(e){}
+  if(q==='en'||(q!=='ru'&&s==='en')){location.replace('/blog/spanish-phrase-widget/'+location.hash);return}
+  try{localStorage.setItem('lang','ru')}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Виджет «Испанская фраза дня» для iPhone и Android — готовый промпт · Español Simple</title>
+<meta name="description" content="Бесплатный промпт для Claude: виджет «Испанская фраза дня» на экран iPhone или Android. Каждый день живая фраза на испанском и урок на 2 минуты: слушаем, пишем, говорим.">
+<link rel="canonical" href="https://espanolsimple.online/ru/blog/spanish-phrase-widget/">
+<link rel="alternate" hreflang="en" href="https://espanolsimple.online/blog/spanish-phrase-widget/">
+<link rel="alternate" hreflang="ru" href="https://espanolsimple.online/ru/blog/spanish-phrase-widget/">
+<link rel="alternate" hreflang="x-default" href="https://espanolsimple.online/blog/spanish-phrase-widget/">
+<meta property="og:title" content="Виджет «Испанская фраза дня» (готовый промпт)">
+<meta property="og:description" content="Скопируйте промпт, вставьте в Claude и добавьте виджет на экран iPhone или Android. Каждый день новая живая фраза на испанском.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://espanolsimple.online/ru/blog/spanish-phrase-widget/">
+<meta property="og:image" content="https://espanolsimple.online/blog/spanish-phrase-widget/social-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Español Simple">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Виджет «Испанская фраза дня» (готовый промпт)">
+<meta name="twitter:description" content="Скопируйте промпт, вставьте в Claude и добавьте виджет на экран iPhone или Android. Каждый день новая живая фраза на испанском.">
+<meta name="twitter:image" content="https://espanolsimple.online/blog/spanish-phrase-widget/social-ru.jpg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Виджет «Испанская фраза дня» на экран телефона",
+   "description": "Бесплатный промпт для Claude: виджет «Испанская фраза дня» на экран iPhone или Android. Каждый день живая фраза на испанском и урок на 2 минуты: слушаем, пишем, говорим.",
+   "inLanguage": "ru",
+   "image": [
+    "https://espanolsimple.online/blog/spanish-phrase-widget/widget.jpg",
+    "https://espanolsimple.online/blog/spanish-phrase-widget/social-ru.jpg"
+   ],
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-17",
+   "author": {
+    "@type": "Person",
+    "name": "Daniel",
+    "url": "https://espanolsimple.online/live-lessons/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Español Simple",
+    "url": "https://espanolsimple.online/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://espanolsimple.online/favicon.png"
+    }
+   },
+   "mainEntityOfPage": "https://espanolsimple.online/ru/blog/spanish-phrase-widget/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Español Simple",
+     "item": "https://espanolsimple.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Блог",
+     "item": "https://espanolsimple.online/blog/?lang=ru"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Виджет «Испанская фраза дня» на экран телефона",
+     "item": "https://espanolsimple.online/ru/blog/spanish-phrase-widget/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- BLOG POST (Russian version): the prompt behind the "Spanish phrase-of-the-day widget" reel (Dec 2026).
+     The reel's pinned comment links to /blog/spanish-phrase-widget/, which sends Russian readers to /ru/blog/spanish-phrase-widget/.
+     The two versions are separate pages so search engines can index each language. If you change the prompt or the steps, change both pages. -->
+<style>
+:root{--blue:#3B2BF5;--ink:#0E0E12;--muted:#555A66;--line:#E3E5EA;--grey:#F3F4F6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 20px 72px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:17px}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:22px;transform:rotate(-6deg)}
+.lang-switch{display:inline-flex;padding:3px;border-radius:100px;background:var(--grey)}
+.lang-switch a{min-width:38px;padding:6px 8px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-decoration:none;text-align:center}
+.lang-switch [aria-current]{background:var(--ink);color:#fff}
+.crumb{margin:0 0 10px;font-size:14px;color:var(--muted)}.crumb a{color:var(--muted)}
+h1{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.12;letter-spacing:-.02em}
+.lede{margin:14px 0 0;font-size:19px;color:#2a2c33}
+.upd{margin:10px 0 0;color:var(--muted);font-size:15px}
+h2{margin:40px 0 10px;font-size:22px;letter-spacing:-.01em}
+p,li{color:#2a2c33}
+ol,ul{padding-left:22px}li{margin:6px 0}
+figure{margin:28px auto 0;max-width:340px}
+figure img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 12px 30px rgba(14,14,18,.14)}
+figcaption{margin-top:10px;text-align:center;font-size:14px;color:var(--muted)}
+.prompt{position:relative;margin:14px 0 0;border:1px solid var(--line);border-radius:18px;background:var(--grey)}
+.prompt pre{margin:0;padding:20px 20px 22px;white-space:pre-wrap;word-wrap:break-word;font:15px/1.6 "Onest",system-ui,sans-serif;color:var(--ink)}
+.copy{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:12px 20px;border:0;border-radius:100px;background:var(--blue);color:#fff;font:600 16px "Onest",system-ui,sans-serif;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+.note{margin-top:14px;font-size:15px;color:var(--muted)}
+.cta{margin-top:44px;padding:24px;border-radius:20px;background:var(--ink);color:#fff}
+.cta p{color:#d9dbe3;margin:6px 0 16px}
+.cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta a.btn2{display:inline-block;padding:12px 20px;border-radius:100px;border:1px solid #5a5d6b;color:#fff;font-weight:600;text-decoration:none}
+.cta a.btn{display:inline-block;padding:12px 20px;border-radius:100px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none}
+.back{margin-top:44px;font-size:15px}
+.need{margin:22px 0 0;padding:14px 18px;border-radius:14px;background:#FFF6E5;border:1px solid #F3DDB0;font-size:16px;color:#3a2f12}
+.pick{display:grid;gap:12px;margin:14px 0 0}
+.pick label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.pick select,.pick input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:16px "Onest",system-ui,sans-serif;color:var(--ink)}
+.prompt b{font-weight:600;color:var(--blue)}
+@media(min-width:640px){.pick{grid-template-columns:1fr 1fr}.pick .wide{grid-column:1/-1}}
+h3{margin:22px 0 4px;font-size:18px}
+.faq p{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">¡</span><span><b>Español</b> Simple</span></a>
+    <div class="lang-switch" role="group" aria-label="Язык / Language"><a href="/blog/spanish-phrase-widget/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a><a href="/ru/blog/spanish-phrase-widget/?lang=ru" hreflang="ru" lang="ru" aria-current="page" onclick="try{localStorage.setItem('lang','ru')}catch(e){}">RU</a></div>
+  </header>
+
+  <main>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Español Simple</a> › <a href="/blog/?lang=ru">Блог</a></nav>
+    <h1>Виджет «Испанская фраза дня» на экран телефона</h1>
+    <p class="lede">Каждый день — одна живая фраза на испанском прямо на экране «Домой» и урок на две минуты: слушаем, пишем и говорим. Вот промпт, который я для этого сделал. Выберите уровень и цель, скопируйте, вставьте в Claude — и готово.</p>
+    <p class="upd"><a href="/live-lessons/">Даниэль</a>, преподаватель испанского · <time datetime="2026-12-15">15 декабря 2026</time></p>
+
+    <figure>
+      <img src="/blog/spanish-phrase-widget/widget.jpg" width="500" height="735" alt="Виджет на экране iPhone: ¿Me pone un café, por favor? (Можно мне кофе?) с произношением, возможным ответом и следующими фразами">
+      <figcaption>День 1: заказываем кофе в Испании.</figcaption>
+    </figure>
+
+    <p class="need"><b>Что понадобится:</b> платная подписка Claude (на бесплатном тарифе виджетов нет) и свежая версия приложения Claude на iPhone или Android (Android 12 и новее).</p>
+
+    <h2>1. Настройте виджет под себя</h2>
+    <p>Выберите уровень, цель и какой испанский вам нужен. Промпт ниже меняется сам.</p>
+    <div class="pick" data-lang="ru">
+      <label>Мой уровень<select data-k="level">
+        <option>с нуля (A1)</option><option selected>начальный (A2)</option><option>средний (B1)</option><option>выше среднего (B2)</option><option>продвинутый (C1)</option></select></label>
+      <label>Какой испанский<select data-k="variety">
+        <option selected>как в Испании</option><option>как в Мексике</option><option>как в Колумбии</option><option>как в Аргентине</option><option>общий латиноамериканский</option></select></label>
+      <label class="wide">Моя цель<select data-k="goal">
+        <option selected>путешествовать и ориентироваться в отпуске</option><option>переехать и жить в испаноязычной стране</option><option>говорить по-испански на работе</option><option>общаться с друзьями, семьёй или партнёром</option><option>понимать фильмы, сериалы и музыку</option></select></label>
+      <label class="wide">Или напишите свою цель (по желанию)<input data-k="own" type="text" maxlength="160" placeholder="например: заказывать еду и заводить друзей в Мадриде"></label>
+    </div>
+
+    <h2>2. Скопируйте промпт для виджета</h2>
+    <div class="prompt"><pre id="prompt-ru">Сделай виджет для экрана «Домой» под названием «Испанская фраза дня», который каждый день учит меня одной живой фразе на испанском.
+
+Обо мне:
+- Мой уровень: <b data-v="level">начальный (A2)</b>.
+- Моя цель: <b data-v="goal">путешествовать и ориентироваться в отпуске</b>.
+- Какой испанский мне нужен: <b data-v="variety">как в Испании</b>.
+
+Что делает виджет:
+- Каждый день показывает одну фразу под мою цель и уровень, с переводом на русский и простой подсказкой, как её произносить.
+- Добавляет строку «Вам могут ответить» с частым ответом и его переводом.
+- Кнопка скрывает и показывает перевод, чтобы я мог проверить себя.
+- Показывает несколько следующих фраз с номерами дней.
+- Дизайн: фраза в ярко-синей табличке, как испанская табличка с названием улицы, на тёмном фоне. Сделай маленький, средний и большой размеры.
+- Когда я нажимаю на виджет, открывается короткий урок по фразе дня из четырёх шагов:
+  1. Слушать: фраза звучит вслух (обычно и медленно) испанским голосом устройства, плюс короткий культурный совет.
+  2. Писать: после прослушивания я пишу фразу по памяти, приложение проверяет её, прощает пропущенные ударения, но показывает их.
+  3. Говорить: я записываю, как произношу фразу, приложение распознаёт речь и показывает, какие слова поняло, и я могу сравнить свою запись с образцом.
+  4. Проверка: быстрый вопрос с вариантами ответа о значении фразы.
+- После всех четырёх шагов фраза отмечается как выученная. Покажи мой стрик по дням и список выученных фраз.
+- Новая фраза появляется в полночь, всё работает без интернета и без настроек.</pre></div>
+    <button class="copy" type="button" data-copy="prompt-ru" data-done="Скопировано ✓">Скопировать промпт</button>
+
+    <h2>3. Добавьте виджет на телефон</h2>
+    <p>Откройте приложение Claude, начните новый чат и вставьте промпт. Claude соберёт виджет и покажет превью. Попросите изменить что угодно: цвета, темы, сложность фраз.</p>
+    <h3>На iPhone</h3>
+    <ol>
+      <li>Нажмите и удерживайте экран «Домой», нажмите <b>Изменить</b>, затем <b>Добавить виджет</b>.</li>
+      <li>Найдите <b>Claude</b>, выберите виджет <b>Widgets</b> и размер.</li>
+      <li>Нажмите и удерживайте новый виджет, нажмите <b>Изменить виджет</b> и выберите <b>Spanish Phrase a Day</b>.</li>
+    </ol>
+    <h3>На Android</h3>
+    <ol>
+      <li>На карточке виджета в чате нажмите <b>Add to home screen</b> («Добавить на главный экран»), выберите размер и подтвердите.</li>
+      <li>Или нажмите и удерживайте главный экран, нажмите <b>Виджеты</b>, найдите <b>Claude</b>, добавьте <b>Widget</b> нужного размера и выберите <b>Spanish Phrase a Day</b>.</li>
+    </ol>
+    <p class="note">Если виджета Claude нет в списке, сначала обновите приложение Claude.</p>
+
+    <h2>Проговаривайте фразы с преподавателем</h2>
+    <p>Фраза в день пополняет словарный запас, но уверенность приходит, только когда используешь её в живом разговоре. На моих <a href="/live-lessons/">индивидуальных уроках испанского онлайн</a> мы отрабатываем такие фразы в ситуациях, которые ждут именно вас: путешествия, переезд или работа. Начать можно с бесплатной 20-минутной консультации: обсудим ваши цели и уровень.</p>
+
+    <section class="faq">
+      <h2>Вопросы</h2>
+      <h3>Виджет бесплатный?</h3>
+      <p>Промпт можно копировать и менять бесплатно. Чтобы собрать виджет и пользоваться им, нужна платная подписка Claude: на бесплатном тарифе виджетов нет.</p>
+      <h3>Можно учить латиноамериканский испанский?</h3>
+      <p>Да. В шаге 1 выберите испанский Мексики, Колумбии, Аргентины или общий латиноамериканский, и фразы будут под него.</p>
+      <h3>Можно потом поменять фразы или дизайн?</h3>
+      <p>Да. Вернитесь в чат, где вы сделали виджет, и попросите Claude: например, фразы посложнее, фразы про еду или другие цвета.</p>
+      <h3>Это виджет «Испанское слово дня»?</h3>
+      <p>Почти. Вместо одного слова он даёт целую фразу, которую можно сразу использовать, с переводом, произношением и возможным ответом.</p>
+    </section>
+
+    <div class="cta">
+      <b>Хотите уверенно говорить по-испански?</b>
+      <p>Запишитесь на бесплатную 20-минутную консультацию по живым урокам с Даниэлем или сначала узнайте свой уровень в Palabra, бесплатной игре на определение уровня.</p>
+      <div class="btns"><a class="btn" href="/live-lessons/">Живые уроки</a><a class="btn2" href="/placement-game/">Узнать уровень</a></div>
+    </div>
+    <p class="back"><a href="/">← Вернуться на сайт</a></p>
+  </main>
+</div>
+<script>
+/* Personalise the prompt: each select/input fills the matching <b data-v> in the same language's prompt. */
+document.querySelectorAll('.pick').forEach(function(box){
+  var pre=document.getElementById('prompt-'+box.dataset.lang);
+  function upd(){
+    var v={};box.querySelectorAll('[data-k]').forEach(function(el){v[el.dataset.k]=el.value.trim()});
+    if(v.own)v.goal=v.own;
+    pre.querySelectorAll('[data-v]').forEach(function(b){b.textContent=v[b.dataset.v]});
+  }
+  box.addEventListener('input',upd);box.addEventListener('change',upd);upd();
+});
+document.querySelectorAll('.copy').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).textContent;
+    function done(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=label},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+    function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+  });
+});
+</script>
+</body>
+</html>
