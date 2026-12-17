@@ -7,3 +7,6 @@
 # Secrets — never publish
 .env
 .env.*
+
+# Browser profiles from local page previews (never commit these)
+.chrome-*/
